@@ -1,0 +1,101 @@
+[
+  {
+    "name": "01_convergence",
+    "files": [
+      "01_convergence.pdf",
+      "01_convergence.png",
+      "01_convergence-grayscale.png"
+    ],
+    "n_paired_seeds": 2
+  },
+  {
+    "name": "02_primary_metrics",
+    "files": [
+      "02_primary_metrics.pdf",
+      "02_primary_metrics.png",
+      "02_primary_metrics-grayscale.png"
+    ],
+    "n_paired_seeds": 2
+  },
+  {
+    "name": "04_reference_distances",
+    "files": [
+      "04_reference_distances.pdf",
+      "04_reference_distances.png",
+      "04_reference_distances-grayscale.png"
+    ],
+    "n_paired_seeds": 2
+  },
+  {
+    "name": "05_representative_errors",
+    "files": [
+      "05_representative_errors.pdf",
+      "05_representative_errors.png",
+      "05_representative_errors-grayscale.png"
+    ],
+    "n_paired_seeds": 2
+  },
+  {
+    "name": "06_target_hit_rates",
+    "files": [
+      "06_target_hit_rates.pdf",
+      "06_target_hit_rates.png",
+      "06_target_hit_rates-grayscale.png"
+    ],
+    "n_paired_seeds": 2
+  },
+  {
+    "name": "07_budget_conversion",
+    "files": [
+      "07_budget_conversion.pdf",
+      "07_budget_conversion.png",
+      "07_budget_conversion-grayscale.png"
+    ],
+    "n_paired_seeds": 2
+  },
+  {
+    "name": "08_compute_costs",
+    "files": [
+      "08_compute_costs.pdf",
+      "08_compute_costs.png",
+      "08_compute_costs-grayscale.png"
+    ],
+    "n_paired_seeds": 2
+  },
+  {
+    "name": "09_region_diagnostics",
+    "files": [
+      "09_region_diagnostics.pdf",
+      "09_region_diagnostics.png",
+      "09_region_diagnostics-grayscale.png"
+    ],
+    "n_paired_seeds": 2
+  },
+  {
+    "name": "10_prespecified_seed_fits",
+    "files": [
+      "10_prespecified_seed_fits.pdf",
+      "10_prespecified_seed_fits.png",
+      "10_prespecified_seed_fits-grayscale.png"
+    ],
+    "n_paired_seeds": 2
+  },
+  {
+    "name": "11_per_seed_fronts",
+    "files": [
+      "11_per_seed_fronts.pdf",
+      "11_per_seed_fronts.png",
+      "11_per_seed_fronts-grayscale.png"
+    ],
+    "n_paired_seeds": 2
+  },
+  {
+    "name": "12_parameter_recovery",
+    "files": [
+      "12_parameter_recovery.pdf",
+      "12_parameter_recovery.png",
+      "12_parameter_recovery-grayscale.png"
+    ],
+    "n_paired_seeds": 2
+  }
+]

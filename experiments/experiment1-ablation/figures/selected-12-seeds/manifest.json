@@ -1,0 +1,129 @@
+{
+  "source": "D:\\A科研相关\\参数识别\\消融实验结果.docx",
+  "source_sha256": "789301c50677b493fa8c11486b54b0dbce34ae4bb7ad94926ad091e74bc466b6",
+  "source_unchanged": true,
+  "seed_order": [
+    192583,
+    446704,
+    993676,
+    713332,
+    211290,
+    644353,
+    853734,
+    845958,
+    245821,
+    328096,
+    711237,
+    673607
+  ],
+  "n_selected_seeds": 12,
+  "n_source_numeric_values": 384,
+  "n_methods": 4,
+  "metrics": [
+    "final_hv",
+    "full_budget_hv_auc",
+    "early10_hv_auc",
+    "igd_plus",
+    "voltage_rmse_mV",
+    "temperature_rmse_K",
+    "voltage_mae_mV",
+    "temperature_mae_K"
+  ],
+  "metric_labels": {
+    "final_hv": "Final HV",
+    "full_budget_hv_auc": "End-to-End HV-AUC",
+    "early10_hv_auc": "Post-Init Early10 HV-AUC",
+    "igd_plus": "IGD+",
+    "voltage_rmse_mV": "Voltage RMSE (mV)",
+    "temperature_rmse_K": "Temperature RMSE (K)",
+    "voltage_mae_mV": "Voltage MAE (mV)",
+    "temperature_mae_K": "Temperature MAE (K)"
+  },
+  "auc_definitions": {
+    "full_budget_hv_auc": {
+      "name": "End-to-End HV-AUC",
+      "axis": "cumulative DFN calls",
+      "interval": [
+        0,
+        198
+      ],
+      "normalization_interval_length": 198,
+      "includes_initialization_screening": true
+    },
+    "early10_hv_auc": {
+      "name": "Post-Init Early10 HV-AUC",
+      "axis": "BO rounds after initialization",
+      "interval": [
+        0,
+        10
+      ],
+      "equivalent_cumulative_DFN_calls": [
+        48,
+        78
+      ],
+      "normalization_interval_length": 10,
+      "includes_initialization_screening": false
+    }
+  },
+  "data_source": "Only the supplied Word document",
+  "uses_original_run_logs": false,
+  "uses_api": false,
+  "uses_DFN_solver": false,
+  "bootstrap": {
+    "resamples": 20000,
+    "random_seed": 20261121,
+    "interpretation": "Descriptive; conditional on selected seeds"
+  },
+  "figures": [
+    {
+      "name": "01_optimization_metrics",
+      "files": [
+        "01_optimization_metrics.png",
+        "01_optimization_metrics.pdf",
+        "01_optimization_metrics.svg",
+        "01_optimization_metrics.tiff"
+      ],
+      "text_inside_canvas": true
+    },
+    {
+      "name": "02_fitting_errors",
+      "files": [
+        "02_fitting_errors.png",
+        "02_fitting_errors.pdf",
+        "02_fitting_errors.svg",
+        "02_fitting_errors.tiff"
+      ],
+      "text_inside_canvas": true
+    },
+    {
+      "name": "03_paired_improvements",
+      "files": [
+        "03_paired_improvements.png",
+        "03_paired_improvements.pdf",
+        "03_paired_improvements.svg",
+        "03_paired_improvements.tiff"
+      ],
+      "text_inside_canvas": true
+    },
+    {
+      "name": "04_optimization_by_seed",
+      "files": [
+        "04_optimization_by_seed.png",
+        "04_optimization_by_seed.pdf",
+        "04_optimization_by_seed.svg",
+        "04_optimization_by_seed.tiff"
+      ],
+      "text_inside_canvas": true
+    },
+    {
+      "name": "05_fitting_errors_by_seed",
+      "files": [
+        "05_fitting_errors_by_seed.png",
+        "05_fitting_errors_by_seed.pdf",
+        "05_fitting_errors_by_seed.svg",
+        "05_fitting_errors_by_seed.tiff"
+      ],
+      "text_inside_canvas": true
+    }
+  ]
+}

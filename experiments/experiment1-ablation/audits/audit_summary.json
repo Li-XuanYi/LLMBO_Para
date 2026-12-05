@@ -1,0 +1,343 @@
+{
+  "source_word_sha256": "d127c4d0443506bc3b1e1fdf131d85be9eb9903b83d8f4ddbe696f0ecd8015d4",
+  "selected_seeds": [
+    192583,
+    446704,
+    993676,
+    713332,
+    211290,
+    644353,
+    853734,
+    845958,
+    245821,
+    328096,
+    711237,
+    673607
+  ],
+  "word_vs_raw_different_cells": 102,
+  "total_word_cells": 384,
+  "all_differences_match_another_arm_same_seed": true,
+  "differences_by_seed": {
+    "713332": 14,
+    "211290": 2,
+    "644353": 16,
+    "853734": 16,
+    "845958": 16,
+    "245821": 6,
+    "328096": 16,
+    "711237": 16
+  },
+  "all_30seed_HV_trajectories_reproduced": true,
+  "all_30seed_HV_trajectories_monotone": true,
+  "duplicates": [
+    {
+      "representative_id": "mo-b7cd023e12b3cab282046bf3d6a92c19",
+      "seed": 845958,
+      "arm": "A00",
+      "voltage_RMSE_mV": 4.288320995648644,
+      "temperature_RMSE_K": 0.031157812990138086,
+      "parameters": [
+        0.6035522460937499,
+        0.40479278564453125,
+        6.983701902713555e-13,
+        6.726502479839836e-13,
+        39.01557853722377,
+        0.09144954774680732
+      ],
+      "phase": "BO",
+      "BO_round": 34,
+      "cumulative_DFN": 150
+    },
+    {
+      "representative_id": "mo-b7cd023e12b3cab282046bf3d6a92c19",
+      "seed": 211290,
+      "arm": "A10",
+      "voltage_RMSE_mV": 4.288320995648644,
+      "temperature_RMSE_K": 0.031157812990138086,
+      "parameters": [
+        0.6035522460937499,
+        0.40479278564453125,
+        6.983701902713555e-13,
+        6.726502479839836e-13,
+        39.01557853722377,
+        0.09144954774680732
+      ],
+      "phase": "BO",
+      "BO_round": 34,
+      "cumulative_DFN": 150
+    },
+    {
+      "representative_id": "mo-7e30adee644454f7b6e2bd3937487847",
+      "seed": 845958,
+      "arm": "A01",
+      "voltage_RMSE_mV": 2.7384666588787416,
+      "temperature_RMSE_K": 0.006310184864677884,
+      "parameters": [
+        0.47015380859375,
+        0.5222000122070313,
+        1.1036113596905649e-13,
+        9.520685361717858e-13,
+        39.681439307574095,
+        0.10562732047450575
+      ],
+      "phase": "BO",
+      "BO_round": 35,
+      "cumulative_DFN": 153
+    },
+    {
+      "representative_id": "mo-7e30adee644454f7b6e2bd3937487847",
+      "seed": 245821,
+      "arm": "A10",
+      "voltage_RMSE_mV": 2.7384666588787416,
+      "temperature_RMSE_K": 0.006310184864677884,
+      "parameters": [
+        0.47015380859375,
+        0.5222000122070313,
+        1.1036113596905649e-13,
+        9.520685361717858e-13,
+        39.681439307574095,
+        0.10562732047450575
+      ],
+      "phase": "BO",
+      "BO_round": 35,
+      "cumulative_DFN": 153
+    },
+    {
+      "representative_id": "mo-7e30adee644454f7b6e2bd3937487847",
+      "seed": 245821,
+      "arm": "A11",
+      "voltage_RMSE_mV": 2.7384666588787416,
+      "temperature_RMSE_K": 0.006310184864677884,
+      "parameters": [
+        0.47015380859375,
+        0.5222000122070313,
+        1.1036113596905649e-13,
+        9.520685361717858e-13,
+        39.681439307574095,
+        0.10562732047450575
+      ],
+      "phase": "BO",
+      "BO_round": 35,
+      "cumulative_DFN": 153
+    },
+    {
+      "representative_id": "mo-7e30adee644454f7b6e2bd3937487847",
+      "seed": 446704,
+      "arm": "A10",
+      "voltage_RMSE_mV": 2.7384666588787416,
+      "temperature_RMSE_K": 0.006310184864677884,
+      "parameters": [
+        0.47015380859375,
+        0.5222000122070313,
+        1.1036113596905649e-13,
+        9.520685361717858e-13,
+        39.681439307574095,
+        0.10562732047450575
+      ],
+      "phase": "BO",
+      "BO_round": 35,
+      "cumulative_DFN": 153
+    },
+    {
+      "representative_id": "mo-f0a86360d105074ac8e4eca656fedb85",
+      "seed": 328096,
+      "arm": "A01",
+      "voltage_RMSE_mV": 1.8458950492983561,
+      "temperature_RMSE_K": 0.026604770936435748,
+      "parameters": [
+        0.51732177734375,
+        0.5783401489257813,
+        3.2972961764953907e-13,
+        6.355227525995932e-14,
+        40.23591626901684,
+        0.10065043403692499
+      ],
+      "phase": "BO",
+      "BO_round": 40,
+      "cumulative_DFN": 168
+    },
+    {
+      "representative_id": "mo-f0a86360d105074ac8e4eca656fedb85",
+      "seed": 192583,
+      "arm": "A11",
+      "voltage_RMSE_mV": 1.8458950492983561,
+      "temperature_RMSE_K": 0.026604770936435748,
+      "parameters": [
+        0.51732177734375,
+        0.5783401489257813,
+        3.2972961764953907e-13,
+        6.355227525995932e-14,
+        40.23591626901684,
+        0.10065043403692499
+      ],
+      "phase": "BO",
+      "BO_round": 40,
+      "cumulative_DFN": 168
+    },
+    {
+      "representative_id": "mo-0817cffb688ba0b9ba80b5db7a2a0054",
+      "seed": 993676,
+      "arm": "A00",
+      "voltage_RMSE_mV": 2.702435075443417,
+      "temperature_RMSE_K": 0.026693438399702358,
+      "parameters": [
+        0.52449951171875,
+        0.43098297119140627,
+        3.584370066291689e-13,
+        6.927981023857844e-13,
+        42.87202674293017,
+        0.07652433795735396
+      ],
+      "phase": "BO",
+      "BO_round": 45,
+      "cumulative_DFN": 183
+    },
+    {
+      "representative_id": "mo-0817cffb688ba0b9ba80b5db7a2a0054",
+      "seed": 993676,
+      "arm": "A01",
+      "voltage_RMSE_mV": 2.702435075443417,
+      "temperature_RMSE_K": 0.026693438399702358,
+      "parameters": [
+        0.52449951171875,
+        0.43098297119140627,
+        3.584370066291689e-13,
+        6.927981023857844e-13,
+        42.87202674293017,
+        0.07652433795735396
+      ],
+      "phase": "BO",
+      "BO_round": 45,
+      "cumulative_DFN": 183
+    },
+    {
+      "representative_id": "mo-0817cffb688ba0b9ba80b5db7a2a0054",
+      "seed": 446704,
+      "arm": "A01",
+      "voltage_RMSE_mV": 2.702435075443417,
+      "temperature_RMSE_K": 0.026693438399702358,
+      "parameters": [
+        0.52449951171875,
+        0.43098297119140627,
+        3.584370066291689e-13,
+        6.927981023857844e-13,
+        42.87202674293017,
+        0.07652433795735396
+      ],
+      "phase": "BO",
+      "BO_round": 45,
+      "cumulative_DFN": 183
+    },
+    {
+      "representative_id": "mo-0817cffb688ba0b9ba80b5db7a2a0054",
+      "seed": 673607,
+      "arm": "A00",
+      "voltage_RMSE_mV": 2.702435075443417,
+      "temperature_RMSE_K": 0.026693438399702358,
+      "parameters": [
+        0.52449951171875,
+        0.43098297119140627,
+        3.584370066291689e-13,
+        6.927981023857844e-13,
+        42.87202674293017,
+        0.07652433795735396
+      ],
+      "phase": "BO",
+      "BO_round": 45,
+      "cumulative_DFN": 183
+    },
+    {
+      "representative_id": "mo-0817cffb688ba0b9ba80b5db7a2a0054",
+      "seed": 673607,
+      "arm": "A10",
+      "voltage_RMSE_mV": 2.702435075443417,
+      "temperature_RMSE_K": 0.026693438399702358,
+      "parameters": [
+        0.52449951171875,
+        0.43098297119140627,
+        3.584370066291689e-13,
+        6.927981023857844e-13,
+        42.87202674293017,
+        0.07652433795735396
+      ],
+      "phase": "BO",
+      "BO_round": 45,
+      "cumulative_DFN": 183
+    },
+    {
+      "representative_id": "eval-000013-a64f308737bc",
+      "seed": 993676,
+      "arm": "A10",
+      "voltage_RMSE_mV": 2.250436714060521,
+      "temperature_RMSE_K": 0.007366498646691648,
+      "parameters": [
+        0.5,
+        0.5,
+        1e-12,
+        1e-12,
+        40.0,
+        0.1
+      ],
+      "phase": "initialization",
+      "BO_round": 0,
+      "cumulative_DFN": 39
+    },
+    {
+      "representative_id": "eval-000013-a64f308737bc",
+      "seed": 993676,
+      "arm": "A11",
+      "voltage_RMSE_mV": 2.250436714060521,
+      "temperature_RMSE_K": 0.007366498646691648,
+      "parameters": [
+        0.5,
+        0.5,
+        1e-12,
+        1e-12,
+        40.0,
+        0.1
+      ],
+      "phase": "initialization",
+      "BO_round": 0,
+      "cumulative_DFN": 39
+    },
+    {
+      "representative_id": "mo-ccc4964ed89f24da4d69ef1d061055e0",
+      "seed": 711237,
+      "arm": "A10",
+      "voltage_RMSE_mV": 1.482011930032997,
+      "temperature_RMSE_K": 0.027136994190036012,
+      "parameters": [
+        0.5015869140625,
+        0.5458160400390625,
+        3.6790429954579003e-14,
+        9.069441971093463e-14,
+        37.23363439535982,
+        0.11352970378507031
+      ],
+      "phase": "BO",
+      "BO_round": 32,
+      "cumulative_DFN": 144
+    },
+    {
+      "representative_id": "mo-ccc4964ed89f24da4d69ef1d061055e0",
+      "seed": 711237,
+      "arm": "A01",
+      "voltage_RMSE_mV": 1.482011930032997,
+      "temperature_RMSE_K": 0.027136994190036012,
+      "parameters": [
+        0.5015869140625,
+        0.5458160400390625,
+        3.6790429954579003e-14,
+        9.069441971093463e-14,
+        37.23363439535982,
+        0.11352970378507031
+      ],
+      "phase": "BO",
+      "BO_round": 32,
+      "cumulative_DFN": 144
+    }
+  ],
+  "remote_runs_verified": 48,
+  "LLM_API_calls": 0,
+  "DFN_calls": 0
+}

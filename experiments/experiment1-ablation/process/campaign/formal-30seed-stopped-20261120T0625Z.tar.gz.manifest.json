@@ -1,0 +1,15 @@
+{
+  "created_utc": "2026-11-20T06:30:30.265525+00:00",
+  "interim": false,
+  "failed_evidence": true,
+  "campaign_status": "failed_preserved",
+  "seeds": [
+    564973,
+    713332
+  ],
+  "archive": "formal-30seed-stopped-20261120T0625Z.tar.gz",
+  "sha256": "6a3d605e7890cce6b57ff5da025a497c03b5b7f55748349147b7956d72bd1eb9",
+  "bytes": 47642044,
+  "protocol_sha256": "3ac0a837a24714309dded6ef90b511b1b4caf1285d8878955a529e4fb493cab7",
+  "scope": "Only this formal experiment; no private directory or credential file"
+}

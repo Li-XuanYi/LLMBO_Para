@@ -1,0 +1,29 @@
+{
+  "update_date": "2026-11-21",
+  "experiment_id": "01_ablation",
+  "source_priority": "消融实验结果.docx",
+  "source_sha256_before": "d127c4d0443506bc3b1e1fdf131d85be9eb9903b83d8f4ddbe696f0ecd8015d4",
+  "source_sha256_after": "789301c50677b493fa8c11486b54b0dbce34ae4bb7ad94926ad091e74bc466b6",
+  "label_changes": {
+    "Full-Budget HV-AUC": "End-to-End HV-AUC",
+    "Early 10-Round HV-AUC": "Post-Init Early10 HV-AUC"
+  },
+  "numeric_values_changed": false,
+  "verified_numeric_values": 384,
+  "seed_order_changed": false,
+  "method_assignments_changed": false,
+  "simulation_or_api_calls": false,
+  "figures_regenerated": [
+    "01_optimization_metrics",
+    "02_fitting_errors",
+    "03_paired_improvements",
+    "04_optimization_by_seed",
+    "05_fitting_errors_by_seed"
+  ],
+  "output_formats": [
+    "PNG",
+    "TIFF",
+    "PDF",
+    "SVG"
+  ]
+}

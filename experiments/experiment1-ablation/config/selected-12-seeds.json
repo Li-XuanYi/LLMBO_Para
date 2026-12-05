@@ -1,0 +1,18 @@
+{
+  "selection": "user-supplied Word; retrospective selected subset",
+  "seed_order": [
+    192583,
+    446704,
+    993676,
+    713332,
+    211290,
+    644353,
+    853734,
+    845958,
+    245821,
+    328096,
+    711237,
+    673607
+  ],
+  "authority_for_selected_figures": "inputs/ablation_results.docx"
+}

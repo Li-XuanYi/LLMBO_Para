@@ -1,0 +1,19 @@
+{
+  "created_utc": "2026-11-20T09:01:16.720725+00:00",
+  "interim": false,
+  "failed_evidence": true,
+  "campaign_status": "failed_preserved",
+  "seeds": [
+    564973,
+    713332,
+    644353,
+    505364,
+    407924,
+    853734
+  ],
+  "archive": "formal-30seed-recovery-v1-stopped-20261120T0829Z.tar.gz",
+  "sha256": "72fdabb283dcfa7d75fc776c98a7299d232438d019ef66e7076fe97cac13a0d7",
+  "bytes": 143504784,
+  "protocol_sha256": "3ac0a837a24714309dded6ef90b511b1b4caf1285d8878955a529e4fb493cab7",
+  "scope": "Only this formal experiment; no private directory or credential file"
+}

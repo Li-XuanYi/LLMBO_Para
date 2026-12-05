@@ -1,0 +1,90 @@
+{
+  "experiment_id": "01_ablation",
+  "organized_at_utc": "2026-11-21T10:06:09.624285+00:00",
+  "project": "/home/wang/kitty/LLMBO_Para",
+  "experiment": "/home/wang/kitty/LLMBO_Para/experiments/01_ablation",
+  "moves": [
+    {
+      "original": "/home/wang/kitty/LLMBO_Para/runs/formal-30seed-60s-3rate-20261120",
+      "canonical": "/home/wang/kitty/LLMBO_Para/experiments/01_ablation/raw/formal-30seed-60s-3rate-20261120",
+      "compatibility_symlink": true
+    },
+    {
+      "original": "/home/wang/kitty/LLMBO_Para/runs/formal-30seed-2seed-interim-20261120T0723Z.tar.gz",
+      "canonical": "/home/wang/kitty/LLMBO_Para/experiments/01_ablation/archives/formal-30seed-2seed-interim-20261120T0723Z.tar.gz",
+      "sha256": "20fb44712e1a9089dfde2ac6d843ae641b45a6fe42cf2cc8cb7ee9573ed3b8e9",
+      "compatibility_symlink": true
+    },
+    {
+      "original": "/home/wang/kitty/LLMBO_Para/runs/formal-30seed-2seed-interim-20261120T0723Z.tar.gz.manifest.json",
+      "canonical": "/home/wang/kitty/LLMBO_Para/experiments/01_ablation/archives/formal-30seed-2seed-interim-20261120T0723Z.tar.gz.manifest.json",
+      "sha256": "8178966f8f4667272f674cec164effb9a2c65332ccee18e6a3947bf71305c0b2",
+      "compatibility_symlink": true
+    },
+    {
+      "original": "/home/wang/kitty/LLMBO_Para/runs/formal-30seed-recovery-v1-stopped-20261120T0829Z.tar.gz",
+      "canonical": "/home/wang/kitty/LLMBO_Para/experiments/01_ablation/archives/formal-30seed-recovery-v1-stopped-20261120T0829Z.tar.gz",
+      "sha256": "72fdabb283dcfa7d75fc776c98a7299d232438d019ef66e7076fe97cac13a0d7",
+      "compatibility_symlink": true
+    },
+    {
+      "original": "/home/wang/kitty/LLMBO_Para/runs/formal-30seed-recovery-v1-stopped-20261120T0829Z.tar.gz.manifest.json",
+      "canonical": "/home/wang/kitty/LLMBO_Para/experiments/01_ablation/archives/formal-30seed-recovery-v1-stopped-20261120T0829Z.tar.gz.manifest.json",
+      "sha256": "bfaefb2223bbdf8321e705ff390e787edfe166301afaa425806034e7f1f84984",
+      "compatibility_symlink": true
+    },
+    {
+      "original": "/home/wang/kitty/LLMBO_Para/runs/formal-30seed-stopped-20261120T0625Z.tar.gz",
+      "canonical": "/home/wang/kitty/LLMBO_Para/experiments/01_ablation/archives/formal-30seed-stopped-20261120T0625Z.tar.gz",
+      "sha256": "6a3d605e7890cce6b57ff5da025a497c03b5b7f55748349147b7956d72bd1eb9",
+      "compatibility_symlink": true
+    },
+    {
+      "original": "/home/wang/kitty/LLMBO_Para/runs/formal-30seed-stopped-20261120T0625Z.tar.gz.manifest.json",
+      "canonical": "/home/wang/kitty/LLMBO_Para/experiments/01_ablation/archives/formal-30seed-stopped-20261120T0625Z.tar.gz.manifest.json",
+      "sha256": "dc51d5a81d421c899d3b94e9f18ae69f3d474dc45e27cf7d80b92f7d37473936",
+      "compatibility_symlink": true
+    }
+  ],
+  "original_campaign_content_unchanged": true,
+  "raw_directory_inode_preserved": true,
+  "raw_tree_before": {
+    "sha256_of_relative_paths_inodes_sizes_mtimes": "0c57e13a60d3ea40f2283a0d494fc9760bb6844619514834791fdc864facfe8c",
+    "files": 125228,
+    "symlinks": 0,
+    "total_regular_file_bytes": 3498633161
+  },
+  "raw_tree_after": {
+    "sha256_of_relative_paths_inodes_sizes_mtimes": "0c57e13a60d3ea40f2283a0d494fc9760bb6844619514834791fdc864facfe8c",
+    "files": 125228,
+    "symlinks": 0,
+    "total_regular_file_bytes": 3498633161
+  },
+  "critical_file_sha256": {
+    "protocol.json": "3ac0a837a24714309dded6ef90b511b1b4caf1285d8878955a529e4fb493cab7",
+    "base-config.json": "d22625ada0287f555716baf8320c21c45c4383f11d5ffed1f94a103f81effd80",
+    "status.json": "398451ec76e77523c7668a4e7eaf7c5faffe9429392634a5fe78efa2137552fe",
+    "analysis-final-20261121/summary.json": "9570caafff33280ef8fdb760561dc02f181fe791629354c1de568a87b2a9a3ec",
+    "analysis-final-20261121/per_seed_metrics.csv": "1b71782d2fe6ffef0a970a324b710b111b801759e1c9e36ca322826856eb324b",
+    "analysis-final-20261121/candidate_trajectories.csv": "0c707207fa04384cd28194db4eaebfbb17f98e23e7baa210d19916ddc38c57d2",
+    "analysis-final-20261121/paired_comparisons.csv": "5bdd47cd2f6d6cb33b899739bdf3dcb58d2c4b3efda049535ae69328d79a223c"
+  },
+  "transferred_file_hashes_verified": true,
+  "authoritative_word_sha256": "d127c4d0443506bc3b1e1fdf131d85be9eb9903b83d8f4ddbe696f0ecd8015d4",
+  "selected_seeds": [
+    192583,
+    446704,
+    993676,
+    713332,
+    211290,
+    644353,
+    853734,
+    845958,
+    245821,
+    328096,
+    711237,
+    673607
+  ],
+  "no_simulation_or_api_run": true,
+  "no_environment_or_credentials_changed": true
+}

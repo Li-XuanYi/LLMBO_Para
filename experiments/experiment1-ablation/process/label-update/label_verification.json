@@ -1,0 +1,14 @@
+{
+  "source_before_sha256": "d127c4d0443506bc3b1e1fdf131d85be9eb9903b83d8f4ddbe696f0ecd8015d4",
+  "source_after_sha256": "789301c50677b493fa8c11486b54b0dbce34ae4bb7ad94926ad091e74bc466b6",
+  "numeric_values_verified_unchanged": 384,
+  "source_csv_numeric_values_match": true,
+  "original_paragraphs_unchanged": true,
+  "new_Chinese_text_added": false,
+  "label_replacements_per_metric": 12,
+  "new_labels": [
+    "End-to-End HV-AUC",
+    "Post-Init Early10 HV-AUC"
+  ],
+  "pdf_pages": 4
+}

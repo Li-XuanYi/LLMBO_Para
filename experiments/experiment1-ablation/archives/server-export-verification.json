@@ -1,0 +1,24 @@
+{
+  "verification": [
+    {
+      "archive": "experiment1-ablation-raw-20261205.tar.gz",
+      "bytes": 816675608,
+      "sha256": "f92a51e34d656f0720b2c630d140e8ecf8bdc5ddac1cc0208f4fadf766046dc2",
+      "files": 125226,
+      "all_member_hashes_verified": true,
+      "excluded_count": 2,
+      "redacted_file_count": 588,
+      "credential_redactions": 784
+    },
+    {
+      "archive": "experiment1-ablation-metadata-v2-20261205.tar.gz",
+      "bytes": 21067305,
+      "sha256": "3d6b81ed0dfc8341d8ee33353daee95036cc5eb5693229d5913901147af57809",
+      "files": 128,
+      "all_member_hashes_verified": true,
+      "excluded_count": 0,
+      "redacted_file_count": 0,
+      "credential_redactions": 0
+    }
+  ]
+}

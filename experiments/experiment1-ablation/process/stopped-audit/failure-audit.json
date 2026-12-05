@@ -1,0 +1,138 @@
+{
+  "created_utc": "2026-11-20T06:36:01.107804+00:00",
+  "status": "stopped_failure_evidence_only",
+  "protocol_sha256": "3ac0a837a24714309dded6ef90b511b1b4caf1285d8878955a529e4fb493cab7",
+  "stop": {
+    "status": "failed_preserved",
+    "seed": 564973,
+    "phase": "A01",
+    "reason": "RuntimeError: Six cumulative invalid LLM replies; campaign stopped",
+    "type": "RuntimeError",
+    "utc": "2026-11-20T06:25:29.582158+00:00",
+    "counts": {
+      "DFN": 663,
+      "API": 91
+    }
+  },
+  "started_seeds": [
+    {
+      "seed": 564973,
+      "status": "failed_preserved",
+      "failure_phase": "A01",
+      "reason": "RuntimeError: Six cumulative invalid LLM replies; campaign stopped",
+      "DFN": 663,
+      "API": 91,
+      "completed_arms": [
+        "A00",
+        "A11",
+        "A10"
+      ],
+      "ledger_hash_verified": true
+    },
+    {
+      "seed": 713332,
+      "status": "failed_preserved",
+      "failure_phase": "A00",
+      "reason": "Campaign stop flag set by another failed arm",
+      "DFN": 633,
+      "API": 101,
+      "completed_arms": [
+        "A01",
+        "A11",
+        "A10"
+      ],
+      "ledger_hash_verified": true
+    }
+  ],
+  "completed_arms": 6,
+  "complete_four_arm_seeds": 0,
+  "actual_charged_calls": {
+    "DFN": 1296,
+    "API": 192
+  },
+  "invalid_requests": 6,
+  "invalid_http_codes": {
+    "503": 6
+  },
+  "completed_arm_descriptive_metrics": [
+    {
+      "seed": 564973,
+      "arm": "A00",
+      "BO_rounds": 50,
+      "calls_including_initialization": 198,
+      "HV_at_completed_budget": 0.984123218836287,
+      "representative_voltage_RMSE_mV": 2.7384666588787416,
+      "representative_voltage_MAE_mV": 2.517415149274066,
+      "representative_temperature_RMSE_K": 0.006310184864677884,
+      "representative_temperature_MAE_K": 0.005518625074904277,
+      "independent_deep_audit_passed": true
+    },
+    {
+      "seed": 564973,
+      "arm": "A11",
+      "BO_rounds": 50,
+      "calls_including_initialization": 198,
+      "HV_at_completed_budget": 0.9580381054867537,
+      "representative_voltage_RMSE_mV": 6.310766827018719,
+      "representative_voltage_MAE_mV": 6.209925710910957,
+      "representative_temperature_RMSE_K": 0.03748562332527098,
+      "representative_temperature_MAE_K": 0.031461162044587626,
+      "independent_deep_audit_passed": true
+    },
+    {
+      "seed": 564973,
+      "arm": "A10",
+      "BO_rounds": 50,
+      "calls_including_initialization": 198,
+      "HV_at_completed_budget": 0.959136579120524,
+      "representative_voltage_RMSE_mV": 6.938372369753234,
+      "representative_voltage_MAE_mV": 5.099492425183577,
+      "representative_temperature_RMSE_K": 0.021704767832303327,
+      "representative_temperature_MAE_K": 0.018004237528676487,
+      "independent_deep_audit_passed": true
+    },
+    {
+      "seed": 713332,
+      "arm": "A01",
+      "BO_rounds": 50,
+      "calls_including_initialization": 198,
+      "HV_at_completed_budget": 0.9709005798462375,
+      "representative_voltage_RMSE_mV": 3.5481523040343093,
+      "representative_voltage_MAE_mV": 2.5328454612010276,
+      "representative_temperature_RMSE_K": 0.04721923192340616,
+      "representative_temperature_MAE_K": 0.03896495143684812,
+      "independent_deep_audit_passed": true
+    },
+    {
+      "seed": 713332,
+      "arm": "A11",
+      "BO_rounds": 50,
+      "calls_including_initialization": 198,
+      "HV_at_completed_budget": 0.9820822493379514,
+      "representative_voltage_RMSE_mV": 5.4065499281411675,
+      "representative_voltage_MAE_mV": 4.77431651344274,
+      "representative_temperature_RMSE_K": 0.020070879830273922,
+      "representative_temperature_MAE_K": 0.017632801275857177,
+      "independent_deep_audit_passed": true
+    },
+    {
+      "seed": 713332,
+      "arm": "A10",
+      "BO_rounds": 50,
+      "calls_including_initialization": 198,
+      "HV_at_completed_budget": 0.977153315259633,
+      "representative_voltage_RMSE_mV": 2.5128638151116114,
+      "representative_voltage_MAE_mV": 2.4464625598662524,
+      "representative_temperature_RMSE_K": 0.02463404163048156,
+      "representative_temperature_MAE_K": 0.020865451619459106,
+      "independent_deep_audit_passed": true
+    }
+  ],
+  "inference": "No complete four-arm seed; no planned paired inference or method ranking",
+  "notes": [
+    "Six HTTP 503 failures occurred before JSON decoding; no raw completion was received.",
+    "No retry, rerun, provider change, parser installation, or seed replacement was performed.",
+    "Charged DFN attempts can exceed saved complete evaluations when termination interrupts a candidate.",
+    "No API request or DFN solve is made by this offline audit."
+  ]
+}

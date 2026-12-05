@@ -1,0 +1,23 @@
+﻿{
+    "engine":  "Microsoft Word COM, task-specific desktop-user script",
+    "user":  "狂铁\\Lenovo",
+    "session_id":  1,
+    "input_sha256":  "D127C4D0443506BC3B1E1FDF131D85BE9EB9903B83D8F4DDBE696F0ECD8015D4",
+    "backup":  "D:\\A科研相关\\参数识别\\outputs\\ablation_labels_20261121\\消融实验结果_修改前备份.docx",
+    "word_version":  "16.0",
+    "preflight_save_and_export":  true,
+    "tables_before":  12,
+    "pages_before":  4,
+    "replacement_counts":  {
+                               "End-to-End HV-AUC":  12,
+                               "Post-Init Early10 HV-AUC":  12
+                           },
+    "tables_after":  12,
+    "pages_after":  4,
+    "output":  "D:\\A科研相关\\参数识别\\outputs\\ablation_labels_20261121\\消融实验结果_命名修订.docx",
+    "pdf":  "D:\\A科研相关\\参数识别\\outputs\\ablation_labels_20261121\\消融实验结果_命名修订.pdf",
+    "status":  "completed",
+    "new_word_processes_after_cleanup":  [
+                                             10000
+                                         ]
+}

@@ -1,0 +1,26 @@
+SOURCE AND SCOPE
+Source: D:\A科研相关\参数识别\消融实验结果.docx
+SHA-256: d127c4d0443506bc3b1e1fdf131d85be9eb9903b83d8f4ddbe696f0ecd8015d4
+Seed order: 192583, 446704, 993676, 713332, 211290, 644353, 853734, 845958, 245821, 328096, 711237, 673607
+n = 12 selected paired seeds; 4 methods; 8 metrics; 384 source values.
+Full framework = WarmStart + BO + Region.
+Every plotted number comes directly from the supplied Word tables. HV references, IGD+ reference sets, AUC normalization and representative-point selection are inherited from those tables, and are not redefined here. No raw histories, simulations, external metric files or LLM APIs are used. The Word file supplies scalar summaries, not convergence trajectories.
+The figures describe the selected seed set; no p values or significance stars are attached to this post-selected subset.
+
+EXPORT
+All figures are 180 mm wide. PNG/TIFF are 600 dpi; PDF/SVG are vector. SVG text remains editable. Colors and marker encodings are consistent across figures. Grayscale previews and layout checks are in qa/.
+
+01_optimization_metrics
+Optimization outcomes for the 12 selected paired seeds. Panels: (a) Final HV, (b) Full-Budget HV-AUC, (c) Early 10-Round HV-AUC, and (d) IGD+. Higher HV/AUC and lower IGD+ are preferred. Boxes show the 25th-75th percentiles and median; whiskers extend to the most extreme observations within 1.5 IQR. All 12 selected seeds are shown as points, including observations beyond whiskers. Gray lines join the same seed across methods. Open black-edged diamonds denote arithmetic means. 
+
+02_fitting_errors
+Fitting errors for the 12 selected paired seeds: voltage and temperature RMSE (a,b), and voltage and temperature MAE (c,d). Voltage is in mV and temperature is in K. Lower is better. Boxes show the 25th-75th percentiles and median; whiskers extend to the most extreme observations within 1.5 IQR. All 12 selected seeds are shown as points, including observations beyond whiskers. Gray lines join the same seed across methods. Open black-edged diamonds denote arithmetic means. 
+
+03_paired_improvements
+Paired improvements of the full framework over each of the three baselines. For HV/AUC the difference is full minus baseline; for IGD+ it is baseline minus full, so positive always favors the full framework. Points show all 12 paired differences; open diamonds show their means; black segments show 95% percentile bootstrap intervals with 20,000 joint seed resamples and random seed 20261121. Labels give wins/ties/losses using absolute tolerance 1e-12. These are descriptive intervals conditional on the supplied selected seed set, not confirmatory tests.
+
+04_optimization_by_seed
+Per-seed Final HV, Full-Budget HV-AUC, Early 10-Round HV-AUC, and IGD+. Seeds follow the Word document order. Small horizontal offsets separate the four methods within each seed; there is no numeric distance meaning between seed labels.
+
+05_fitting_errors_by_seed
+Per-seed voltage and temperature RMSE (a,b), and MAE (c,d). Seeds follow the Word document order. Small horizontal offsets distinguish methods. No values have been replaced by records from previous experiment outputs.

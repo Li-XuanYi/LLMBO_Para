@@ -1,0 +1,67 @@
+{
+  "version": "recovery-v1",
+  "created_utc": "2026-11-20T07:01:08.679483+00:00",
+  "protocol_sha256": "3ac0a837a24714309dded6ef90b511b1b4caf1285d8878955a529e4fb493cab7",
+  "authorization": "User: API has recovered; continue running (2026-11-20)",
+  "reason": "Six HTTP 503 responses stopped the original coordinator",
+  "policy": "Keep every completed arm and paired pool; rerun only interrupted arms from the identical signed pool; all remaining seeds use frozen workers",
+  "checkpoint_finding": "No native exact sequential MOOptimizer checkpoint restoration",
+  "selection_rule": "No outcome-based seed, arm, or attempt selection; first recovery attempt only; another failed phase stops the entire campaign",
+  "scientific_changes": [],
+  "originals": {
+    "564973": {
+      "state_sha256": "0081c92b56a4b8c766dd5b779b960cf23104dce8ad4f7259072b28ae2e105daa",
+      "original_ledger_sha256": "7fe759974c10e6f67261adc06f6b92e27bf3e56f75f4261ef136fb5580674704",
+      "counts": {
+        "DFN": 663,
+        "API": 91
+      },
+      "overhead_counts": {
+        "DFN": 117,
+        "API": 40
+      },
+      "completed_arms": [
+        "A00",
+        "A11",
+        "A10"
+      ],
+      "missing_arms": [
+        "A01"
+      ]
+    },
+    "713332": {
+      "state_sha256": "e1e642068bb8f011d0a7dfc2fced86dc858fbb68868268cf0452986ff7ef58bb",
+      "original_ledger_sha256": "493660a188e238064cd52da96b33284990815a5ff5aab20cb2b91fcfcfd1a9de",
+      "counts": {
+        "DFN": 633,
+        "API": 101
+      },
+      "overhead_counts": {
+        "DFN": 87,
+        "API": 0
+      },
+      "completed_arms": [
+        "A01",
+        "A11",
+        "A10"
+      ],
+      "missing_arms": [
+        "A00"
+      ]
+    }
+  },
+  "original_actual_counts": {
+    "DFN": 1296,
+    "API": 192
+  },
+  "probe_counts": {
+    "DFN": 0,
+    "API": 1
+  },
+  "call_caps_unchanged": {
+    "DFN_hard_cap": 29520,
+    "API_hard_cap": 3090
+  },
+  "cost_policy": "Retained arms keep their fixed method budgets; discarded attempts and the recovery probe are disclosed as additional actual campaign costs",
+  "code_sha256": "209d0d1076ef17c0ca8bdbc6e0578886e5d09086376472c3eae37311210f2a3f"
+}

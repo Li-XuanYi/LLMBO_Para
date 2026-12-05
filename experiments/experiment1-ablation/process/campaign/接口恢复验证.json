@@ -1,0 +1,53 @@
+{
+  "started_utc": "2026-11-20T06:57:28.484932+00:00",
+  "protocol_sha256": "3ac0a837a24714309dded6ef90b511b1b4caf1285d8878955a529e4fb493cab7",
+  "original_payload_sha256": "ad6e1671d3c95ecd32eab5c6714a9df702468c188b0a5448de138d0dabc52726",
+  "API": 1,
+  "DFN": 0,
+  "purpose": "Provider recovery check; never an optimization observation",
+  "endpoint": "https://newapi.xinghengcode.shop/v1/chat/completions",
+  "model": "deepseek-v4.1-flash",
+  "timeout_s": 180,
+  "passed": true,
+  "status": "completed",
+  "ok": true,
+  "HTTP": 200,
+  "elapsed_s": 7.131,
+  "reported_model": "deepseek-v4.1-flash",
+  "usage": {
+    "prompt_tokens": 16045,
+    "completion_tokens": 126,
+    "total_tokens": 16171,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0,
+      "cached_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 16045,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "prompt_cache_write_tokens": 0,
+    "completion_thinking_tokens": 0,
+    "credit": 1.07,
+    "cached_tokens": 0,
+    "quota": {
+      "model": "deepseek-v4.1-flash",
+      "percent": 22,
+      "reset_at": "1795243239",
+      "shared_models": []
+    }
+  },
+  "finish_reason": "stop",
+  "region_kind": "region",
+  "finished_utc": "2026-11-20T06:57:35.870798+00:00"
+}
