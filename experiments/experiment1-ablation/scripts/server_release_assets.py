@@ -5,6 +5,7 @@ import hashlib
 import http.client
 import json
 from pathlib import Path
+import socket
 import sys
 import tarfile
 from urllib.parse import quote
@@ -53,10 +54,14 @@ def verify(name):
             'credential_redactions': sum(r['count'] for r in manifest['credential_redactions'])}
 
 
-def upload(path, release_id, token):
+def upload(path, release_id, token, tunnel=False):
     size = path.stat().st_size
     print(json.dumps({'upload_started': path.name, 'bytes': size}), flush=True)
     connection = http.client.HTTPSConnection('uploads.github.com', timeout=180)
+    if tunnel:
+        # TLS still authenticates uploads.github.com; SSH forwards the TCP stream.
+        connection._create_connection = lambda address, timeout=180, source_address=None: socket.create_connection(
+            ('127.0.0.1', 48491), timeout, source_address)
     endpoint = f'/repos/{REPO}/releases/{release_id}/assets?name={quote(path.name)}'
     connection.putrequest('POST', endpoint)
     connection.putheader('Authorization', 'Bearer ' + token)
@@ -90,8 +95,8 @@ def main():
     token = request['token']
     release_id = int(request['release_id'])
     for name in ASSETS:
-        upload(ROOT / name, release_id, token)
-        upload(ROOT / (name + '.manifest.json'), release_id, token)
+        upload(ROOT / name, release_id, token, request.get('tunnel', False))
+        upload(ROOT / (name + '.manifest.json'), release_id, token, request.get('tunnel', False))
 
 
 if __name__ == '__main__':

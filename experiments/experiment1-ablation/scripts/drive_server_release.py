@@ -18,11 +18,16 @@ def main():
         if args.release_id is None:
             parser.error('--release-id is required for uploads')
         request['release_id'] = args.release_id
+        request['tunnel'] = True
         request['token'] = subprocess.run(['gh', 'auth', 'token'], check=True,
                                            capture_output=True, text=True).stdout.strip()
     command = ['ssh', '-T', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=15',
                '-o', 'IPQoS=none', '-o', 'ServerAliveInterval=15',
-               '-o', 'ServerAliveCountMax=4', '107',
+               '-o', 'ServerAliveCountMax=4']
+    if not args.verify:
+        command += ['-o', 'ExitOnForwardFailure=yes', '-R',
+                    '127.0.0.1:48491:uploads.github.com:443']
+    command += ['107',
                'python3 /home/wang/kitty/LLMBO_Para/exports-release-assets-experiment1.py']
     result = subprocess.run(command, input=json.dumps(request), text=True,
                             encoding='utf8', capture_output=True, timeout=1800)
