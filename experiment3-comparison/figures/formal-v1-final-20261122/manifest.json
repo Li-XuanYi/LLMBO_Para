@@ -1,0 +1,320 @@
+{
+  "created_utc": "2026-11-22T13:48:35.973053+00:00",
+  "source": "D:\\A\u79d1\u7814\u76f8\u5173\\\u53c2\u6570\u8bc6\u522b\\experiments\\03_llm_comparison\\analysis\\formal-v1-final-20261122",
+  "source_sha256": {
+    "api_logical_calls.csv": "0b9ab87a71626188e53f0e6b5b402a12158f6bc92820ad59223136bb85a47cf8",
+    "api_physical_attempts.csv": "7b1ea743b30bd21a3f6f6aad5271ba305c8208cfba792a9dcba6d1e94811cab8",
+    "coverage.csv": "6c427de6f4485f1560b9e78122d6105951ba19ab742a6cd6c9c4b395eb271ba1",
+    "excluded_seed_costs.csv": "b9106394652fd37e969d2c2d8017fc0a4b6793089a6788967143caa8633d5c70",
+    "paired.csv": "747dbcb7588fbf0102a96917f45c761ee75486029181674128895f55aaf15b7b",
+    "per_seed_metrics.csv": "997ff2e30a2bbcedd8c2f3b03f2b085ae89ae995e58058afdb9be0dacb05d25a",
+    "phase_costs.csv": "4e1dc0b8d917a9229249f96f43d3e8cb38027d02fa2227778b4b66154db74230",
+    "report_manifest.json": "d4137dc6ce8ce92fdb859aca07c770f94361e4185897629c97a1ad42f4e3a654",
+    "summary.csv": "de2e7dc01a253fd13192fc4820032d40f6e493d9c8d671447b053e16cb42a54d",
+    "targets.csv": "f80ab126631df0b653a259ecee5eb5538a5e66b060b530706e0e87713ed595e3",
+    "target_summary.csv": "a7c4640623fb4d9516f1f6b03483410f7df5d9e054aec687ea08a49ace54e0af"
+  },
+  "source_unchanged": true,
+  "completed_arms": 80,
+  "models": [
+    "deepseek-v4.1-flash",
+    "deepseek-v4-pro",
+    "gpt-6.1-sol",
+    "glm-5.3-flash",
+    "gemini-4-hydrogen",
+    "grok-4.7",
+    "kimi-k3.1-pro",
+    "claude-opus-5-5"
+  ],
+  "seeds": [
+    192583,
+    446704,
+    993676,
+    713332,
+    211290
+  ],
+  "metrics": [
+    "Final HV",
+    "End-to-End HV-AUC",
+    "Post-Init Early10 HV-AUC",
+    "IGD+",
+    "Voltage RMSE (mV)",
+    "Temperature RMSE (K)",
+    "Voltage MAE (mV)",
+    "Temperature MAE (K)"
+  ],
+  "main_pooled_models": [
+    "deepseek-v4.1-flash",
+    "deepseek-v4-pro",
+    "gemini-4-hydrogen",
+    "grok-4.7",
+    "kimi-k3.1-pro",
+    "claude-opus-5-5"
+  ],
+  "provider_changing_models": [
+    "gpt-6.1-sol",
+    "glm-5.3-flash"
+  ],
+  "mixed_provider_arms": [
+    {
+      "model": "gpt-6.1-sol",
+      "seed": "446704",
+      "arm": "A11"
+    },
+    {
+      "model": "glm-5.3-flash",
+      "seed": "192583",
+      "arm": "A11"
+    }
+  ],
+  "uses_api": false,
+  "uses_DFN_solver": false,
+  "modifies_experiment1": false,
+  "checks": [
+    "80 unique complete arms",
+    "fixed 198-solve budget",
+    "means and sample SD reconcile with frozen summary",
+    "MAE <= RMSE",
+    "final HV matches final-round HV",
+    "initial HV <= final HV",
+    "finite nonnegative metrics",
+    "English figure labels",
+    "all exported text inside canvas",
+    "source hashes unchanged"
+  ],
+  "limitations": [
+    "No new raw-trajectory audit in this plotting pass",
+    "Selected seeds, one synthetic dataset",
+    "Provider changes prevent unconditional eight-model ranking",
+    "n=1 strata have no SD or bootstrap CI",
+    "Cost tariff unavailable",
+    "Token counts can be incomplete",
+    "Observed compute times include scheduling and provider effects"
+  ],
+  "figure_width_mm": 180,
+  "raster_dpi": 600,
+  "bootstrap_resamples": 20000,
+  "bootstrap_seed": 20261121,
+  "figures": [
+    {
+      "name": "01_optimization_metrics",
+      "files": [
+        "01_optimization_metrics.png",
+        "01_optimization_metrics.pdf",
+        "01_optimization_metrics.svg",
+        "01_optimization_metrics.tiff"
+      ],
+      "text_inside_canvas": true,
+      "caption": "Optimization metrics for six supplier-consistent routes.  Small points are the five seeds; outlined symbols and segments show means +/- sample SD. Only six supplier-consistent routes are pooled in this panel. The common HV reference is (100 mV, 1 K). End-to-End HV-AUC is the interval-normalized area on DFN calls [0,198], including initialization. Post-Init Early10 HV-AUC is the interval-normalized area on post-initialization BO rounds [0,10]. These have different integration origins and are not early and full prefix means on one axis."
+    },
+    {
+      "name": "02_fitting_errors",
+      "files": [
+        "02_fitting_errors.png",
+        "02_fitting_errors.pdf",
+        "02_fitting_errors.svg",
+        "02_fitting_errors.tiff"
+      ],
+      "text_inside_canvas": true,
+      "caption": "RMSE and MAE of one fixed balanced representative per run; voltage in mV, temperature in K.  Small points are the five seeds; outlined symbols and segments show means +/- sample SD. Only six supplier-consistent routes are pooled in this panel. "
+    },
+    {
+      "name": "03_provider_strata_optimization",
+      "files": [
+        "03_provider_strata_optimization.png",
+        "03_provider_strata_optimization.pdf",
+        "03_provider_strata_optimization.svg",
+        "03_provider_strata_optimization.tiff"
+      ],
+      "text_inside_canvas": true,
+      "caption": "GPT and GLM optimization results separated by actual WarmStart/Region provider. Each stratum's n is explicit. Arrows identify mixed-provider arms; singletons have no SD. The common HV reference is (100 mV, 1 K). End-to-End HV-AUC is the interval-normalized area on DFN calls [0,198], including initialization. Post-Init Early10 HV-AUC is the interval-normalized area on post-initialization BO rounds [0,10]. These have different integration origins and are not early and full prefix means on one axis."
+    },
+    {
+      "name": "04_provider_strata_fitting",
+      "files": [
+        "04_provider_strata_fitting.png",
+        "04_provider_strata_fitting.pdf",
+        "04_provider_strata_fitting.svg",
+        "04_provider_strata_fitting.tiff"
+      ],
+      "text_inside_canvas": true,
+      "caption": "GPT and GLM representative fitting errors, separated by actual provider. Each stratum's n is explicit; no supplier strata are silently pooled."
+    },
+    {
+      "name": "05_region_paired_improvements",
+      "files": [
+        "05_region_paired_improvements.png",
+        "05_region_paired_improvements.pdf",
+        "05_region_paired_improvements.svg",
+        "05_region_paired_improvements.tiff"
+      ],
+      "text_inside_canvas": true,
+      "caption": "Paired benefit of adding Region. For HV/AUC: A11 minus A10; for IGD+: A10 minus A11. Positive favors A11. Individual seed differences, mean diamonds and descriptive 95% percentile bootstrap intervals (20,000 resamples; seed 20261121). Only same-seed same-provider pairs enter each stratum; singletons have no CI. The common HV reference is (100 mV, 1 K). End-to-End HV-AUC is the interval-normalized area on DFN calls [0,198], including initialization. Post-Init Early10 HV-AUC is the interval-normalized area on post-initialization BO rounds [0,10]. These have different integration origins and are not early and full prefix means on one axis."
+    },
+    {
+      "name": "06_backends_vs_deepseek_flash",
+      "files": [
+        "06_backends_vs_deepseek_flash.png",
+        "06_backends_vs_deepseek_flash.pdf",
+        "06_backends_vs_deepseek_flash.svg",
+        "06_backends_vs_deepseek_flash.tiff"
+      ],
+      "text_inside_canvas": true,
+      "caption": "Backend contrasts versus requested DeepSeek Flash, copied from the frozen paired report and split by actual providers. W/T/L gives wins/ties/losses for the displayed route against Flash. Intervals use the frozen seed bootstrap; n=1 has no inferred CI or win-rate test. No adjusted p value in the available comparison table is below 0.05."
+    },
+    {
+      "name": "07_targets_and_effort",
+      "files": [
+        "07_targets_and_effort.png",
+        "07_targets_and_effort.pdf",
+        "07_targets_and_effort.svg",
+        "07_targets_and_effort.tiff"
+      ],
+      "text_inside_canvas": true,
+      "caption": "Two fixed targets: HV >= 0.97 and one candidate satisfying voltage RMSE <= 3 mV and temperature RMSE <= 0.03 K. Hits are counted out of five. Capped effort assigns 198 solves to misses; hit-only means and secondary targets are retained in the CSV tables."
+    },
+    {
+      "name": "08_resource_costs",
+      "files": [
+        "08_resource_costs.png",
+        "08_resource_costs.pdf",
+        "08_resource_costs.svg",
+        "08_resource_costs.tiff"
+      ],
+      "text_inside_canvas": true,
+      "caption": "Completed independent-arm resource attribution. Shared WarmStart is charged to either arm; only actual phase totals should be summed for campaign cost. Mean +/- SD and individual seed points. Token means use only available run totals, with n explicitly marked; absent totals are not imputed as zero. Observed timing is conditional on parallel scheduling and provider latency. No verified monetary tariff is available."
+    },
+    {
+      "name": "09_region_mechanism",
+      "files": [
+        "09_region_mechanism.png",
+        "09_region_mechanism.pdf",
+        "09_region_mechanism.svg",
+        "09_region_mechanism.tiff"
+      ],
+      "text_inside_canvas": true,
+      "caption": "Region invalid responses and selection changes per 50 requests, GP fitting time and physical HTTP attempts. Mean +/- SD and individual seeds. A selection change is a mechanism diagnostic, not evidence of an objective improvement. Retried/abandoned phases remain in the separate cost ledger."
+    },
+    {
+      "name": "10_target_hit_curves",
+      "files": [
+        "10_target_hit_curves.png",
+        "10_target_hit_curves.pdf",
+        "10_target_hit_curves.svg",
+        "10_target_hit_curves.tiff"
+      ],
+      "text_inside_canvas": true,
+      "caption": "Empirical fraction of the five seeds reaching each prespecified target versus cumulative DFN calls, using recorded first-hit calls. Misses remain non-hits at 198; no trajectories are inferred from AUC endpoints. Six supplier-consistent model routes; no sampling-uncertainty band is implied."
+    },
+    {
+      "name": "seed_192583_optimization",
+      "files": [
+        "seed_192583_optimization.png",
+        "seed_192583_optimization.pdf",
+        "seed_192583_optimization.svg",
+        "seed_192583_optimization.tiff"
+      ],
+      "text_inside_canvas": true,
+      "caption": "Seed 192583: all eight requested routes and both arms, with all four optimization metrics. Asterisks flag provider-changing GPT and GLM routes; use provider tables to interpret them. The common HV reference is (100 mV, 1 K). End-to-End HV-AUC is the interval-normalized area on DFN calls [0,198], including initialization. Post-Init Early10 HV-AUC is the interval-normalized area on post-initialization BO rounds [0,10]. These have different integration origins and are not early and full prefix means on one axis."
+    },
+    {
+      "name": "seed_192583_fitting",
+      "files": [
+        "seed_192583_fitting.png",
+        "seed_192583_fitting.pdf",
+        "seed_192583_fitting.svg",
+        "seed_192583_fitting.tiff"
+      ],
+      "text_inside_canvas": true,
+      "caption": "Seed 192583: voltage and temperature RMSE/MAE for each arm's single balanced representative. Asterisks flag provider-changing routes. All numbers come from the frozen per-seed report."
+    },
+    {
+      "name": "seed_446704_optimization",
+      "files": [
+        "seed_446704_optimization.png",
+        "seed_446704_optimization.pdf",
+        "seed_446704_optimization.svg",
+        "seed_446704_optimization.tiff"
+      ],
+      "text_inside_canvas": true,
+      "caption": "Seed 446704: all eight requested routes and both arms, with all four optimization metrics. Asterisks flag provider-changing GPT and GLM routes; use provider tables to interpret them. The common HV reference is (100 mV, 1 K). End-to-End HV-AUC is the interval-normalized area on DFN calls [0,198], including initialization. Post-Init Early10 HV-AUC is the interval-normalized area on post-initialization BO rounds [0,10]. These have different integration origins and are not early and full prefix means on one axis."
+    },
+    {
+      "name": "seed_446704_fitting",
+      "files": [
+        "seed_446704_fitting.png",
+        "seed_446704_fitting.pdf",
+        "seed_446704_fitting.svg",
+        "seed_446704_fitting.tiff"
+      ],
+      "text_inside_canvas": true,
+      "caption": "Seed 446704: voltage and temperature RMSE/MAE for each arm's single balanced representative. Asterisks flag provider-changing routes. All numbers come from the frozen per-seed report."
+    },
+    {
+      "name": "seed_993676_optimization",
+      "files": [
+        "seed_993676_optimization.png",
+        "seed_993676_optimization.pdf",
+        "seed_993676_optimization.svg",
+        "seed_993676_optimization.tiff"
+      ],
+      "text_inside_canvas": true,
+      "caption": "Seed 993676: all eight requested routes and both arms, with all four optimization metrics. Asterisks flag provider-changing GPT and GLM routes; use provider tables to interpret them. The common HV reference is (100 mV, 1 K). End-to-End HV-AUC is the interval-normalized area on DFN calls [0,198], including initialization. Post-Init Early10 HV-AUC is the interval-normalized area on post-initialization BO rounds [0,10]. These have different integration origins and are not early and full prefix means on one axis."
+    },
+    {
+      "name": "seed_993676_fitting",
+      "files": [
+        "seed_993676_fitting.png",
+        "seed_993676_fitting.pdf",
+        "seed_993676_fitting.svg",
+        "seed_993676_fitting.tiff"
+      ],
+      "text_inside_canvas": true,
+      "caption": "Seed 993676: voltage and temperature RMSE/MAE for each arm's single balanced representative. Asterisks flag provider-changing routes. All numbers come from the frozen per-seed report."
+    },
+    {
+      "name": "seed_713332_optimization",
+      "files": [
+        "seed_713332_optimization.png",
+        "seed_713332_optimization.pdf",
+        "seed_713332_optimization.svg",
+        "seed_713332_optimization.tiff"
+      ],
+      "text_inside_canvas": true,
+      "caption": "Seed 713332: all eight requested routes and both arms, with all four optimization metrics. Asterisks flag provider-changing GPT and GLM routes; use provider tables to interpret them. The common HV reference is (100 mV, 1 K). End-to-End HV-AUC is the interval-normalized area on DFN calls [0,198], including initialization. Post-Init Early10 HV-AUC is the interval-normalized area on post-initialization BO rounds [0,10]. These have different integration origins and are not early and full prefix means on one axis."
+    },
+    {
+      "name": "seed_713332_fitting",
+      "files": [
+        "seed_713332_fitting.png",
+        "seed_713332_fitting.pdf",
+        "seed_713332_fitting.svg",
+        "seed_713332_fitting.tiff"
+      ],
+      "text_inside_canvas": true,
+      "caption": "Seed 713332: voltage and temperature RMSE/MAE for each arm's single balanced representative. Asterisks flag provider-changing routes. All numbers come from the frozen per-seed report."
+    },
+    {
+      "name": "seed_211290_optimization",
+      "files": [
+        "seed_211290_optimization.png",
+        "seed_211290_optimization.pdf",
+        "seed_211290_optimization.svg",
+        "seed_211290_optimization.tiff"
+      ],
+      "text_inside_canvas": true,
+      "caption": "Seed 211290: all eight requested routes and both arms, with all four optimization metrics. Asterisks flag provider-changing GPT and GLM routes; use provider tables to interpret them. The common HV reference is (100 mV, 1 K). End-to-End HV-AUC is the interval-normalized area on DFN calls [0,198], including initialization. Post-Init Early10 HV-AUC is the interval-normalized area on post-initialization BO rounds [0,10]. These have different integration origins and are not early and full prefix means on one axis."
+    },
+    {
+      "name": "seed_211290_fitting",
+      "files": [
+        "seed_211290_fitting.png",
+        "seed_211290_fitting.pdf",
+        "seed_211290_fitting.svg",
+        "seed_211290_fitting.tiff"
+      ],
+      "text_inside_canvas": true,
+      "caption": "Seed 211290: voltage and temperature RMSE/MAE for each arm's single balanced representative. Asterisks flag provider-changing routes. All numbers come from the frozen per-seed report."
+    }
+  ]
+}

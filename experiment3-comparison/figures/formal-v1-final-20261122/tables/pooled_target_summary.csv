@@ -1,0 +1,5 @@
+﻿arm,target,route_seed_cases,hits,hit_rate,mean_calls_among_hits,mean_capped_calls
+A10,HV >= 0.97,30,17,0.5666666666666667,122.6470588235294,155.3
+A10,Joint RMSE <= 3 mV / 0.03 K,30,12,0.4,125.5,169.0
+A11,HV >= 0.97,30,15,0.5,116.2,157.1
+A11,Joint RMSE <= 3 mV / 0.03 K,30,18,0.6,120.33333333333333,151.4

@@ -1,0 +1,226 @@
+{
+  "created_utc": "2026-11-22T13:18:35.442025+00:00",
+  "source": "/home/wang/kitty/LLMBO_Para/experiments/03_llm_comparison/runs/formal-v1",
+  "queue_snapshot": {
+    "generation": "resume-240s",
+    "state": "finished_with_holds_or_failures",
+    "pid": 2764915,
+    "updated_utc": "2026-11-22T10:08:41.118610+00:00",
+    "workers": 8,
+    "active_routes": [],
+    "timeout_s": 240.0,
+    "completed_pairs": 27,
+    "total_pairs": 47,
+    "routes": {
+      "deepseek-v4.1-flash": {
+        "model": "deepseek-v4.1-flash",
+        "total_pairs": 5,
+        "completed_pairs": 5,
+        "failed_pairs": 0,
+        "state": "completed",
+        "utc": "2026-11-22T04:45:34.481612+00:00",
+        "pid": 2972190,
+        "reason": null,
+        "retry_at": null,
+        "phase": null,
+        "seed": null,
+        "seed_dir": null,
+        "latest_pair": "paused",
+        "retry_seed": null,
+        "identity_retry_provenance": "/home/wang/kitty/LLMBO_Para/experiments/03_llm_comparison/runs/formal-v1/parallel/resume-240s/deepseek-v4.1-flash.s853734.strict-label-retry.json"
+      },
+      "deepseek-v4-pro": {
+        "model": "deepseek-v4-pro",
+        "total_pairs": 5,
+        "completed_pairs": 5,
+        "failed_pairs": 0,
+        "state": "completed",
+        "utc": "2026-11-22T04:45:36.508740+00:00",
+        "pid": 2764925,
+        "reason": null,
+        "retry_at": null,
+        "phase": null,
+        "seed": null,
+        "seed_dir": null,
+        "latest_pair": "paused",
+        "retry_seed": null
+      },
+      "gpt-6.1-sol": {
+        "model": "gpt-6.1-sol",
+        "total_pairs": 5,
+        "completed_pairs": 2,
+        "failed_pairs": 0,
+        "state": "running",
+        "utc": "2026-11-22T09:47:45.017556+00:00",
+        "pid": 3223050,
+        "reason": null,
+        "retry_at": null,
+        "phase": "A11",
+        "seed": 993676,
+        "seed_dir": "/home/wang/kitty/LLMBO_Para/experiments/03_llm_comparison/runs/formal-v1/gpt-6.1-sol/s993676/provider-continuation-v2",
+        "latest_pair": "completed",
+        "retry_seed": null
+      },
+      "glm-5.3-flash": {
+        "model": "glm-5.3-flash",
+        "total_pairs": 5,
+        "completed_pairs": 0,
+        "failed_pairs": 1,
+        "state": "provider_v2_cooldown",
+        "utc": "2026-11-22T09:49:38.059530+00:00",
+        "pid": 3228223,
+        "reason": "RuntimeError: EXP3_PAUSE permanent gateway response 400",
+        "retry_at": "2026-11-22T10:19:38.059515+00:00",
+        "phase": "A11",
+        "seed": 192583,
+        "seed_dir": "/home/wang/kitty/LLMBO_Para/experiments/03_llm_comparison/runs/formal-v1/glm-5.3-flash/s192583/provider-continuation-v2",
+        "latest_pair": "paused",
+        "retry_seed": 192583,
+        "alias_provenance": "/home/wang/kitty/LLMBO_Para/experiments/03_llm_comparison/runs/formal-v1/parallel/resume-240s/glm-5.3-flash.s192583.alias-continuation.json",
+        "gateway_endpoint": "https://napi.kid1412.qzz.io/v1/chat/completions",
+        "provider_generation": "glm-backup-provider-v1"
+      },
+      "gemini-4-hydrogen": {
+        "model": "gemini-4-hydrogen",
+        "total_pairs": 5,
+        "completed_pairs": 5,
+        "failed_pairs": 0,
+        "state": "completed",
+        "utc": "2026-11-22T08:10:50.335068+00:00",
+        "pid": 3041784,
+        "reason": null,
+        "retry_at": null,
+        "phase": null,
+        "seed": null,
+        "seed_dir": null,
+        "latest_pair": "completed",
+        "retry_seed": null
+      },
+      "grok-4.7": {
+        "model": "grok-4.7",
+        "total_pairs": 12,
+        "completed_pairs": 5,
+        "failed_pairs": 1,
+        "state": "paused",
+        "utc": "2026-11-22T10:08:34.674123+00:00",
+        "pid": 2764952,
+        "reason": "RuntimeError: EXP3_PAUSE seed outside the active panel",
+        "retry_at": null,
+        "phase": "llm_v3",
+        "seed": 644353,
+        "seed_dir": "/home/wang/kitty/LLMBO_Para/experiments/03_llm_comparison/runs/formal-v1/grok-4.7/s644353",
+        "latest_pair": "paused",
+        "retry_seed": null
+      },
+      "kimi-k3": {
+        "model": "kimi-k3",
+        "total_pairs": 5,
+        "completed_pairs": 0,
+        "failed_pairs": 1,
+        "state": "paused",
+        "utc": "2026-11-22T06:08:15.782905+00:00",
+        "pid": 3038094,
+        "reason": "",
+        "retry_at": null,
+        "phase": "A11",
+        "seed": 192583,
+        "seed_dir": "/home/wang/kitty/LLMBO_Para/experiments/03_llm_comparison/runs/formal-v1/kimi-k3/s192583/resume-240s-retry",
+        "latest_pair": "paused",
+        "retry_seed": null
+      },
+      "claude-opus-5-5": {
+        "model": "claude-opus-5-5",
+        "total_pairs": 5,
+        "completed_pairs": 5,
+        "failed_pairs": 0,
+        "state": "completed",
+        "utc": "2026-11-22T07:48:34.860830+00:00",
+        "pid": 2910839,
+        "reason": null,
+        "retry_at": null,
+        "phase": null,
+        "seed": null,
+        "seed_dir": null,
+        "latest_pair": "paused",
+        "retry_seed": null
+      }
+    }
+  },
+  "active_routes": [
+    "deepseek-v4.1-flash",
+    "deepseek-v4-pro",
+    "gpt-6.1-sol",
+    "glm-5.3-flash",
+    "gemini-4-hydrogen",
+    "grok-4.7",
+    "kimi-k3.1-pro",
+    "claude-opus-5-5"
+  ],
+  "active_seeds": [
+    192583,
+    446704,
+    993676,
+    713332,
+    211290
+  ],
+  "planned_model_seed_pairs": 40,
+  "planned_arms": 80,
+  "completed_arms": 80,
+  "scope": "completed arms; other slots listed separately",
+  "supplier_policy": "stratified by actual providers; mixed-provider arms excluded from paired tests",
+  "IGD_plus_reference": [
+    [
+      0.0005141327116499644,
+      0.1337686693139785
+    ],
+    [
+      0.0005282717575427473,
+      0.11050654681422832
+    ],
+    [
+      0.0005569616700091521,
+      0.056698963359682664
+    ],
+    [
+      0.0009276184144569592,
+      0.05144717084641268
+    ],
+    [
+      0.0009285762203252375,
+      0.0422353260147016
+    ],
+    [
+      0.0011784646209414447,
+      0.02286629899007824
+    ],
+    [
+      0.0015039865264856805,
+      0.02179073916919812
+    ],
+    [
+      0.001512293184344621,
+      0.00629547270672185
+    ],
+    [
+      0.0035205114955522503,
+      0.00018656439486188596
+    ]
+  ],
+  "tariff": null,
+  "excluded_seed_charges": {
+    "DFN": 1015,
+    "API": 156
+  },
+  "superseded_model_charges": {
+    "DFN": 306,
+    "API": 100
+  },
+  "completed_phase_charges": {
+    "DFN": 13920,
+    "API": 2257
+  },
+  "archived_phase_charges": {
+    "DFN": 1195,
+    "API": 562
+  }
+}

@@ -1,0 +1,12 @@
+﻿model,seed,attempt,exclusion,recorded_status,DFN,API,budget_ledger
+deepseek-v4.1-flash,644353,.,outside_seed_panel,completed,348,54,/home/wang/kitty/LLMBO_Para/experiments/03_llm_comparison/runs/formal-v1/deepseek-v4.1-flash/s644353/budget.jsonl
+deepseek-v4.1-flash,853734,.,outside_seed_panel,paused,198,2,/home/wang/kitty/LLMBO_Para/experiments/03_llm_comparison/runs/formal-v1/deepseek-v4.1-flash/s853734/budget.jsonl
+deepseek-v4.1-flash,853734,resume-240s-retry,outside_seed_panel,failed_preserved,127,48,/home/wang/kitty/LLMBO_Para/experiments/03_llm_comparison/runs/formal-v1/deepseek-v4.1-flash/s853734/resume-240s-retry/budget.jsonl
+deepseek-v4.1-flash,845958,.,outside_seed_panel,paused,0,0,/home/wang/kitty/LLMBO_Para/experiments/03_llm_comparison/runs/formal-v1/deepseek-v4.1-flash/s845958/budget.jsonl
+deepseek-v4-pro,644353,.,outside_seed_panel,failed_preserved,342,52,/home/wang/kitty/LLMBO_Para/experiments/03_llm_comparison/runs/formal-v1/deepseek-v4-pro/s644353/budget.jsonl
+deepseek-v4-pro,853734,.,outside_seed_panel,paused,0,0,/home/wang/kitty/LLMBO_Para/experiments/03_llm_comparison/runs/formal-v1/deepseek-v4-pro/s853734/budget.jsonl
+grok-4.7,644353,.,outside_seed_panel,paused,0,0,/home/wang/kitty/LLMBO_Para/experiments/03_llm_comparison/runs/formal-v1/grok-4.7/s644353/budget.jsonl
+kimi-k3,192583,.,superseded_model,paused,204,5,/home/wang/kitty/LLMBO_Para/experiments/03_llm_comparison/runs/formal-v1/kimi-k3/s192583/budget.jsonl
+kimi-k3,192583,resume-240s,superseded_model,paused,93,75,/home/wang/kitty/LLMBO_Para/experiments/03_llm_comparison/runs/formal-v1/kimi-k3/s192583/resume-240s/budget.jsonl
+kimi-k3,192583,resume-240s-retry,superseded_model,paused,9,20,/home/wang/kitty/LLMBO_Para/experiments/03_llm_comparison/runs/formal-v1/kimi-k3/s192583/resume-240s-retry/budget.jsonl
+claude-opus-5-5,644353,claude-json-fence-v2,outside_seed_panel,paused,0,0,/home/wang/kitty/LLMBO_Para/experiments/03_llm_comparison/runs/formal-v1/claude-opus-5-5/s644353/claude-json-fence-v2/budget.jsonl

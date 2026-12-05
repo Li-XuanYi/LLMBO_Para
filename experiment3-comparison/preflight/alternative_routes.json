@@ -1,0 +1,89 @@
+{
+  "when_utc": "2026-11-21T12:05:21.536935+00:00",
+  "catalog": {
+    "http_status": 200,
+    "status": "ok",
+    "elapsed_s": 0.532,
+    "valid_list": true
+  },
+  "prompt_matches_minimal_chat": true,
+  "timeout_s": 300,
+  "retries": 0,
+  "upstream_identity_verified": false,
+  "routes": {
+    "kimi-k3": {
+      "catalog_exact_match": true,
+      "samples": [
+        {
+          "http_status": 200,
+          "status": "pass",
+          "elapsed_s": 16.299,
+          "reported_model": "k3-256k",
+          "alias_echo": false,
+          "finish_reason": "stop",
+          "has_content": true,
+          "has_reasoning": true,
+          "usage": {
+            "prompt_tokens": 100,
+            "completion_tokens": 88,
+            "total_tokens": 188
+          },
+          "reasoning_tokens": 73
+        },
+        {
+          "http_status": 200,
+          "status": "pass",
+          "elapsed_s": 4.755,
+          "reported_model": "k3-256k",
+          "alias_echo": false,
+          "finish_reason": "stop",
+          "has_content": true,
+          "has_reasoning": true,
+          "usage": {
+            "prompt_tokens": 100,
+            "completion_tokens": 50,
+            "total_tokens": 150
+          },
+          "reasoning_tokens": 35
+        }
+      ]
+    },
+    "deepseek-v4.1-flash": {
+      "catalog_exact_match": true,
+      "samples": [
+        {
+          "http_status": 200,
+          "status": "pass",
+          "elapsed_s": 6.029,
+          "reported_model": "deepseek-v4.1-flash-1017",
+          "alias_echo": false,
+          "finish_reason": "stop",
+          "has_content": true,
+          "has_reasoning": true,
+          "usage": {
+            "prompt_tokens": 44,
+            "completion_tokens": 18,
+            "total_tokens": 62
+          },
+          "reasoning_tokens": 12
+        },
+        {
+          "http_status": 200,
+          "status": "pass",
+          "elapsed_s": 9.21,
+          "reported_model": "deepseek-v4.1-flash-1017",
+          "alias_echo": false,
+          "finish_reason": "stop",
+          "has_content": true,
+          "has_reasoning": true,
+          "usage": {
+            "prompt_tokens": 44,
+            "completion_tokens": 21,
+            "total_tokens": 65
+          },
+          "reasoning_tokens": 15
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "verified_utc": "2026-12-05T08:42:34.722162+00:00",
+  "archive_sha256": "a097c591731270a557efbf9f0030b810eb3d666a8544e135c5457c1ed3d14214",
+  "entries": 113300,
+  "counts": {
+    "unique_payloads": 33251,
+    "hardlinks": 80049
+  },
+  "checks": [
+    "archive hash matches export manifest",
+    "all member paths safe and unique",
+    "all exported sizes and SHA-256 hashes match",
+    "all hardlinks resolve within archive",
+    "no secret-like tokens in payloads",
+    "sensitive JSON fields redacted",
+    "archived final result CSV identical to published table"
+  ]
+}

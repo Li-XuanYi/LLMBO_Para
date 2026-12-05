@@ -1,0 +1,5 @@
+{
+  "authorized_date": "2026-11-22",
+  "seed_selection": "First five in the original manifest order, applied during execution to reduce runtime.",
+  "seeds": [192583, 446704, 993676, 713332, 211290]
+}

@@ -1,0 +1,182 @@
+{
+  "generated_utc": "2026-12-03T09:04:42.625825+00:00",
+  "source": "D:\\A\u79d1\u7814\u76f8\u5173\\\u53c2\u6570\u8bc6\u522b\\experiments\\03_llm_comparison\\analysis\\formal-v1-final-20261122\\per_seed_metrics.csv",
+  "source_sha256": "997ff2e30a2bbcedd8c2f3b03f2b085ae89ae995e58058afdb9be0dacb05d25a",
+  "arm": "A11",
+  "display_order": [
+    "kimi-k3.1-pro",
+    "gemini-4-hydrogen",
+    "grok-4.7",
+    "deepseek-v4-pro",
+    "gpt-6.1-sol",
+    "deepseek-v4.1-flash",
+    "claude-opus-5-5",
+    "glm-5.3-flash"
+  ],
+  "metrics": [
+    {
+      "field": "initial_HV",
+      "higher_is_better": true
+    },
+    {
+      "field": "HV_AUC_rounds_0_10",
+      "higher_is_better": true
+    },
+    {
+      "field": "HV_at_198_DFN_calls",
+      "higher_is_better": true
+    },
+    {
+      "field": "IGD_plus",
+      "higher_is_better": false
+    },
+    {
+      "field": "representative_voltage_RMSE_mV",
+      "higher_is_better": false
+    },
+    {
+      "field": "representative_temperature_RMSE_K",
+      "higher_is_better": false
+    }
+  ],
+  "normalization": "min-max of 3-seed model means separately within each subset; reverse errors",
+  "composite_score": false,
+  "model_colors": {
+    "kimi-k3.1-pro": "#7C922E",
+    "gemini-4-hydrogen": "#8A62BA",
+    "grok-4.7": "#33373C",
+    "deepseek-v4-pro": "#3456C0",
+    "gpt-6.1-sol": "#16997F",
+    "deepseek-v4.1-flash": "#6D9BDE",
+    "claude-opus-5-5": "#CF744D",
+    "glm-5.3-flash": "#287F99"
+  },
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.3",
+  "subsets": {
+    "set_A_993676_211290_713332": {
+      "seeds": [
+        993676,
+        211290,
+        713332
+      ],
+      "n_rows": 24,
+      "mixed_provider_models": [],
+      "average_profile": [
+        0.5871499993217665,
+        0.5737647365945653,
+        0.6447044013456614,
+        0.6544998717494487,
+        0.621780584188755,
+        0.4498543270486272
+      ],
+      "layout_qc": {
+        "heatmap": {
+          "text_items": 65,
+          "outside_canvas": [],
+          "text_overlaps": []
+        },
+        "radar": {
+          "text_items": 58,
+          "outside_canvas": [],
+          "text_overlaps": []
+        }
+      },
+      "best_by_metric": {
+        "initial_HV": [
+          "gemini-4-hydrogen"
+        ],
+        "HV_AUC_rounds_0_10": [
+          "gemini-4-hydrogen"
+        ],
+        "HV_at_198_DFN_calls": [
+          "kimi-k3.1-pro"
+        ],
+        "IGD_plus": [
+          "gemini-4-hydrogen"
+        ],
+        "representative_voltage_RMSE_mV": [
+          "claude-opus-5-5"
+        ],
+        "representative_temperature_RMSE_K": [
+          "gemini-4-hydrogen"
+        ]
+      }
+    },
+    "set_B_446704_211290_713332": {
+      "seeds": [
+        446704,
+        211290,
+        713332
+      ],
+      "n_rows": 24,
+      "mixed_provider_models": [
+        "gpt-6.1-sol"
+      ],
+      "average_profile": [
+        0.5872722631666212,
+        0.4613094693125828,
+        0.582383464691099,
+        0.7449842462383227,
+        0.7810644127631826,
+        0.6326081112242484
+      ],
+      "layout_qc": {
+        "heatmap": {
+          "text_items": 65,
+          "outside_canvas": [],
+          "text_overlaps": []
+        },
+        "radar": {
+          "text_items": 58,
+          "outside_canvas": [],
+          "text_overlaps": []
+        }
+      },
+      "best_by_metric": {
+        "initial_HV": [
+          "grok-4.7"
+        ],
+        "HV_AUC_rounds_0_10": [
+          "gemini-4-hydrogen"
+        ],
+        "HV_at_198_DFN_calls": [
+          "kimi-k3.1-pro"
+        ],
+        "IGD_plus": [
+          "kimi-k3.1-pro"
+        ],
+        "representative_voltage_RMSE_mV": [
+          "kimi-k3.1-pro"
+        ],
+        "representative_temperature_RMSE_K": [
+          "kimi-k3.1-pro"
+        ]
+      }
+    }
+  },
+  "files": {
+    "set_A_993676_211290_713332\\A11_heatmap.pdf": "af2276e4b06058a34c0b1139578a1f111af9e4ad9f34c625b9e7914a52d92c8b",
+    "set_A_993676_211290_713332\\A11_heatmap.png": "85e66be48331dfd5e11301d6d3bfe210ca5e5f044bd59bf41319c2310e4c5555",
+    "set_A_993676_211290_713332\\A11_heatmap.svg": "39bf1552ee0cd627208126e37930ac45796ab34305d82c764553e25c5547f191",
+    "set_A_993676_211290_713332\\A11_heatmap_preview.png": "d3e501e11703b19fcd7e3c5309bb07dff24e77719bb2681ffc9daa5f655db6e5",
+    "set_A_993676_211290_713332\\A11_radar.pdf": "0c812ac441c8f9154d4488734fec952b94b83875a4f60518c9e6b857db798bdc",
+    "set_A_993676_211290_713332\\A11_radar.png": "b2b33645d3600187a65e8ef09c78f381f437a90022f930f56f5eb5239c076798",
+    "set_A_993676_211290_713332\\A11_radar.svg": "2e9688aed9db2d42c851f2a7edfe7082b463f596065a33126af2e8fedd5920d4",
+    "set_A_993676_211290_713332\\A11_radar_preview.png": "b33899cfcda4b843eea00064db4553b04b8aa83b3f56cdaaf780ea306225c35b",
+    "set_A_993676_211290_713332\\figure_captions.txt": "66ebaa519996fc286b37f3a8ab2baefa34756850db86dc1d6a6259582676a018",
+    "set_A_993676_211290_713332\\metric_summary.csv": "fd9283126418daa0ea8a43ad044a6b7d004cfb11e058872a706c0581d7fe3915",
+    "set_A_993676_211290_713332\\source_rows_A11.csv": "6c867a7d5e024e32ef111a7d90eb017cb11ce22a1e2c58517e88a18cb69cbcec",
+    "set_B_446704_211290_713332\\A11_heatmap.pdf": "7f7811677b8dbbeca1fda3e9dfb5e54b6fa9eef2a5585be639245b18b73000ae",
+    "set_B_446704_211290_713332\\A11_heatmap.png": "b46feec65235909248e787fb3f8b1f25efe0e60270b9efa5bf5e5def16f945ed",
+    "set_B_446704_211290_713332\\A11_heatmap.svg": "b6d14e00e1185d2eacdb647eed081adc0e32f7657ea9235e33adfac773a1250b",
+    "set_B_446704_211290_713332\\A11_heatmap_preview.png": "73f98a223ffd6b483fa48362bdf702209b96d61249dc8d5508d80a85ab81a289",
+    "set_B_446704_211290_713332\\A11_radar.pdf": "1a51cb0f24afa1c46a32e07d4aad02eebad993b084c40602300c7814ff6590f0",
+    "set_B_446704_211290_713332\\A11_radar.png": "cd1f82f13ff246271d2c06b66fded7c1ff7fc026d9fb311fb1dea63ee9755187",
+    "set_B_446704_211290_713332\\A11_radar.svg": "3a102251d423c0bb341e4b025a3f123f2ef8e8d0901eb168514bab62f9596b3f",
+    "set_B_446704_211290_713332\\A11_radar_preview.png": "b7b1b76b6ed0c6ced01d8924d786a16d8e6c734c127daa3754f5fc6b53be54ce",
+    "set_B_446704_211290_713332\\figure_captions.txt": "5ea956f9e53ce094b987ab7e63a2d6b1b43bfe6b0cdf69436ec1c54613133572",
+    "set_B_446704_211290_713332\\metric_summary.csv": "4e971381a9f74389eb60310526877cca0e6c7aec74db301c0ddbead5e04d0efc",
+    "set_B_446704_211290_713332\\source_rows_A11.csv": "8bc92d68f50e071cde82670c6002744bfc2689a4f2ff68ffc90ca78997b3dbf4"
+  }
+}

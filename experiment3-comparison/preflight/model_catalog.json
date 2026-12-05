@@ -1,0 +1,73 @@
+{
+  "when_utc": "2026-11-21T11:46:55.171743+00:00",
+  "catalog": {
+    "http_status": 200,
+    "status": "ok",
+    "elapsed_s": 0.418,
+    "valid_list": true,
+    "id_count": 77
+  },
+  "probe_timeout_s": 35,
+  "probe_chat_retries": 0,
+  "upstream_identity_verified": false,
+  "models": {
+    "DeepSeek V4.1 Flash (official route requested)": {
+      "requested": "deepseek-v4.1-flash",
+      "candidates": [
+        "deepseek-v4.1-flash",
+        "deepseek-v4.1-flash-官方"
+      ],
+      "route": "deepseek-v4.1-flash-官方"
+    },
+    "DeepSeek V4 Pro": {
+      "requested": "deepseek-v4-pro",
+      "candidates": [
+        "deepseek-v4-pro"
+      ],
+      "route": "deepseek-v4-pro"
+    },
+    "GPT 6.1 Sol": {
+      "requested": "gpt-6.1-sol",
+      "candidates": [
+        "gpt-6.1-sol"
+      ],
+      "route": "gpt-6.1-sol"
+    },
+    "GLM 5.3 Flash": {
+      "requested": "glm-5.3-flash",
+      "candidates": [
+        "glm-5.3-flash",
+        "glm-5.3-flash-max"
+      ],
+      "route": "glm-5.3-flash"
+    },
+    "Gemini 4 Hydrogen": {
+      "requested": "gemini-4-hydrogen",
+      "candidates": [
+        "gemini-4-hydrogen"
+      ],
+      "route": "gemini-4-hydrogen"
+    },
+    "Grok 4.7": {
+      "requested": "grok-4.7",
+      "candidates": [
+        "grok-4.7"
+      ],
+      "route": "grok-4.7"
+    },
+    "Kimi K3.1 Pro": {
+      "requested": "kimi-k3.1-pro",
+      "candidates": [
+        "kimi-k3.1-pro"
+      ],
+      "route": "kimi-k3.1-pro"
+    },
+    "Claude Opus 5.5": {
+      "requested": "claude-opus-5-5",
+      "candidates": [
+        "claude-opus-5-5"
+      ],
+      "route": "claude-opus-5-5"
+    }
+  }
+}

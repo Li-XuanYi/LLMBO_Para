@@ -1,0 +1,66 @@
+{
+  "created_utc": "2026-12-05T08:44:17.189764+00:00",
+  "experiment": "experiment3-comparison",
+  "completed_arms": 80,
+  "models": 8,
+  "seeds": [
+    192583,
+    446704,
+    993676,
+    713332,
+    211290
+  ],
+  "source_sha256": "997ff2e30a2bbcedd8c2f3b03f2b085ae89ae995e58058afdb9be0dacb05d25a",
+  "final_displayed_models": [
+    "kimi-k3.1-pro",
+    "gemini-4-hydrogen",
+    "grok-4.7",
+    "deepseek-v4-pro",
+    "gpt-6.1-sol",
+    "deepseek-v4.1-flash"
+  ],
+  "final_seeds": [
+    446704,
+    211290,
+    713332
+  ],
+  "figure_families": 26,
+  "preserved_final_scores": 36,
+  "normalization_reference_models": 8,
+  "mixed_provider_arms": [
+    {
+      "model": "gpt-6.1-sol",
+      "seed": "446704",
+      "arm": "A11",
+      "warmstart_provider": "vsllm.cc",
+      "region_provider": "ai.xiaowumin.top"
+    },
+    {
+      "model": "glm-5.3-flash",
+      "seed": "192583",
+      "arm": "A11",
+      "warmstart_provider": "vsllm.cc",
+      "region_provider": "napi.kid1412.qzz.io"
+    }
+  ],
+  "checks": [
+    "80 unique completed arm slots",
+    "198 attributed DFN solves per arm",
+    "nonnegative finite endpoint metrics",
+    "initial HV <= post-init Early10 AUC <= final HV",
+    "end-to-end AUC <= final HV",
+    "same initialization HV within paired arms",
+    "same representative MAE <= RMSE",
+    "final HV equals final-round HV",
+    "36 selected means and scores unchanged from eight-model panel",
+    "final exported figures match original manifest hashes",
+    "secret-like token scan passed"
+  ],
+  "limits": [
+    "No new solver execution",
+    "No new paid API requests",
+    "No new trajectory-level numerical audit in this publication pass",
+    "Gateway model identity not independently verified",
+    "Selected-seed descriptive panels"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "created_utc": "2026-12-05T08:35:52.363781+00:00",
+  "experiment": "experiment3-comparison",
+  "source": "/home/wang/kitty/LLMBO_Para/experiments/03_llm_comparison",
+  "release_tag": "experiment3-comparison-20261205",
+  "counts": {
+    "files": 113300,
+    "uncompressed_bytes": 2846439851,
+    "unique_content_bytes": 1755106113,
+    "content_duplicate_files": 80049,
+    "sanitized_files": 648,
+    "redacted_fields": 1458,
+    "redacted_tokens": 1458
+  },
+  "archive": {
+    "path": "experiment3-raw-process.tar.gz",
+    "bytes": 388345380,
+    "sha256": "a097c591731270a557efbf9f0030b810eb3d666a8544e135c5457c1ed3d14214"
+  },
+  "manifest_sha256": "b8a458d528e0bd59f0ebc6224bb5211c37c273d8efa22105519380413db82651",
+  "policy": "Original files untouched; secrets redacted only in publication copy; identical payloads stored as tar hardlinks."
+}
