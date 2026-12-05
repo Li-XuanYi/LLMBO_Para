@@ -1303,8 +1303,8 @@
     },
     {
       "path": "scripts/drive_server_release.py",
-      "bytes": 2002,
-      "sha256": "b64adeeb370b32f50f4258fcacd4dae1c2bf4f5e87a93b0eecf445be215e077e"
+      "bytes": 2074,
+      "sha256": "6f5e8e4d11ff4aebe5e3ebfa57ea591095a1922a7c86d4d7de05012fa9770b17"
     },
     {
       "path": "scripts/execution/analyze.py",
@@ -1463,8 +1463,8 @@
     },
     {
       "path": "scripts/server_release_assets.py",
-      "bytes": 4504,
-      "sha256": "a9a18100ebfb38fcc395994a2e2427319e7b512ff087761f9cd1be75c4ee2340"
+      "bytes": 5254,
+      "sha256": "56419acbde5709422b5b7f4c79a55df32119c0a5506c8713ecafa070cb48d203"
     }
   ]
 }

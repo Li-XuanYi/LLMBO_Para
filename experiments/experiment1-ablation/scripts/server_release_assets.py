@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import http.client
 import json
+import os
 from pathlib import Path
 import socket
 import sys
@@ -54,14 +55,15 @@ def verify(name):
             'credential_redactions': sum(r['count'] for r in manifest['credential_redactions'])}
 
 
-def upload(path, release_id, token, tunnel=False):
+def upload(path, release_id, token, address=None):
     size = path.stat().st_size
     print(json.dumps({'upload_started': path.name, 'bytes': size}), flush=True)
     connection = http.client.HTTPSConnection('uploads.github.com', timeout=180)
-    if tunnel:
-        # TLS still authenticates uploads.github.com; SSH forwards the TCP stream.
+    if address:
+        # TLS still authenticates uploads.github.com; no system DNS is changed.
         connection._create_connection = lambda address, timeout=180, source_address=None: socket.create_connection(
-            ('127.0.0.1', 48491), timeout, source_address)
+            (upload_address, 443), timeout, source_address)
+        upload_address = address
     endpoint = f'/repos/{REPO}/releases/{release_id}/assets?name={quote(path.name)}'
     connection.putrequest('POST', endpoint)
     connection.putheader('Authorization', 'Bearer ' + token)
@@ -71,9 +73,16 @@ def upload(path, release_id, token, tunnel=False):
     connection.putheader('Content-Type', 'application/octet-stream')
     connection.putheader('Content-Length', str(size))
     connection.endheaders()
+    sent = 0
+    checkpoint = 0
     with path.open('rb') as stream:
         for data in iter(lambda: stream.read(1024 * 1024), b''):
             connection.send(data)
+            sent += len(data)
+            if sent - checkpoint >= 64 * 1024 * 1024:
+                print(json.dumps({'uploading': path.name, 'bytes_sent': sent,
+                                  'total_bytes': size}), flush=True)
+                checkpoint = sent
     response = connection.getresponse()
     body = response.read()
     if response.status != 201:
@@ -94,9 +103,20 @@ def main():
         return
     token = request['token']
     release_id = int(request['release_id'])
+    if request.get('background'):
+        pid = os.fork()
+        if pid:
+            print(json.dumps({'background_pid': pid}), flush=True)
+            return
+        os.setsid()
+        log = os.open(str(ROOT / 'release-upload.log'), os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
+        os.dup2(log, 1)
+        os.dup2(log, 2)
+        os.close(log)
     for name in ASSETS:
-        upload(ROOT / name, release_id, token, request.get('tunnel', False))
-        upload(ROOT / (name + '.manifest.json'), release_id, token, request.get('tunnel', False))
+        upload(ROOT / name, release_id, token, request.get('address'))
+        upload(ROOT / (name + '.manifest.json'), release_id, token, request.get('address'))
+    print(json.dumps({'status': 'all_uploads_complete'}), flush=True)
 
 
 if __name__ == '__main__':
