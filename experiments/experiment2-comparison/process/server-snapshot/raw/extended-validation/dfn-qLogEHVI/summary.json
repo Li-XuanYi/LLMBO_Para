@@ -1,0 +1,35 @@
+{
+  "method": "qLogEHVI",
+  "seed": 192583,
+  "physical": true,
+  "extra": 5,
+  "source": "0fb9366d594bf5a1aa7e943173ee88dc23e46d0f2a818bb83c75381d2da091e2",
+  "data": "aca0a8df29ea70643ebe082e64770dcf355c50e191aa99bbe5880625dd1fbbf6",
+  "initial_count": 16,
+  "status": "pass",
+  "settings": {
+    "q": 1,
+    "fixed_observation_variance": 1e-06,
+    "num_restarts": 8,
+    "raw_samples": 128,
+    "reference": [
+      -1.0,
+      -1.0
+    ],
+    "mc_samples": 128
+  },
+  "simulated_budget": 63,
+  "new_DFN_calls": 15,
+  "replayed_candidates": 0,
+  "seconds": 344.684,
+  "metrics": {
+    "final_HV": 0.9206896689715206,
+    "HV_AUC": 0.7667555278682231,
+    "early_HV_AUC_48_to_78": null,
+    "voltage_RMSE_mV": 6.477477426039061,
+    "temperature_RMSE_K": 0.05430955113324908,
+    "voltage_MAE_mV": 5.78942175964317,
+    "temperature_MAE_K": 0.04466441983540411,
+    "IGD_plus": null
+  }
+}

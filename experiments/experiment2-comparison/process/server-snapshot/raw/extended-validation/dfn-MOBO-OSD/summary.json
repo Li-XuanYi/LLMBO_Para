@@ -1,0 +1,43 @@
+{
+  "method": "MOBO-OSD",
+  "seed": 192583,
+  "physical": true,
+  "extra": 5,
+  "source": "0fb9366d594bf5a1aa7e943173ee88dc23e46d0f2a818bb83c75381d2da091e2",
+  "data": "aca0a8df29ea70643ebe082e64770dcf355c50e191aa99bbe5880625dd1fbbf6",
+  "initial_count": 16,
+  "status": "pass",
+  "settings": {
+    "batch_size": 4,
+    "n_beta": 20,
+    "batch_sizes": [
+      4,
+      1
+    ],
+    "batches": [
+      {
+        "history_before": 16,
+        "distinct_patch_fallback": 0
+      },
+      {
+        "history_before": 20,
+        "distinct_patch_fallback": 0
+      }
+    ],
+    "feedback_after_batch": true
+  },
+  "simulated_budget": 63,
+  "new_DFN_calls": 15,
+  "replayed_candidates": 0,
+  "seconds": 159.018,
+  "metrics": {
+    "final_HV": 0.9386753318222025,
+    "HV_AUC": 0.7675507611714529,
+    "early_HV_AUC_48_to_78": null,
+    "voltage_RMSE_mV": 7.402596627422357,
+    "temperature_RMSE_K": 0.07069289699602224,
+    "voltage_MAE_mV": 6.942999263881591,
+    "temperature_MAE_K": 0.05928375173942868,
+    "IGD_plus": null
+  }
+}

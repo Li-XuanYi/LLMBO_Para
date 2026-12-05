@@ -1,0 +1,31 @@
+{
+  "method": "STAGE-BO",
+  "seed": 192583,
+  "physical": true,
+  "extra": 5,
+  "source": "0fb9366d594bf5a1aa7e943173ee88dc23e46d0f2a818bb83c75381d2da091e2",
+  "data": "aca0a8df29ea70643ebe082e64770dcf355c50e191aa99bbe5880625dd1fbbf6",
+  "initial_count": 16,
+  "status": "pass",
+  "settings": {
+    "posterior_generations": 50,
+    "posterior_population": 300,
+    "q": 1,
+    "true_outcomes_rounded": false,
+    "diagnostic_truth_queries": 0
+  },
+  "simulated_budget": 63,
+  "new_DFN_calls": 15,
+  "replayed_candidates": 0,
+  "seconds": 174.332,
+  "metrics": {
+    "final_HV": 0.9212111392450554,
+    "HV_AUC": 0.7668387077226904,
+    "early_HV_AUC_48_to_78": null,
+    "voltage_RMSE_mV": 4.983039288439102,
+    "temperature_RMSE_K": 0.09220390803928925,
+    "voltage_MAE_mV": 4.561814353697413,
+    "temperature_MAE_K": 0.07766800368810999,
+    "IGD_plus": null
+  }
+}

@@ -1,0 +1,5 @@
+tag,method_set,metric,n_seeds,llmbo_final_mean,llmbo_final_rank,mean_final_separation
+all12,all10,cumulative_hv,12,0.9786819162479237,2,0.02156690487710004
+all12,all10,running_hv_auc,12,0.9242662899957481,1,0.03905198377198715
+all12,core6,cumulative_hv,12,0.9786819162479237,2,0.004541264790484445
+all12,core6,running_hv_auc,12,0.9242662899957481,1,0.02552251225900648

@@ -1,0 +1,14 @@
+{
+  "status": "paused",
+  "utc": "2026-11-21T15:57:53+00:00",
+  "pid": 2216175,
+  "method": "GDE3",
+  "seed": 192583,
+  "completed_methods": [
+    "NSGA-II",
+    "SMPSO"
+  ],
+  "completed_seeds_this_method": 0,
+  "total_seeds_this_method": 12,
+  "reason": "Stopped at candidate boundary"
+}

@@ -1,0 +1,10 @@
+
+[2026-11-22T09:32:54+00:00] parallel dispatch MOBO-OSD seed 853734
+/home/wang/miniconda3/envs/LLM/lib/python3.10/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/osd/gpytorch/lazy/lazy_tensor.py:1810: UserWarning: torch.triangular_solve is deprecated in favor of torch.linalg.solve_triangularand will be removed in a future PyTorch release.
+torch.linalg.solve_triangular has its arguments reversed and does not return a copy of one of the inputs.
+X = torch.triangular_solve(B, A).solution
+should be replaced with
+X = torch.linalg.solve_triangular(A, B). (Triggered internally at /pytorch/aten/src/ATen/native/BatchLinearAlgebra.cpp:2253.)
+  Linv = torch.triangular_solve(Eye, L, upper=False).solution

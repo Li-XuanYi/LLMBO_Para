@@ -1,0 +1,5 @@
+warning: the 'rng' function is not yet implemented in Octave
+
+Please read <https://www.octave.org/missing.html> to learn how you can
+contribute missing functionality.
+error: 'rng' undefined near line 14 column 5

@@ -1,0 +1,51 @@
+Iter 0| 
+    Current optimization state:
+    - N: 8 
+    - Remaining iterations: 1
+    - D: 6
+    - f_range: Range [0.118, 0.317], Mean 0.216 (Std Dev 0.072)
+    - f_min: 0.118
+    - Shortest distance: 0.8811301646127592
+    - Lengthscales: Range [0.592, 14259.332], Mean 6490.495 (Std Dev 5416.965)
+    - Outputscale: 3.707115917315441
+    
+LLM suggested AF: LogEI justified by: exploit the current surrogate near the incumbent.
+Current best value: 0.11781180493939408
+Iter 0| 
+    Current optimization state:
+    - N: 8 
+    - Remaining iterations: 1
+    - D: 6
+    - f_range: Range [0.118, 0.317], Mean 0.216 (Std Dev 0.072)
+    - f_min: 0.118
+    - Shortest distance: 0.8811301646127592
+    - Lengthscales: Range [0.592, 14259.332], Mean 6490.495 (Std Dev 5416.965)
+    - Outputscale: 3.707115917315441
+    
+Iter 0| 
+    Current optimization state:
+    - N: 8 
+    - Remaining iterations: 2
+    - D: 6
+    - f_range: Range [0.118, 0.317], Mean 0.216 (Std Dev 0.072)
+    - f_min: 0.118
+    - Shortest distance: 0.8811301646127592
+    - Lengthscales: Range [0.592, 14259.332], Mean 6490.495 (Std Dev 5416.965)
+    - Outputscale: 3.707115917315441
+    
+LLM suggested AF: LogEI justified by: exploit the learned surface.
+Current best value: 0.11781180493939408
+Iter 1| 
+    Current optimization state:
+    - N: 9 
+    - Remaining iterations: 1
+    - D: 6
+    - f_range: Range [0.118, 0.317], Mean 0.209 (Std Dev 0.071)
+    - f_min: 0.118
+    - Shortest distance: 0.8287775638846847
+    - Lengthscales: Range [0.592, 14259.332], Mean 6490.495 (Std Dev 5416.965)
+    - Outputscale: 3.707115917315441
+    
+LLM suggested AF: UCB justified by: explore uncertain candidates.
+Current best value: 0.11781180493939408
+PASS: offline LMABO valid/invalid contract, both offline defaults, and LGBO real-run accounting

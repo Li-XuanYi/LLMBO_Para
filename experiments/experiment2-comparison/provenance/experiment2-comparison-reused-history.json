@@ -1,0 +1,17 @@
+{
+  "original_local_archive": "D:\\A科研相关\\参数识别\\server_setup_20261118\\formal_30seed_results_20261120\\analysis-final-20261121",
+  "filter": "Only the 12 comparison seeds and original A00/A11 records; add the method label without changing numeric values",
+  "exports": {
+    "candidate_trajectories.csv": {
+      "source_sha256": "0c707207fa04384cd28194db4eaebfbb17f98e23e7baa210d19916ddc38c57d2",
+      "exported_rows": 1584,
+      "destination": "process/experiment2-comparison-reused-candidate-history.csv"
+    },
+    "per_seed_metrics.csv": {
+      "source_sha256": "1b71782d2fe6ffef0a970a324b710b111b801759e1c9e36ca322826856eb324b",
+      "exported_rows": 24,
+      "destination": "process/experiment2-comparison-original-reused-run-metrics.csv"
+    }
+  },
+  "metric_caveat": "The original reused-run IGD/IGD+ used an older reference front. Authoritative comparison IGD+ is in analysis/source/comparison-final.csv and uses the shared 10-method reference."
+}

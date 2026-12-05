@@ -1,0 +1,68 @@
+{
+  "source": "D:\\A科研相关\\参数识别\\server_setup_20261118\\formal_30seed_results_20261120\\analysis-final-20261121\\candidate_trajectories.csv",
+  "final_table_source": "D:\\A科研相关\\参数识别\\outputs\\experiment2_comparison_20261122\\source\\comparison-final.csv",
+  "seeds": [
+    "993676",
+    "446704",
+    "245821"
+  ],
+  "arms": [
+    "A00",
+    "A10",
+    "A01",
+    "A11"
+  ],
+  "rows": 792,
+  "evaluations_per_seed_arm": 66,
+  "final_cumulative_dfn_calls": 198,
+  "hv_monotone_all_series": true,
+  "bo_and_full_framework_endpoints_match_final_table": [
+    {
+      "seed": "993676",
+      "arm": "A00",
+      "final_hv_trajectory": 0.9685732722650088,
+      "final_hv_table": 0.9685732722650088
+    },
+    {
+      "seed": "993676",
+      "arm": "A11",
+      "final_hv_trajectory": 0.9927602709760502,
+      "final_hv_table": 0.9927602709760502
+    },
+    {
+      "seed": "446704",
+      "arm": "A00",
+      "final_hv_trajectory": 0.949504850881382,
+      "final_hv_table": 0.949504850881382
+    },
+    {
+      "seed": "446704",
+      "arm": "A11",
+      "final_hv_trajectory": 0.9859904958270249,
+      "final_hv_table": 0.9859904958270249
+    },
+    {
+      "seed": "245821",
+      "arm": "A00",
+      "final_hv_trajectory": 0.9434587712444087,
+      "final_hv_table": 0.9434587712444087
+    },
+    {
+      "seed": "245821",
+      "arm": "A11",
+      "final_hv_trajectory": 0.9844808507900478,
+      "final_hv_table": 0.9844808507900478
+    }
+  ],
+  "conditions": {
+    "rates": [
+      "0.5C",
+      "1C",
+      "2C"
+    ],
+    "window_s": 60,
+    "hv_reference_point": "(100 mV, 1 K)",
+    "data": "fixed noise-free synthetic DFN dataset"
+  },
+  "note": "Three selected case-study seeds; not an across-seed population estimate."
+}

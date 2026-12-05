@@ -1,0 +1,87 @@
+{
+  "final_rows": 120,
+  "final_columns": [
+    "seed",
+    "method",
+    "source",
+    "final_hv",
+    "full_budget_hv_auc",
+    "early10_hv_auc",
+    "igd_plus",
+    "voltage_mae_mV",
+    "voltage_rmse_mV",
+    "temperature_mae_K",
+    "temperature_rmse_K"
+  ],
+  "methods": {
+    "BO": 12,
+    "Full framework": 12,
+    "GDE3": 12,
+    "JES-LB": 12,
+    "MOBO-OSD": 12,
+    "MOEA-D": 12,
+    "NSGA-II": 12,
+    "SMPSO": 12,
+    "STAGE-BO": 12,
+    "qLogEHVI": 12
+  },
+  "seeds": [
+    192583,
+    446704,
+    993676,
+    713332,
+    211290,
+    644353,
+    853734,
+    845958,
+    245821,
+    328096,
+    711237,
+    673607
+  ],
+  "duplicate_seed_method_rows": 0,
+  "missing_metric_cells": {
+    "final_hv": 0,
+    "full_budget_hv_auc": 0,
+    "early10_hv_auc": 0,
+    "igd_plus": 0,
+    "voltage_rmse_mV": 0,
+    "temperature_rmse_K": 0,
+    "voltage_mae_mV": 0,
+    "temperature_mae_K": 0
+  },
+  "progress_snapshot_rows": 119,
+  "progress_snapshot_missing_pairs": [
+    {
+      "seed": 673607,
+      "method": "MOBO-OSD"
+    }
+  ],
+  "igd_plus_reference_points": 12,
+  "igd_plus_reference_methods": [
+    "BO",
+    "Full framework",
+    "NSGA-II",
+    "SMPSO",
+    "GDE3",
+    "MOEA-D",
+    "qLogEHVI",
+    "JES-LB",
+    "STAGE-BO",
+    "MOBO-OSD"
+  ],
+  "early_window_DFN_calls": [
+    48,
+    78
+  ],
+  "input_hashes_sha256": {
+    "comparison-final.csv": "c3484455900dd6a15d46ab78fa75318d0d6df690c5bab0abd701165807a9fd58",
+    "comparison-progress.csv": "ba154d2be1ca47aac937cf4f16d680c4706201d65a1077dbac952dfa8255e67c",
+    "igd-plus-reference.json": "732e09f1bd214aa29da64d920ad86e88a6c480a07fe3d88f609668b62036673a",
+    "manifest.json": "0f912066acd4341609ca7c699a9e38c274fd1e6d34e8d489a99977075e9d0f79",
+    "protocol.json": "3ac0a837a24714309dded6ef90b511b1b4caf1285d8878955a529e4fb493cab7",
+    "selected_12_seeds.json": "49020edb2d4feaaac58720c607c459292cda0c9614a68108190a98a9e3489808",
+    "status.json": "70bf65996846b8e93074adab2fac74048441c6e3d0592f804ad55fc63c62bc0f"
+  },
+  "dataframe_hash": "fc0191930e2fd1a6392150d13862ca8cb585e4e15f6634973465d067f19337a1"
+}

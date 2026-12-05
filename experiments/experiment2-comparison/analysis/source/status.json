@@ -1,0 +1,31 @@
+{
+  "status": "completed",
+  "utc": "2026-11-22T13:13:31+00:00",
+  "pid": 2758848,
+  "schedule": "one_worker_per_method_failure_isolated",
+  "parallel_slots": 8,
+  "completed_methods": [
+    "NSGA-II",
+    "SMPSO",
+    "GDE3",
+    "MOEA-D",
+    "qLogEHVI",
+    "JES-LB",
+    "STAGE-BO",
+    "MOBO-OSD"
+  ],
+  "completed_by_method": {
+    "NSGA-II": 12,
+    "SMPSO": 12,
+    "GDE3": 12,
+    "MOEA-D": 12,
+    "qLogEHVI": 12,
+    "JES-LB": 12,
+    "STAGE-BO": 12,
+    "MOBO-OSD": 12
+  },
+  "pending_jobs": 0,
+  "active_jobs": [],
+  "blocked_methods": {},
+  "failures": []
+}

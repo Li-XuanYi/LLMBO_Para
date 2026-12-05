@@ -1,0 +1,20 @@
+{
+  "validated_utc": "2026-12-05T08:57:10.889033+00:00",
+  "server_snapshot_sha256": "be2c7abc57d4964b5933c718193a693514cfabb4657ed4291e29b7be537e079b",
+  "server_snapshot_bytes": 1626778,
+  "final_rows": 120,
+  "method_count": 10,
+  "seed_count": 12,
+  "metric_count": 8,
+  "final_source_sha256": "c3484455900dd6a15d46ab78fa75318d0d6df690c5bab0abd701165807a9fd58",
+  "local_and_server_final_csv_identical": true,
+  "external_completed_runs": 96,
+  "server_pending_files": 0,
+  "trajectory_rows": 8040,
+  "curve_count": 120,
+  "points_per_curve": 67,
+  "maximum_final_hv_mismatch": 0.0,
+  "maximum_full_budget_auc_mismatch": 1.4432899320127035e-15,
+  "original_figure_files": 143,
+  "all_original_figures_copied_byte_for_byte": true
+}

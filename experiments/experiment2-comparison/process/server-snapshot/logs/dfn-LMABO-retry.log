@@ -1,0 +1,28 @@
+Matplotlib is building the font cache; this may take a moment.
+Iter 0| 
+    Current optimization state:
+    - N: 8 
+    - Remaining iterations: 2
+    - D: 6
+    - f_range: Range [0.125, 0.531], Mean 0.236 (Std Dev 0.134)
+    - f_min: 0.125
+    - Shortest distance: 0.8811301646127592
+    - Lengthscales: Range [0.206, 47.756], Mean 27.841 (Std Dev 15.994)
+    - Outputscale: 1.2562567158066527
+    
+LLM suggested AF: LogEI justified by: exploit the learned surface.
+Current best value: 0.12486191536001817
+Iter 1| 
+    Current optimization state:
+    - N: 9 
+    - Remaining iterations: 1
+    - D: 6
+    - f_range: Range [0.125, 0.531], Mean 0.230 (Std Dev 0.126)
+    - f_min: 0.125
+    - Shortest distance: 1.0346887142719514
+    - Lengthscales: Range [0.206, 47.756], Mean 27.841 (Std Dev 15.994)
+    - Outputscale: 1.2562567158066527
+    
+LLM suggested AF: UCB justified by: explore uncertain candidates.
+Current best value: 0.12486191536001817
+{"status": "pass", "details": {"LLM": "mock responses passed through upstream parser", "choices": ["LogEI", "UCB"], "scalarization": "fixed balanced augmented Tchebycheff"}, "HV": 0.8216924654487975, "api_requests": 0, "new_DFN_calls": 6, "seconds": 99.548, "method": "LMABO", "seed": 192583, "physical_initialization": true}

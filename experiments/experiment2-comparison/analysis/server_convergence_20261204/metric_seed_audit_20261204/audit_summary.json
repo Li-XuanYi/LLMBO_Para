@@ -1,0 +1,57 @@
+{
+  "valid_seed_count": 12,
+  "valid_seeds": [
+    "192583",
+    "211290",
+    "245821",
+    "328096",
+    "446704",
+    "644353",
+    "673607",
+    "711237",
+    "713332",
+    "845958",
+    "853734",
+    "993676"
+  ],
+  "eligible_seeds": [
+    "192583",
+    "211290",
+    "245821",
+    "328096",
+    "446704",
+    "644353",
+    "673607",
+    "711237",
+    "713332",
+    "845958",
+    "853734",
+    "993676"
+  ],
+  "excluded_seeds": [],
+  "recommended_figure_seeds": [
+    "192583",
+    "211290",
+    "245821",
+    "328096",
+    "446704",
+    "644353",
+    "673607",
+    "711237",
+    "713332",
+    "845958",
+    "853734",
+    "993676"
+  ],
+  "rule": "retain all seeds with complete 67-point trajectories, no exact post-48 duplicate, and no robust cross-method outlier; do not rank or remove seeds by the size of LLMBO's observed advantage",
+  "metric_direction": {
+    "final_hv": "higher",
+    "full_budget_hv_auc": "higher",
+    "early10_hv_auc": "higher",
+    "igd_plus": "lower",
+    "voltage_mae_mV": "lower",
+    "voltage_rmse_mV": "lower",
+    "temperature_mae_K": "lower",
+    "temperature_rmse_K": "lower"
+  }
+}

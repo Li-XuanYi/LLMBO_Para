@@ -1,0 +1,34 @@
+{
+  "method": "JES-LB",
+  "seed": 192583,
+  "physical": true,
+  "extra": 5,
+  "source": "0fb9366d594bf5a1aa7e943173ee88dc23e46d0f2a818bb83c75381d2da091e2",
+  "data": "aca0a8df29ea70643ebe082e64770dcf355c50e191aa99bbe5880625dd1fbbf6",
+  "initial_count": 16,
+  "status": "pass",
+  "settings": {
+    "q": 1,
+    "num_restarts": 8,
+    "raw_samples": 128,
+    "posterior_paths": 10,
+    "pareto_points_per_path": 6,
+    "sample_optimizer": "BoTorch Sobol search",
+    "entropy_estimator": "LB",
+    "observation_noise": "inferred"
+  },
+  "simulated_budget": 63,
+  "new_DFN_calls": 15,
+  "replayed_candidates": 0,
+  "seconds": 556.069,
+  "metrics": {
+    "final_HV": 0.9100184753984716,
+    "HV_AUC": 0.7641441725789965,
+    "early_HV_AUC_48_to_78": null,
+    "voltage_RMSE_mV": 6.74991336341032,
+    "temperature_RMSE_K": 0.058118974047042075,
+    "voltage_MAE_mV": 6.624474297988107,
+    "temperature_MAE_K": 0.04932615338566123,
+    "IGD_plus": null
+  }
+}

@@ -1,0 +1,5 @@
+# Offline analysis and figure regeneration; no simulator or LLM client needed.
+numpy
+pandas
+scipy
+matplotlib

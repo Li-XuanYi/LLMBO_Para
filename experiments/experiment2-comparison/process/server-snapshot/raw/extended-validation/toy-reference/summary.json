@@ -1,0 +1,27 @@
+{
+  "method": "NSGA-II",
+  "seed": 192583,
+  "physical": false,
+  "extra": 20,
+  "source": "0fb9366d594bf5a1aa7e943173ee88dc23e46d0f2a818bb83c75381d2da091e2",
+  "data": "aca0a8df29ea70643ebe082e64770dcf355c50e191aa99bbe5880625dd1fbbf6",
+  "initial_count": 16,
+  "status": "pass",
+  "settings": {
+    "truncated_generation": true
+  },
+  "simulated_budget": 108,
+  "new_DFN_calls": 0,
+  "replayed_candidates": 0,
+  "seconds": 0.36,
+  "metrics": {
+    "final_HV": 0.8161631719013149,
+    "HV_AUC": 0.7622017948986064,
+    "early_HV_AUC_48_to_78": 0.8096602523869318,
+    "voltage_RMSE_mV": 23.248777594553946,
+    "temperature_RMSE_K": 0.2131416333554937,
+    "voltage_MAE_mV": null,
+    "temperature_MAE_K": null,
+    "IGD_plus": null
+  }
+}

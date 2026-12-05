@@ -1,0 +1,27 @@
+{
+  "status": "failed",
+  "error": "Traceback (most recent call last):\n  File \"/home/wang/kitty/LLMBO_Para/experiments/02_comparison/scripts/smoke.py\", line 389, in main\n    result = {\"status\": \"pass\", **launch(\n                                  ^^^^^^^\n  File \"/home/wang/kitty/LLMBO_Para/experiments/02_comparison/scripts/smoke.py\", line 315, in launch\n    details = execute(ledger) if live_api is None else execute(ledger, live_api)\n                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/wang/kitty/LLMBO_Para/experiments/02_comparison/scripts/recent_adapters.py\", line 114, in lmabo\n    _, _, _, _, choices, _ = optimizer.optimize()\n                             ^^^^^^^^^^^^^^^^^^^^\n  File \"/home/wang/kitty/LLMBO_Para/experiments/02_comparison/upstream/lmabo/lmabo.py\", line 338, in optimize\n    acq_type = self.convo.suggest_acq_type(self._construct_prompt())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/wang/kitty/LLMBO_Para/experiments/02_comparison/scripts/recent_adapters.py\", line 85, in suggest_acq_type\n    raise ValueError(\"Invalid LMABO acquisition reply; fallback disabled\")\nValueError: Invalid LMABO acquisition reply; fallback disabled\n",
+  "new_DFN_calls": 0,
+  "api_requests": 1,
+  "api": {
+    "requested_model": "deepseek-v4.1-flash",
+    "timeout_s": 180,
+    "parsed": false,
+    "prompt_sha256": "5ab9d24bd52341d164db58375536c137c3fde922ba9102b819f0772dbc39474b",
+    "HTTP": 200,
+    "elapsed_s": 4.54,
+    "reported_model": "deepseek-v4.1-flash",
+    "usage": {
+      "prompt_tokens": 753,
+      "completion_tokens": 176,
+      "total_tokens": 929
+    },
+    "finish_reason": "stop",
+    "content_chars": 779
+  },
+  "new_records": [],
+  "seconds": 11.95,
+  "method": "LMABO",
+  "seed": 192583,
+  "physical_initialization": true
+}

@@ -1,0 +1,36 @@
+{
+  "status": "error",
+  "utc": "2026-11-21T16:41:42+00:00",
+  "pid": 2408409,
+  "schedule": "parallel_methods_seed_interleaved",
+  "parallel_slots": 2,
+  "method": "JES-LB",
+  "seed": 192583,
+  "total_seeds_this_method": 12,
+  "completed_seeds_this_method": 0,
+  "completed_methods": [
+    "NSGA-II",
+    "SMPSO"
+  ],
+  "completed_by_method": {
+    "NSGA-II": 12,
+    "SMPSO": 12,
+    "GDE3": 1,
+    "MOEA-D": 1,
+    "qLogEHVI": 1,
+    "JES-LB": 0,
+    "STAGE-BO": 1,
+    "MOBO-OSD": 0
+  },
+  "pending_jobs": 67,
+  "active_jobs": [],
+  "failures": [
+    {
+      "job": [
+        "JES-LB",
+        192583
+      ],
+      "reason": "Seed exit 1; see /home/wang/kitty/LLMBO_Para/experiments/02_comparison/raw/formal-comparison/main-panel-20261121/JES-LB/s192583/optimizer.log"
+    }
+  ]
+}

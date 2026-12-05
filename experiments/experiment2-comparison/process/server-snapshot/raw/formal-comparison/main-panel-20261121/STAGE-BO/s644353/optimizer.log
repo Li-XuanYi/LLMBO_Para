@@ -1,0 +1,52 @@
+
+[2026-11-22T04:54:06+00:00] parallel dispatch STAGE-BO seed 644353
+/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/botorch/acquisition/logei.py:565: BotorchWarning: When all training points are infeasible, it is better to use q(Log)ProbabilityOfFeasibility.
+  return compute_best_feasible_objective(
+/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/botorch/acquisition/logei.py:565: BotorchWarning: When all training points are infeasible, it is better to use q(Log)ProbabilityOfFeasibility.
+  return compute_best_feasible_objective(
+/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/botorch/acquisition/logei.py:565: BotorchWarning: When all training points are infeasible, it is better to use q(Log)ProbabilityOfFeasibility.
+  return compute_best_feasible_objective(
+/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/botorch/acquisition/logei.py:565: BotorchWarning: When all training points are infeasible, it is better to use q(Log)ProbabilityOfFeasibility.
+  return compute_best_feasible_objective(
+/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/botorch/acquisition/logei.py:565: BotorchWarning: When all training points are infeasible, it is better to use q(Log)ProbabilityOfFeasibility.
+  return compute_best_feasible_objective(
+/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/botorch/acquisition/logei.py:565: BotorchWarning: When all training points are infeasible, it is better to use q(Log)ProbabilityOfFeasibility.
+  return compute_best_feasible_objective(
+/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/botorch/acquisition/logei.py:565: BotorchWarning: When all training points are infeasible, it is better to use q(Log)ProbabilityOfFeasibility.
+  return compute_best_feasible_objective(
+/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/botorch/acquisition/logei.py:565: BotorchWarning: When all training points are infeasible, it is better to use q(Log)ProbabilityOfFeasibility.
+  return compute_best_feasible_objective(
+/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/botorch/acquisition/logei.py:565: BotorchWarning: When all training points are infeasible, it is better to use q(Log)ProbabilityOfFeasibility.
+  return compute_best_feasible_objective(
+/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/botorch/acquisition/logei.py:565: BotorchWarning: When all training points are infeasible, it is better to use q(Log)ProbabilityOfFeasibility.
+  return compute_best_feasible_objective(
+/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/botorch/acquisition/logei.py:565: BotorchWarning: When all training points are infeasible, it is better to use q(Log)ProbabilityOfFeasibility.
+  return compute_best_feasible_objective(
+/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/botorch/acquisition/logei.py:565: BotorchWarning: When all training points are infeasible, it is better to use q(Log)ProbabilityOfFeasibility.
+  return compute_best_feasible_objective(
+/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/botorch/acquisition/logei.py:565: BotorchWarning: When all training points are infeasible, it is better to use q(Log)ProbabilityOfFeasibility.
+  return compute_best_feasible_objective(
+/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/botorch/acquisition/logei.py:565: BotorchWarning: When all training points are infeasible, it is better to use q(Log)ProbabilityOfFeasibility.
+  return compute_best_feasible_objective(
+/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/botorch/acquisition/logei.py:565: BotorchWarning: When all training points are infeasible, it is better to use q(Log)ProbabilityOfFeasibility.
+  return compute_best_feasible_objective(
+/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/botorch/acquisition/logei.py:565: BotorchWarning: When all training points are infeasible, it is better to use q(Log)ProbabilityOfFeasibility.
+  return compute_best_feasible_objective(
+/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/botorch/acquisition/logei.py:565: BotorchWarning: When all training points are infeasible, it is better to use q(Log)ProbabilityOfFeasibility.
+  return compute_best_feasible_objective(
+/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/botorch/acquisition/logei.py:565: BotorchWarning: When all training points are infeasible, it is better to use q(Log)ProbabilityOfFeasibility.
+  return compute_best_feasible_objective(
+/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/botorch/acquisition/logei.py:565: BotorchWarning: When all training points are infeasible, it is better to use q(Log)ProbabilityOfFeasibility.
+  return compute_best_feasible_objective(
+/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/botorch/acquisition/logei.py:565: BotorchWarning: When all training points are infeasible, it is better to use q(Log)ProbabilityOfFeasibility.
+  return compute_best_feasible_objective(
+/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/botorch/acquisition/logei.py:565: BotorchWarning: When all training points are infeasible, it is better to use q(Log)ProbabilityOfFeasibility.
+  return compute_best_feasible_objective(
+/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/botorch/acquisition/logei.py:565: BotorchWarning: When all training points are infeasible, it is better to use q(Log)ProbabilityOfFeasibility.
+  return compute_best_feasible_objective(
+/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/botorch/acquisition/logei.py:565: BotorchWarning: When all training points are infeasible, it is better to use q(Log)ProbabilityOfFeasibility.
+  return compute_best_feasible_objective(
+/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/botorch/acquisition/logei.py:565: BotorchWarning: When all training points are infeasible, it is better to use q(Log)ProbabilityOfFeasibility.
+  return compute_best_feasible_objective(
+/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/botorch/acquisition/logei.py:565: BotorchWarning: When all training points are infeasible, it is better to use q(Log)ProbabilityOfFeasibility.
+  return compute_best_feasible_objective(

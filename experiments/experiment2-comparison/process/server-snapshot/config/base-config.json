@@ -1,0 +1,514 @@
+{
+  "schema_version": 2,
+  "problem_type": "electrothermal_identification",
+  "parameter_profile": "electrothermal_4e2t",
+  "run_kind": "synthetic_dfn",
+  "cell_id": "formal_30_seed_60s_three_rates_synthetic",
+  "fit_rates": [
+    "0.5C",
+    "1C",
+    "2C"
+  ],
+  "parameters": {
+    "eps_s_n": {
+      "lower": 0.3,
+      "upper": 0.7,
+      "unit": "1",
+      "transform": "linear",
+      "source": "synthetic_fixture_only"
+    },
+    "eps_s_p": {
+      "lower": 0.3,
+      "upper": 0.65,
+      "unit": "1",
+      "transform": "linear",
+      "source": "synthetic_fixture_only"
+    },
+    "D_s_n_ref": {
+      "lower": 1e-15,
+      "upper": 1e-12,
+      "unit": "m2.s-1",
+      "transform": "log10",
+      "source": "synthetic_fixture_only"
+    },
+    "D_s_p_ref": {
+      "lower": 1e-15,
+      "upper": 1e-12,
+      "unit": "m2.s-1",
+      "transform": "log10",
+      "source": "synthetic_fixture_only"
+    },
+    "C_th": {
+      "lower": 20.0,
+      "upper": 80.0,
+      "unit": "J.K-1",
+      "transform": "log10",
+      "source": "synthetic_fixture_only"
+    },
+    "G_th": {
+      "lower": 0.02,
+      "upper": 0.3,
+      "unit": "W.K-1",
+      "transform": "log10",
+      "source": "synthetic_fixture_only"
+    }
+  },
+  "fixed": {
+    "cell_volume_m3": 2e-05,
+    "cooling_area_m2": 0.005,
+    "negative_porosity": 0.25,
+    "positive_porosity": 0.335,
+    "negative_conductivity_s_m": 215.0,
+    "positive_conductivity_s_m": 0.18,
+    "electrolyte_diffusivity_multiplier": 1.0,
+    "sources": {
+      "cell_volume_m3": "synthetic_fixture_only",
+      "cooling_area_m2": "synthetic_fixture_only",
+      "negative_porosity": "synthetic_fixture_only",
+      "positive_porosity": "synthetic_fixture_only",
+      "negative_conductivity_s_m": "synthetic_fixture_only",
+      "positive_conductivity_s_m": "synthetic_fixture_only",
+      "electrolyte_diffusivity_multiplier": "synthetic_fixture_only"
+    }
+  },
+  "property_law": {
+    "kind": "arrhenius_diffusion_v1",
+    "reference_temperature_k": 298.15,
+    "activation_energy_n_j_mol": 22000.0,
+    "activation_energy_p_j_mol": 29000.0,
+    "sources": {
+      "reference_temperature_k": "synthetic_fixture_only",
+      "activation_energy_n_j_mol": "synthetic_fixture_only",
+      "activation_energy_p_j_mol": "synthetic_fixture_only"
+    }
+  },
+  "conditions_by_rate": {
+    "0.5C": {
+      "initial_state": {
+        "mode": "parameterization"
+      },
+      "initial_temperature_k": 300.15,
+      "voltage_cutoff_v": 2.5,
+      "cooling_group_id": "synthetic_shared"
+    },
+    "1C": {
+      "initial_state": {
+        "mode": "parameterization"
+      },
+      "initial_temperature_k": 300.15,
+      "voltage_cutoff_v": 2.5,
+      "cooling_group_id": "synthetic_shared"
+    },
+    "2C": {
+      "initial_state": {
+        "mode": "parameterization"
+      },
+      "initial_temperature_k": 300.15,
+      "voltage_cutoff_v": 2.5,
+      "cooling_group_id": "synthetic_shared"
+    }
+  },
+  "data": {
+    "kind": "inline",
+    "by_rate": {
+      "0.5C": {
+        "source_id": "formal-20261120:60s:0.5C",
+        "current_a": {
+          "time_s": [
+            0,
+            60
+          ],
+          "values": [
+            2.5,
+            2.5
+          ],
+          "unit": "A",
+          "provenance": {
+            "source_id": "region-gated-pilot-20261116:generation-grid:0.5C",
+            "kind": "explicit_artificial_boundary_input"
+          }
+        },
+        "ambient_temperature_k": {
+          "time_s": [
+            0,
+            60
+          ],
+          "values": [
+            298.15,
+            298.15
+          ],
+          "unit": "K",
+          "provenance": {
+            "source_id": "region-gated-pilot-20261116:generation-grid:0.5C",
+            "kind": "explicit_artificial_boundary_input"
+          }
+        },
+        "voltage": {
+          "time_s": [
+            0,
+            10,
+            20,
+            30,
+            40,
+            50,
+            60
+          ],
+          "values": [
+            4.073789192747922,
+            4.065995445125133,
+            4.0609418749615,
+            4.056665467515623,
+            4.052869491428538,
+            4.049417822831223,
+            4.046229185864963
+          ],
+          "unit": "V",
+          "provenance": {
+            "kind": "real_DFN_synthetic_generation",
+            "known_parameters": [
+              0.5,
+              0.5,
+              1e-13,
+              2e-13,
+              40.0,
+              0.1
+            ],
+            "solution_id": "dfn-81d00d37f9b841ce80734001d852ab55",
+            "window_prefix_s": 60
+          }
+        },
+        "cell_temperature_k": {
+          "time_s": [
+            0,
+            10,
+            20,
+            30,
+            40,
+            50,
+            60
+          ],
+          "values": [
+            300.15000000000003,
+            300.167471118334,
+            300.1857200413162,
+            300.2043679572392,
+            300.2231279128932,
+            300.24179609755356,
+            300.26022849358594
+          ],
+          "unit": "K",
+          "provenance": {
+            "kind": "real_DFN_synthetic_generation",
+            "known_parameters": [
+              0.5,
+              0.5,
+              1e-13,
+              2e-13,
+              40.0,
+              0.1
+            ],
+            "solution_id": "dfn-81d00d37f9b841ce80734001d852ab55",
+            "window_prefix_s": 60
+          }
+        }
+      },
+      "1C": {
+        "source_id": "formal-20261120:60s:1C",
+        "current_a": {
+          "time_s": [
+            0,
+            60
+          ],
+          "values": [
+            5.0,
+            5.0
+          ],
+          "unit": "A",
+          "provenance": {
+            "source_id": "region-gated-pilot-20261116:generation-grid:1C",
+            "kind": "explicit_artificial_boundary_input"
+          }
+        },
+        "ambient_temperature_k": {
+          "time_s": [
+            0,
+            60
+          ],
+          "values": [
+            298.15,
+            298.15
+          ],
+          "unit": "K",
+          "provenance": {
+            "source_id": "region-gated-pilot-20261116:generation-grid:1C",
+            "kind": "explicit_artificial_boundary_input"
+          }
+        },
+        "voltage": {
+          "time_s": [
+            0,
+            10,
+            20,
+            30,
+            40,
+            50,
+            60
+          ],
+          "values": [
+            4.0182219394387495,
+            4.002798503301586,
+            3.9928514642479405,
+            3.984567077144501,
+            3.9773841146932165,
+            3.9710485088899414,
+            3.9654118165348566
+          ],
+          "unit": "V",
+          "provenance": {
+            "kind": "real_DFN_synthetic_generation",
+            "known_parameters": [
+              0.5,
+              0.5,
+              1e-13,
+              2e-13,
+              40.0,
+              0.1
+            ],
+            "solution_id": "dfn-8fe41919a9a44bfeba4682d71e8fdf74",
+            "window_prefix_s": 60
+          }
+        },
+        "cell_temperature_k": {
+          "time_s": [
+            0,
+            10,
+            20,
+            30,
+            40,
+            50,
+            60
+          ],
+          "values": [
+            300.15000000000003,
+            300.304281536307,
+            300.4596289627318,
+            300.6146306625013,
+            300.7681814324203,
+            300.91949474958915,
+            301.0680176638442
+          ],
+          "unit": "K",
+          "provenance": {
+            "kind": "real_DFN_synthetic_generation",
+            "known_parameters": [
+              0.5,
+              0.5,
+              1e-13,
+              2e-13,
+              40.0,
+              0.1
+            ],
+            "solution_id": "dfn-8fe41919a9a44bfeba4682d71e8fdf74",
+            "window_prefix_s": 60
+          }
+        }
+      },
+      "2C": {
+        "source_id": "formal-20261120:60s:2C",
+        "current_a": {
+          "time_s": [
+            0,
+            60
+          ],
+          "values": [
+            10.0,
+            10.0
+          ],
+          "unit": "A",
+          "provenance": {
+            "source_id": "region-gated-pilot-20261116:generation-grid:2C",
+            "kind": "explicit_artificial_boundary_input"
+          }
+        },
+        "ambient_temperature_k": {
+          "time_s": [
+            0,
+            60
+          ],
+          "values": [
+            298.15,
+            298.15
+          ],
+          "unit": "K",
+          "provenance": {
+            "source_id": "region-gated-pilot-20261116:generation-grid:2C",
+            "kind": "explicit_artificial_boundary_input"
+          }
+        },
+        "voltage": {
+          "time_s": [
+            0,
+            10,
+            20,
+            30,
+            40,
+            50,
+            60
+          ],
+          "values": [
+            3.9429583118562106,
+            3.911428484237309,
+            3.890863082232859,
+            3.8741860943736186,
+            3.8605048637406307,
+            3.8494354394229378,
+            3.840727249164848
+          ],
+          "unit": "V",
+          "provenance": {
+            "kind": "real_DFN_synthetic_generation",
+            "known_parameters": [
+              0.5,
+              0.5,
+              1e-13,
+              2e-13,
+              40.0,
+              0.1
+            ],
+            "solution_id": "dfn-0cb8c81709b444f1ba0d577b93328e4c",
+            "window_prefix_s": 60
+          }
+        },
+        "cell_temperature_k": {
+          "time_s": [
+            0,
+            10,
+            20,
+            30,
+            40,
+            50,
+            60
+          ],
+          "values": [
+            300.15000000000003,
+            300.7006230871614,
+            301.2609883267055,
+            301.8258428983415,
+            302.3904436258783,
+            302.9510816715212,
+            303.5048676341648
+          ],
+          "unit": "K",
+          "provenance": {
+            "kind": "real_DFN_synthetic_generation",
+            "known_parameters": [
+              0.5,
+              0.5,
+              1e-13,
+              2e-13,
+              40.0,
+              0.1
+            ],
+            "solution_id": "dfn-0cb8c81709b444f1ba0d577b93328e4c",
+            "window_prefix_s": 60
+          }
+        }
+      }
+    },
+    "exclusions": []
+  },
+  "model": {
+    "provider": "pybamm",
+    "name": "DFN",
+    "parameterization_id": "Chen2020",
+    "pybamm_version": "25.10.2",
+    "output_period_s": 1.0,
+    "options": {
+      "thermal": "lumped",
+      "use lumped thermal capacity": "true",
+      "surface temperature": "ambient"
+    },
+    "mesh_points": {
+      "x_n": 8,
+      "x_s": 8,
+      "x_p": 8,
+      "r_n": 8,
+      "r_p": 8
+    },
+    "solver": {
+      "rtol": 1e-06,
+      "atol": 1e-06,
+      "dt_max": 60.0,
+      "num_threads": 1
+    }
+  },
+  "optimization": {
+    "mode": "warmstart_only",
+    "initial_count": 8,
+    "total_candidate_budget": 58,
+    "seed": 152325,
+    "gp_sweeps": 4,
+    "global_pool_size": 512,
+    "local_pool_size": 8,
+    "local_radius": 0.2,
+    "max_rate_attempts": 1,
+    "parallel_workers": 1,
+    "objective_scales": [
+      0.1,
+      1.0
+    ],
+    "rho_aug": 0.05,
+    "weights": [
+      [
+        0.8,
+        0.2
+      ],
+      [
+        0.2,
+        0.8
+      ],
+      [
+        0.5,
+        0.5
+      ]
+    ],
+    "hv_reference": [
+      10.0,
+      10.0
+    ],
+    "warmstart": {
+      "count": 8,
+      "pool_size": 16,
+      "max_requests": 3,
+      "max_candidates": 48,
+      "max_evaluations": 16,
+      "selection_rule": "pareto_maximin_v1"
+    },
+    "region_method": "lgbo_v2"
+  },
+  "budgets": {
+    "max_solver_calls": 0,
+    "max_llm_requests": 0,
+    "wall_clock_s": 10800.0
+  },
+  "llm": {
+    "enabled": false,
+    "endpoint": "https://newapi.xinghengcode.shop/v1/chat/completions",
+    "api_key_env": "LLMBO_OPENCODE_API_KEY",
+    "model": "deepseek-v4.1-flash",
+    "transport": "openai_chat_completions",
+    "max_tokens": 8192,
+    "timeout_s": 180.0,
+    "json_mode": true,
+    "task_options": {
+      "region_preference_electrothermal": {
+        "timeout_s": 180.0,
+        "max_tokens": 8192
+      }
+    },
+    "thinking": "disabled",
+    "warmstart_wire_format": "candidate_only_v1",
+    "warmstart_preheader_tls_eof_continue": false
+  },
+  "research_confirmations": {}
+}

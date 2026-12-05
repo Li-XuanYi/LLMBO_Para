@@ -1,0 +1,86 @@
+[
+  {
+    "seed": 192583,
+    "front_size": 3,
+    "distribution_points": 3,
+    "covariance_rank": 2,
+    "usable_in_unregularized_DISK": false
+  },
+  {
+    "seed": 446704,
+    "front_size": 4,
+    "distribution_points": 4,
+    "covariance_rank": 3,
+    "usable_in_unregularized_DISK": false
+  },
+  {
+    "seed": 993676,
+    "front_size": 4,
+    "distribution_points": 4,
+    "covariance_rank": 3,
+    "usable_in_unregularized_DISK": false
+  },
+  {
+    "seed": 713332,
+    "front_size": 4,
+    "distribution_points": 4,
+    "covariance_rank": 3,
+    "usable_in_unregularized_DISK": false
+  },
+  {
+    "seed": 211290,
+    "front_size": 5,
+    "distribution_points": 5,
+    "covariance_rank": 4,
+    "usable_in_unregularized_DISK": false
+  },
+  {
+    "seed": 644353,
+    "front_size": 5,
+    "distribution_points": 5,
+    "covariance_rank": 4,
+    "usable_in_unregularized_DISK": false
+  },
+  {
+    "seed": 853734,
+    "front_size": 2,
+    "distribution_points": 2,
+    "covariance_rank": 1,
+    "usable_in_unregularized_DISK": false
+  },
+  {
+    "seed": 845958,
+    "front_size": 3,
+    "distribution_points": 3,
+    "covariance_rank": 2,
+    "usable_in_unregularized_DISK": false
+  },
+  {
+    "seed": 245821,
+    "front_size": 2,
+    "distribution_points": 2,
+    "covariance_rank": 1,
+    "usable_in_unregularized_DISK": false
+  },
+  {
+    "seed": 328096,
+    "front_size": 7,
+    "distribution_points": 7,
+    "covariance_rank": 6,
+    "usable_in_unregularized_DISK": true
+  },
+  {
+    "seed": 711237,
+    "front_size": 6,
+    "distribution_points": 6,
+    "covariance_rank": 5,
+    "usable_in_unregularized_DISK": false
+  },
+  {
+    "seed": 673607,
+    "front_size": 2,
+    "distribution_points": 2,
+    "covariance_rank": 1,
+    "usable_in_unregularized_DISK": false
+  }
+]

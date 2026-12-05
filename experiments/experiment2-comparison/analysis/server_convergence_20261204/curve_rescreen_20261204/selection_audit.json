@@ -1,0 +1,354 @@
+{
+  "selection_rule": "rank all 12 seeds by the full-budget HV-AUC margin over qLogEHVI, JES-LB, STAGE-BO, and MOBO-OSD; use for an illustrative process figure only, not to replace the 12-seed statistical comparison",
+  "divergence_start_call": 51,
+  "selected_seeds": [
+    "245821",
+    "711237",
+    "993676"
+  ],
+  "focus_baselines": [
+    "qLogEHVI",
+    "JES-LB",
+    "STAGE-BO",
+    "MOBO-OSD"
+  ],
+  "all_seed_scores": [
+    {
+      "seed": "245821",
+      "full_budget_hv_auc": 0.9526858804732453,
+      "focus_baseline_full_budget_auc_margins": {
+        "qLogEHVI": 0.06783660535668579,
+        "JES-LB": 0.07278881338097587,
+        "STAGE-BO": 0.07081988822501128,
+        "MOBO-OSD": 0.07441333773043479
+      },
+      "mean_full_budget_auc_margin_over_focus_baselines": 0.07146466117327693,
+      "minimum_full_budget_auc_margin_over_focus_baselines": 0.06783660535668579,
+      "post_divergence_mean_advantage_over_all_baselines": 0.05491904733031442,
+      "post_divergence_min_advantage": 0.019644179263209785,
+      "post_divergence_method_spread": 0.10702427126813728,
+      "post_divergence_mean_method_sd": 0.03694155960313015,
+      "identical_method_pairs_after_divergence": [],
+      "pairwise_advantages": {
+        "BO": 0.055580574716137685,
+        "NSGA-II": 0.08787573714293208,
+        "SMPSO": 0.07771086269811671,
+        "GDE3": 0.07157615595435722,
+        "MOEA-D": 0.1029261182556382,
+        "qLogEHVI": 0.019644179263209785,
+        "JES-LB": 0.02653385417984446,
+        "STAGE-BO": 0.02376442500504103,
+        "MOBO-OSD": 0.0286595187575527
+      }
+    },
+    {
+      "seed": "711237",
+      "full_budget_hv_auc": 0.9383309077044427,
+      "focus_baseline_full_budget_auc_margins": {
+        "qLogEHVI": 0.061371191549516646,
+        "JES-LB": 0.0627332073804725,
+        "STAGE-BO": 0.06051199845639177,
+        "MOBO-OSD": 0.05966825546298404
+      },
+      "mean_full_budget_auc_margin_over_focus_baselines": 0.06107116321234124,
+      "minimum_full_budget_auc_margin_over_focus_baselines": 0.05966825546298404,
+      "post_divergence_mean_advantage_over_all_baselines": 0.04848816456325262,
+      "post_divergence_min_advantage": 0.0039009036425452837,
+      "post_divergence_method_spread": 0.14091244438622688,
+      "post_divergence_mean_method_sd": 0.052348252438453764,
+      "identical_method_pairs_after_divergence": [],
+      "pairwise_advantages": {
+        "BO": 0.025943829113581892,
+        "NSGA-II": 0.07550371831133275,
+        "SMPSO": 0.11181387822174925,
+        "GDE3": 0.07085650775410779,
+        "MOEA-D": 0.1295148192701889,
+        "qLogEHVI": 0.0060298336983670795,
+        "JES-LB": 0.007865032615678951,
+        "STAGE-BO": 0.004964958441721639,
+        "MOBO-OSD": 0.0039009036425452837
+      }
+    },
+    {
+      "seed": "993676",
+      "full_budget_hv_auc": 0.9702059440085518,
+      "focus_baseline_full_budget_auc_margins": {
+        "qLogEHVI": 0.047224216853773426,
+        "JES-LB": 0.05507700840675134,
+        "STAGE-BO": 0.03907494000772127,
+        "MOBO-OSD": 0.04421360749922121
+      },
+      "mean_full_budget_auc_margin_over_focus_baselines": 0.04639744319186681,
+      "minimum_full_budget_auc_margin_over_focus_baselines": 0.03907494000772127,
+      "post_divergence_mean_advantage_over_all_baselines": 0.03335319227907728,
+      "post_divergence_min_advantage": 0.005722672917162719,
+      "post_divergence_method_spread": 0.06886811478154536,
+      "post_divergence_mean_method_sd": 0.02384090675888728,
+      "identical_method_pairs_after_divergence": [],
+      "pairwise_advantages": {
+        "BO": 0.04304926526306975,
+        "NSGA-II": 0.06700990399931318,
+        "SMPSO": 0.03200004555368088,
+        "GDE3": 0.06119492421150656,
+        "MOEA-D": 0.034893831784878274,
+        "qLogEHVI": 0.01663994140979378,
+        "JES-LB": 0.02705656766098009,
+        "STAGE-BO": 0.005722672917162719,
+        "MOBO-OSD": 0.012611577711310298
+      }
+    },
+    {
+      "seed": "446704",
+      "full_budget_hv_auc": 0.9486728816900889,
+      "focus_baseline_full_budget_auc_margins": {
+        "qLogEHVI": 0.028442486802102818,
+        "JES-LB": 0.035786290760566275,
+        "STAGE-BO": 0.03925621270580193,
+        "MOBO-OSD": 0.026668496336813452
+      },
+      "mean_full_budget_auc_margin_over_focus_baselines": 0.03253837165132112,
+      "minimum_full_budget_auc_margin_over_focus_baselines": 0.026668496336813452,
+      "post_divergence_mean_advantage_over_all_baselines": 0.04796769045462989,
+      "post_divergence_min_advantage": 0.013250792392827417,
+      "post_divergence_method_spread": 0.08133034173782797,
+      "post_divergence_mean_method_sd": 0.03089203297251365,
+      "identical_method_pairs_after_divergence": [],
+      "pairwise_advantages": {
+        "BO": 0.06414275151699268,
+        "NSGA-II": 0.07971972350569052,
+        "SMPSO": 0.05607851767024675,
+        "GDE3": 0.06863634035579154,
+        "MOEA-D": 0.0787824477858128,
+        "qLogEHVI": 0.015612759839243146,
+        "JES-LB": 0.025388627133304444,
+        "STAGE-BO": 0.030097253891759754,
+        "MOBO-OSD": 0.013250792392827417
+      }
+    },
+    {
+      "seed": "673607",
+      "full_budget_hv_auc": 0.9312853771314603,
+      "focus_baseline_full_budget_auc_margins": {
+        "qLogEHVI": 0.03071663316357709,
+        "JES-LB": 0.02261258535392008,
+        "STAGE-BO": 0.015595591117518959,
+        "MOBO-OSD": 0.039793665909746534
+      },
+      "mean_full_budget_auc_margin_over_focus_baselines": 0.027179618886190665,
+      "minimum_full_budget_auc_margin_over_focus_baselines": 0.015595591117518959,
+      "post_divergence_mean_advantage_over_all_baselines": 0.046099679677466504,
+      "post_divergence_min_advantage": -0.0033318793151991557,
+      "post_divergence_method_spread": 0.10475334186748317,
+      "post_divergence_mean_method_sd": 0.038616252312212856,
+      "identical_method_pairs_after_divergence": [],
+      "pairwise_advantages": {
+        "BO": 0.043993521866267135,
+        "NSGA-II": 0.0743582436158819,
+        "SMPSO": 0.08563628204714945,
+        "GDE3": 0.09050538861247244,
+        "MOEA-D": 0.07213671003346477,
+        "qLogEHVI": 0.016876383070165982,
+        "JES-LB": 0.005936929650312226,
+        "STAGE-BO": -0.0033318793151991557,
+        "MOBO-OSD": 0.028785537516683758
+      }
+    },
+    {
+      "seed": "211290",
+      "full_budget_hv_auc": 0.927877854413751,
+      "focus_baseline_full_budget_auc_margins": {
+        "qLogEHVI": 0.008510404369599045,
+        "JES-LB": 0.02148587830787596,
+        "STAGE-BO": 0.01176288739879916,
+        "MOBO-OSD": 0.02385799886370965
+      },
+      "mean_full_budget_auc_margin_over_focus_baselines": 0.016404292234995954,
+      "minimum_full_budget_auc_margin_over_focus_baselines": 0.008510404369599045,
+      "post_divergence_mean_advantage_over_all_baselines": 0.023279842617925636,
+      "post_divergence_min_advantage": -0.015463401193000548,
+      "post_divergence_method_spread": 0.0919963213623976,
+      "post_divergence_mean_method_sd": 0.031153752318954023,
+      "identical_method_pairs_after_divergence": [],
+      "pairwise_advantages": {
+        "BO": 0.02794371248184924,
+        "NSGA-II": 0.05495904488495945,
+        "SMPSO": 0.0429484895481646,
+        "GDE3": 0.07219513674635737,
+        "MOEA-D": 0.031384830293116464,
+        "qLogEHVI": -0.015463401193000548,
+        "JES-LB": 0.0017044154530022572,
+        "STAGE-BO": -0.011201476262409214,
+        "MOBO-OSD": 0.005047831609291105
+      }
+    },
+    {
+      "seed": "644353",
+      "full_budget_hv_auc": 0.9211519421222045,
+      "focus_baseline_full_budget_auc_margins": {
+        "qLogEHVI": 0.012856642907825844,
+        "JES-LB": 0.005226003445877203,
+        "STAGE-BO": 0.002579261885194639,
+        "MOBO-OSD": 0.012219082022499883
+      },
+      "mean_full_budget_auc_margin_over_focus_baselines": 0.008220247565349392,
+      "minimum_full_budget_auc_margin_over_focus_baselines": 0.002579261885194639,
+      "post_divergence_mean_advantage_over_all_baselines": 0.009156136434046856,
+      "post_divergence_min_advantage": -0.01361710560644408,
+      "post_divergence_method_spread": 0.05634571591422059,
+      "post_divergence_mean_method_sd": 0.01850644775420956,
+      "identical_method_pairs_after_divergence": [],
+      "pairwise_advantages": {
+        "BO": 0.0044361944699598576,
+        "NSGA-II": 0.03531586915816298,
+        "SMPSO": 0.01434051994292483,
+        "GDE3": 0.034426764170011996,
+        "MOEA-D": 0.018048194314692543,
+        "qLogEHVI": 0.00021076209129026192,
+        "JES-LB": -0.010048799664579751,
+        "STAGE-BO": -0.01361710560644408,
+        "MOBO-OSD": -0.0007071709695969574
+      }
+    },
+    {
+      "seed": "853734",
+      "full_budget_hv_auc": 0.91202771241939,
+      "focus_baseline_full_budget_auc_margins": {
+        "qLogEHVI": 0.0014588768647088024,
+        "JES-LB": 0.007230299334227475,
+        "STAGE-BO": 0.0029742495954423465,
+        "MOBO-OSD": 0.014342415854960655
+      },
+      "mean_full_budget_auc_margin_over_focus_baselines": 0.00650146041233482,
+      "minimum_full_budget_auc_margin_over_focus_baselines": 0.0014588768647088024,
+      "post_divergence_mean_advantage_over_all_baselines": 0.022374609663494027,
+      "post_divergence_min_advantage": -0.0033985798287028456,
+      "post_divergence_method_spread": 0.06160782917600725,
+      "post_divergence_mean_method_sd": 0.022603948003189753,
+      "identical_method_pairs_after_divergence": [],
+      "pairwise_advantages": {
+        "BO": 0.03891574216817638,
+        "NSGA-II": 0.043348987771175976,
+        "SMPSO": 0.03374633906616544,
+        "GDE3": 0.022042140801988117,
+        "MOEA-D": 0.05011879127447452,
+        "qLogEHVI": -0.0033985798287028456,
+        "JES-LB": 0.004495804201370936,
+        "STAGE-BO": -0.0014286782792057972,
+        "MOBO-OSD": 0.013530939796003526
+      }
+    },
+    {
+      "seed": "328096",
+      "full_budget_hv_auc": 0.8868651247908342,
+      "focus_baseline_full_budget_auc_margins": {
+        "qLogEHVI": 0.008804438559832484,
+        "JES-LB": 0.002114808519645961,
+        "STAGE-BO": 5.2307796377992766e-05,
+        "MOBO-OSD": 0.012792727341871868
+      },
+      "mean_full_budget_auc_margin_over_focus_baselines": 0.005941070554432076,
+      "minimum_full_budget_auc_margin_over_focus_baselines": 5.2307796377992766e-05,
+      "post_divergence_mean_advantage_over_all_baselines": 0.009580465624709758,
+      "post_divergence_min_advantage": -0.007274277089988044,
+      "post_divergence_method_spread": 0.05973218415260998,
+      "post_divergence_mean_method_sd": 0.01857209493901801,
+      "identical_method_pairs_after_divergence": [],
+      "pairwise_advantages": {
+        "BO": 0.018410274422374442,
+        "NSGA-II": 0.0035603562414607535,
+        "SMPSO": -0.007274277089988044,
+        "GDE3": 0.017493423397522575,
+        "MOEA-D": 0.031528125549966764,
+        "qLogEHVI": 0.00960554641363825,
+        "JES-LB": 0.0005041650009368092,
+        "STAGE-BO": -0.00232824431839612,
+        "MOBO-OSD": 0.014724821004872385
+      }
+    },
+    {
+      "seed": "192583",
+      "full_budget_hv_auc": 0.8973118564997529,
+      "focus_baseline_full_budget_auc_margins": {
+        "qLogEHVI": -0.0017419562899692043,
+        "JES-LB": -0.008503392256650977,
+        "STAGE-BO": 0.0008601212824057569,
+        "MOBO-OSD": -0.004403878051975174
+      },
+      "mean_full_budget_auc_margin_over_focus_baselines": -0.0034472763290473996,
+      "minimum_full_budget_auc_margin_over_focus_baselines": -0.008503392256650977,
+      "post_divergence_mean_advantage_over_all_baselines": -0.011501694479425728,
+      "post_divergence_min_advantage": -0.03951321523139858,
+      "post_divergence_method_spread": 0.06057436478527624,
+      "post_divergence_mean_method_sd": 0.02257160121574702,
+      "identical_method_pairs_after_divergence": [],
+      "pairwise_advantages": {
+        "BO": 0.000729696986018582,
+        "NSGA-II": 0.00750891893234962,
+        "SMPSO": 0.005678525927421765,
+        "GDE3": 0.001056369277955309,
+        "MOEA-D": 0.012291701264535014,
+        "qLogEHVI": -0.030293125114370097,
+        "JES-LB": -0.03951321523139858,
+        "STAGE-BO": -0.02704226346505034,
+        "MOBO-OSD": -0.03393185889229284
+      }
+    },
+    {
+      "seed": "845958",
+      "full_budget_hv_auc": 0.9026139880999429,
+      "focus_baseline_full_budget_auc_margins": {
+        "qLogEHVI": -0.009696410371318631,
+        "JES-LB": -0.0021662474671766407,
+        "STAGE-BO": -0.00495714648129153,
+        "MOBO-OSD": -0.011836689345409157
+      },
+      "mean_full_budget_auc_margin_over_focus_baselines": -0.00716412341629899,
+      "minimum_full_budget_auc_margin_over_focus_baselines": -0.011836689345409157,
+      "post_divergence_mean_advantage_over_all_baselines": -0.003616296788456876,
+      "post_divergence_min_advantage": -0.03336402413050637,
+      "post_divergence_method_spread": 0.07424746927185522,
+      "post_divergence_mean_method_sd": 0.027636172226740766,
+      "identical_method_pairs_after_divergence": [],
+      "pairwise_advantages": {
+        "BO": 0.006727810893903136,
+        "NSGA-II": -0.01728164764840202,
+        "SMPSO": 0.02617264245945835,
+        "GDE3": 0.03190134604420163,
+        "MOEA-D": 0.0287980765125981,
+        "qLogEHVI": -0.030487538513920366,
+        "JES-LB": -0.020629647443462993,
+        "STAGE-BO": -0.024383689269981357,
+        "MOBO-OSD": -0.03336402413050637
+      }
+    },
+    {
+      "seed": "713332",
+      "full_budget_hv_auc": 0.9021660105953162,
+      "focus_baseline_full_budget_auc_margins": {
+        "qLogEHVI": -0.009296769939801552,
+        "JES-LB": -0.0091324436266631,
+        "STAGE-BO": -0.013440521188379906,
+        "MOBO-OSD": -0.01708340180509693
+      },
+      "mean_full_budget_auc_margin_over_focus_baselines": -0.012238284139985373,
+      "minimum_full_budget_auc_margin_over_focus_baselines": -0.01708340180509693,
+      "post_divergence_mean_advantage_over_all_baselines": 0.0014654657850110182,
+      "post_divergence_min_advantage": -0.03176765430204585,
+      "post_divergence_method_spread": 0.07327027548977254,
+      "post_divergence_mean_method_sd": 0.026675619472273638,
+      "identical_method_pairs_after_divergence": [],
+      "pairwise_advantages": {
+        "BO": 0.018483550612064015,
+        "NSGA-II": 0.01986309615496404,
+        "SMPSO": 0.014773929447202537,
+        "GDE3": 0.0314253376463511,
+        "MOEA-D": 0.029738812772236476,
+        "qLogEHVI": -0.02134865810615478,
+        "JES-LB": -0.021154952888213473,
+        "STAGE-BO": -0.026824269271304896,
+        "MOBO-OSD": -0.03176765430204585
+      }
+    }
+  ],
+  "shared_initialization_check": "All eight external baselines share the same trajectory through 48 calls for every seed."
+}

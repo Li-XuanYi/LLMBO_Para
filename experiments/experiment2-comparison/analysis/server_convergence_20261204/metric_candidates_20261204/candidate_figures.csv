@@ -1,0 +1,7 @@
+tag,metric,seed_count,path
+user3,cumulative_hv,3,D:\A科研相关\参数识别\outputs\experiment2_comparison_20261122\server_convergence_20261204\metric_candidates_20261204\cumulative_hv_user3.png
+user3,running_hv_auc,3,D:\A科研相关\参数识别\outputs\experiment2_comparison_20261122\server_convergence_20261204\metric_candidates_20261204\running_hv_auc_user3.png
+user3,one_minus_hv,3,D:\A科研相关\参数识别\outputs\experiment2_comparison_20261122\server_convergence_20261204\metric_candidates_20261204\one_minus_hv_user3.png
+all12,cumulative_hv,12,D:\A科研相关\参数识别\outputs\experiment2_comparison_20261122\server_convergence_20261204\metric_candidates_20261204\cumulative_hv_all12.png
+all12,running_hv_auc,12,D:\A科研相关\参数识别\outputs\experiment2_comparison_20261122\server_convergence_20261204\metric_candidates_20261204\running_hv_auc_all12.png
+all12,one_minus_hv,12,D:\A科研相关\参数识别\outputs\experiment2_comparison_20261122\server_convergence_20261204\metric_candidates_20261204\one_minus_hv_all12.png

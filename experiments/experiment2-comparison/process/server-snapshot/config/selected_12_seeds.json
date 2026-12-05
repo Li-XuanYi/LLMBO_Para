@@ -1,0 +1,19 @@
+{
+  "source": "inputs/ablation_results.docx",
+  "source_sha256": "d127c4d0443506bc3b1e1fdf131d85be9eb9903b83d8f4ddbe696f0ecd8015d4",
+  "order": [
+    192583,
+    446704,
+    993676,
+    713332,
+    211290,
+    644353,
+    853734,
+    845958,
+    245821,
+    328096,
+    711237,
+    673607
+  ],
+  "selection": "User supplied and fixed before this archival operation"
+}

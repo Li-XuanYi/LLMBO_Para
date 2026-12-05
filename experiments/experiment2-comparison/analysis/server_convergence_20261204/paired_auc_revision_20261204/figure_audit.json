@@ -1,0 +1,43 @@
+{
+  "metric": "full_budget_hv_auc",
+  "target": "Full framework",
+  "seed_order": [
+    "192583",
+    "446704",
+    "993676",
+    "713332",
+    "211290",
+    "644353",
+    "853734",
+    "845958",
+    "245821",
+    "328096",
+    "711237",
+    "673607"
+  ],
+  "comparators": [
+    "BO",
+    "NSGA-II",
+    "SMPSO",
+    "GDE3",
+    "MOEA-D",
+    "qLogEHVI",
+    "JES-LB",
+    "STAGE-BO",
+    "MOBO-OSD"
+  ],
+  "n_seed_contrasts": 108,
+  "positive_mean_contrasts": 9,
+  "negative_seed_contrasts": 12,
+  "positive_seed_contrasts": 96,
+  "inputs_sha256": {
+    "D:\\A科研相关\\参数识别\\outputs\\experiment2_comparison_20261122\\tables\\per_seed_results.csv": "bf36993713db6aa253d3f3fb959059567a037a116e0189bfad3db900eac07370",
+    "D:\\A科研相关\\参数识别\\outputs\\experiment2_comparison_20261122\\tables\\paired_comparisons.csv": "170fd23b4cc22d02df12404c48b9ed8dea5d3efbdd8c02d88facc278bfcc23cf",
+    "D:\\A科研相关\\参数识别\\outputs\\experiment2_comparison_20261122\\source\\selected_12_seeds.json": "49020edb2d4feaaac58720c607c459292cda0c9614a68108190a98a9e3489808"
+  },
+  "notes": [
+    "This figure includes every preselected seed; no outcome-based seed filtering was applied.",
+    "Paired confidence intervals and Holm-adjusted p-values are carried from the validated paired-comparison table.",
+    "Full-budget HV-AUC supports an anytime-search interpretation, not universal superiority in final fit error or final HV."
+  ]
+}

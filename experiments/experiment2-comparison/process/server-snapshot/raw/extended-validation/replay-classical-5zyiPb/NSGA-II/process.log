@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "/home/wang/kitty/LLMBO_Para/experiments/02_comparison/scripts/validate_baselines.py", line 171, in <module>
+    main()
+  File "/home/wang/kitty/LLMBO_Para/experiments/02_comparison/scripts/validate_baselines.py", line 145, in main
+    details = smoke.run_classical(args.method, ledger)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wang/kitty/LLMBO_Para/experiments/02_comparison/scripts/smoke.py", line 145, in run_classical
+    from jmetal.algorithm.multiobjective.gde3 import GDE3
+  File "/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/jmetal/algorithm/multiobjective/__init__.py", line 1, in <module>
+    from .gde3 import GDE3, DynamicGDE3
+  File "/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/jmetal/algorithm/multiobjective/gde3.py", line 3, in <module>
+    from jmetal.config import store
+  File "/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/jmetal/config.py", line 4, in <module>
+    from jmetal.util.evaluator import Evaluator, SequentialEvaluator
+  File "/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/jmetal/util/evaluator.py", line 19, in <module>
+    from jmetal.util.archive import Archive
+  File "/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/jmetal/util/archive.py", line 33, in <module>
+    from jmetal.util.density_estimator import DensityEstimator, CrowdingDistanceDensityEstimator
+  File "/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/jmetal/util/density_estimator.py", line 7, in <module>
+    from moocore import hv_contributions
+  File "/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/moocore/__init__.py", line 2, in <module>
+    from ._moocore import (
+  File "/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/moocore/_moocore.py", line 18, in <module>
+    from ._utils import (
+  File "/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/moocore/_utils.py", line 5, in <module>
+    from ._libmoocore import ffi
+ModuleNotFoundError: No module named '_cffi_backend'

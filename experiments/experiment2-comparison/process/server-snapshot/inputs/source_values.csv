@@ -1,0 +1,385 @@
+﻿seed,method,metric,metric_label,value,better
+192583,BO,final_hv,Final HV,0.959512,higher
+192583,WarmStart + BO,final_hv,Final HV,0.979773,higher
+192583,BO + Region,final_hv,Final HV,0.963117,higher
+192583,Full framework,final_hv,Final HV,0.982135,higher
+192583,BO,full_budget_hv_auc,Full-Budget HV-AUC,0.875700,higher
+192583,WarmStart + BO,full_budget_hv_auc,Full-Budget HV-AUC,0.918058,higher
+192583,BO + Region,full_budget_hv_auc,Full-Budget HV-AUC,0.880393,higher
+192583,Full framework,full_budget_hv_auc,Full-Budget HV-AUC,0.897312,higher
+192583,BO,early10_hv_auc,Early 10-Round HV-AUC,0.903756,higher
+192583,WarmStart + BO,early10_hv_auc,Early 10-Round HV-AUC,0.912610,higher
+192583,BO + Region,early10_hv_auc,Early 10-Round HV-AUC,0.896950,higher
+192583,Full framework,early10_hv_auc,Early 10-Round HV-AUC,0.890825,higher
+192583,BO,igd_plus,IGD+,0.048487,lower
+192583,WarmStart + BO,igd_plus,IGD+,0.023296,lower
+192583,BO + Region,igd_plus,IGD+,0.036344,lower
+192583,Full framework,igd_plus,IGD+,0.015147,lower
+192583,BO,voltage_rmse_mV,Voltage RMSE (mV),4.159,lower
+192583,WarmStart + BO,voltage_rmse_mV,Voltage RMSE (mV),2.663,lower
+192583,BO + Region,voltage_rmse_mV,Voltage RMSE (mV),4.627,lower
+192583,Full framework,voltage_rmse_mV,Voltage RMSE (mV),1.846,lower
+192583,BO,temperature_rmse_K,Temperature RMSE (K),0.06548,lower
+192583,WarmStart + BO,temperature_rmse_K,Temperature RMSE (K),0.03471,lower
+192583,BO + Region,temperature_rmse_K,Temperature RMSE (K),0.03476,lower
+192583,Full framework,temperature_rmse_K,Temperature RMSE (K),0.02660,lower
+192583,BO,voltage_mae_mV,Voltage MAE (mV),3.689,lower
+192583,WarmStart + BO,voltage_mae_mV,Voltage MAE (mV),1.959,lower
+192583,BO + Region,voltage_mae_mV,Voltage MAE (mV),4.182,lower
+192583,Full framework,voltage_mae_mV,Voltage MAE (mV),1.313,lower
+192583,BO,temperature_mae_K,Temperature MAE (K),0.05516,lower
+192583,WarmStart + BO,temperature_mae_K,Temperature MAE (K),0.02873,lower
+192583,BO + Region,temperature_mae_K,Temperature MAE (K),0.02951,lower
+192583,Full framework,temperature_mae_K,Temperature MAE (K),0.02235,lower
+446704,BO,final_hv,Final HV,0.949505,higher
+446704,WarmStart + BO,final_hv,Final HV,0.983409,higher
+446704,BO + Region,final_hv,Final HV,0.951020,higher
+446704,Full framework,final_hv,Final HV,0.985990,higher
+446704,BO,full_budget_hv_auc,Full-Budget HV-AUC,0.883950,higher
+446704,WarmStart + BO,full_budget_hv_auc,Full-Budget HV-AUC,0.947460,higher
+446704,BO + Region,full_budget_hv_auc,Full-Budget HV-AUC,0.888000,higher
+446704,Full framework,full_budget_hv_auc,Full-Budget HV-AUC,0.948673,higher
+446704,BO,early10_hv_auc,Early 10-Round HV-AUC,0.892979,higher
+446704,WarmStart + BO,early10_hv_auc,Early 10-Round HV-AUC,0.973997,higher
+446704,BO + Region,early10_hv_auc,Early 10-Round HV-AUC,0.897995,higher
+446704,Full framework,early10_hv_auc,Early 10-Round HV-AUC,0.973274,higher
+446704,BO,igd_plus,IGD+,0.057824,lower
+446704,WarmStart + BO,igd_plus,IGD+,0.011448,lower
+446704,BO + Region,igd_plus,IGD+,0.020451,lower
+446704,Full framework,igd_plus,IGD+,0.009273,lower
+446704,BO,voltage_rmse_mV,Voltage RMSE (mV),6.206,lower
+446704,WarmStart + BO,voltage_rmse_mV,Voltage RMSE (mV),2.738,lower
+446704,BO + Region,voltage_rmse_mV,Voltage RMSE (mV),2.702,lower
+446704,Full framework,voltage_rmse_mV,Voltage RMSE (mV),2.932,lower
+446704,BO,temperature_rmse_K,Temperature RMSE (K),0.05449,lower
+446704,WarmStart + BO,temperature_rmse_K,Temperature RMSE (K),0.00631,lower
+446704,BO + Region,temperature_rmse_K,Temperature RMSE (K),0.02669,lower
+446704,Full framework,temperature_rmse_K,Temperature RMSE (K),0.00524,lower
+446704,BO,voltage_mae_mV,Voltage MAE (mV),5.001,lower
+446704,WarmStart + BO,voltage_mae_mV,Voltage MAE (mV),2.517,lower
+446704,BO + Region,voltage_mae_mV,Voltage MAE (mV),2.288,lower
+446704,Full framework,voltage_mae_mV,Voltage MAE (mV),2.856,lower
+446704,BO,temperature_mae_K,Temperature MAE (K),0.04601,lower
+446704,WarmStart + BO,temperature_mae_K,Temperature MAE (K),0.00552,lower
+446704,BO + Region,temperature_mae_K,Temperature MAE (K),0.02258,lower
+446704,Full framework,temperature_mae_K,Temperature MAE (K),0.00430,lower
+993676,BO,final_hv,Final HV,0.968573,higher
+993676,WarmStart + BO,final_hv,Final HV,0.983355,higher
+993676,BO + Region,final_hv,Final HV,0.976255,higher
+993676,Full framework,final_hv,Final HV,0.992760,higher
+993676,BO,full_budget_hv_auc,Full-Budget HV-AUC,0.903207,higher
+993676,WarmStart + BO,full_budget_hv_auc,Full-Budget HV-AUC,0.966049,higher
+993676,BO + Region,full_budget_hv_auc,Full-Budget HV-AUC,0.908502,higher
+993676,Full framework,full_budget_hv_auc,Full-Budget HV-AUC,0.970206,higher
+993676,BO,early10_hv_auc,Early 10-Round HV-AUC,0.904462,higher
+993676,WarmStart + BO,early10_hv_auc,Early 10-Round HV-AUC,0.980944,higher
+993676,BO + Region,early10_hv_auc,Early 10-Round HV-AUC,0.904462,higher
+993676,Full framework,early10_hv_auc,Early 10-Round HV-AUC,0.977222,higher
+993676,BO,igd_plus,IGD+,0.020144,lower
+993676,WarmStart + BO,igd_plus,IGD+,0.007129,lower
+993676,BO + Region,igd_plus,IGD+,0.018983,lower
+993676,Full framework,igd_plus,IGD+,0.004113,lower
+993676,BO,voltage_rmse_mV,Voltage RMSE (mV),2.702,lower
+993676,WarmStart + BO,voltage_rmse_mV,Voltage RMSE (mV),2.250,lower
+993676,BO + Region,voltage_rmse_mV,Voltage RMSE (mV),2.702,lower
+993676,Full framework,voltage_rmse_mV,Voltage RMSE (mV),2.250,lower
+993676,BO,temperature_rmse_K,Temperature RMSE (K),0.02669,lower
+993676,WarmStart + BO,temperature_rmse_K,Temperature RMSE (K),0.00737,lower
+993676,BO + Region,temperature_rmse_K,Temperature RMSE (K),0.02669,lower
+993676,Full framework,temperature_rmse_K,Temperature RMSE (K),0.00737,lower
+993676,BO,voltage_mae_mV,Voltage MAE (mV),2.288,lower
+993676,WarmStart + BO,voltage_mae_mV,Voltage MAE (mV),2.022,lower
+993676,BO + Region,voltage_mae_mV,Voltage MAE (mV),2.288,lower
+993676,Full framework,voltage_mae_mV,Voltage MAE (mV),2.022,lower
+993676,BO,temperature_mae_K,Temperature MAE (K),0.02258,lower
+993676,WarmStart + BO,temperature_mae_K,Temperature MAE (K),0.00595,lower
+993676,BO + Region,temperature_mae_K,Temperature MAE (K),0.02258,lower
+993676,Full framework,temperature_mae_K,Temperature MAE (K),0.00595,lower
+713332,BO,final_hv,Final HV,0.958330,higher
+713332,WarmStart + BO,final_hv,Final HV,0.982082,higher
+713332,BO + Region,final_hv,Final HV,0.970901,higher
+713332,Full framework,final_hv,Final HV,0.977153,higher
+713332,BO,full_budget_hv_auc,Full-Budget HV-AUC,0.881560,higher
+713332,WarmStart + BO,full_budget_hv_auc,Full-Budget HV-AUC,0.902166,higher
+713332,BO + Region,full_budget_hv_auc,Full-Budget HV-AUC,0.884968,higher
+713332,Full framework,full_budget_hv_auc,Full-Budget HV-AUC,0.884941,higher
+713332,BO,early10_hv_auc,Early 10-Round HV-AUC,0.870172,higher
+713332,WarmStart + BO,early10_hv_auc,Early 10-Round HV-AUC,0.888648,higher
+713332,BO + Region,early10_hv_auc,Early 10-Round HV-AUC,0.887063,higher
+713332,Full framework,early10_hv_auc,Early 10-Round HV-AUC,0.888648,higher
+713332,BO,igd_plus,IGD+,0.040207,lower
+713332,WarmStart + BO,igd_plus,IGD+,0.032119,lower
+713332,BO + Region,igd_plus,IGD+,0.032908,lower
+713332,Full framework,igd_plus,IGD+,0.015196,lower
+713332,BO,voltage_rmse_mV,Voltage RMSE (mV),4.781,lower
+713332,WarmStart + BO,voltage_rmse_mV,Voltage RMSE (mV),5.407,lower
+713332,BO + Region,voltage_rmse_mV,Voltage RMSE (mV),3.548,lower
+713332,Full framework,voltage_rmse_mV,Voltage RMSE (mV),2.513,lower
+713332,BO,temperature_rmse_K,Temperature RMSE (K),0.04414,lower
+713332,WarmStart + BO,temperature_rmse_K,Temperature RMSE (K),0.02007,lower
+713332,BO + Region,temperature_rmse_K,Temperature RMSE (K),0.04722,lower
+713332,Full framework,temperature_rmse_K,Temperature RMSE (K),0.02463,lower
+713332,BO,voltage_mae_mV,Voltage MAE (mV),4.162,lower
+713332,WarmStart + BO,voltage_mae_mV,Voltage MAE (mV),4.774,lower
+713332,BO + Region,voltage_mae_mV,Voltage MAE (mV),2.533,lower
+713332,Full framework,voltage_mae_mV,Voltage MAE (mV),2.446,lower
+713332,BO,temperature_mae_K,Temperature MAE (K),0.03575,lower
+713332,WarmStart + BO,temperature_mae_K,Temperature MAE (K),0.01763,lower
+713332,BO + Region,temperature_mae_K,Temperature MAE (K),0.03896,lower
+713332,Full framework,temperature_mae_K,Temperature MAE (K),0.02087,lower
+211290,BO,final_hv,Final HV,0.974853,higher
+211290,WarmStart + BO,final_hv,Final HV,0.969343,higher
+211290,BO + Region,final_hv,Final HV,0.976809,higher
+211290,Full framework,final_hv,Final HV,0.981277,higher
+211290,BO,full_budget_hv_auc,Full-Budget HV-AUC,0.886676,higher
+211290,WarmStart + BO,full_budget_hv_auc,Full-Budget HV-AUC,0.921637,higher
+211290,BO + Region,full_budget_hv_auc,Full-Budget HV-AUC,0.898201,higher
+211290,Full framework,full_budget_hv_auc,Full-Budget HV-AUC,0.927878,higher
+211290,BO,early10_hv_auc,Early 10-Round HV-AUC,0.885387,higher
+211290,WarmStart + BO,early10_hv_auc,Early 10-Round HV-AUC,0.940810,higher
+211290,BO + Region,early10_hv_auc,Early 10-Round HV-AUC,0.879250,higher
+211290,Full framework,early10_hv_auc,Early 10-Round HV-AUC,0.944702,higher
+211290,BO,igd_plus,IGD+,0.037574,lower
+211290,WarmStart + BO,igd_plus,IGD+,0.028775,lower
+211290,BO + Region,igd_plus,IGD+,0.014018,lower
+211290,Full framework,igd_plus,IGD+,0.012411,lower
+211290,BO,voltage_rmse_mV,Voltage RMSE (mV),5.134,lower
+211290,WarmStart + BO,voltage_rmse_mV,Voltage RMSE (mV),4.288,lower
+211290,BO + Region,voltage_rmse_mV,Voltage RMSE (mV),1.278,lower
+211290,Full framework,voltage_rmse_mV,Voltage RMSE (mV),2.710,lower
+211290,BO,temperature_rmse_K,Temperature RMSE (K),0.04625,lower
+211290,WarmStart + BO,temperature_rmse_K,Temperature RMSE (K),0.03116,lower
+211290,BO + Region,temperature_rmse_K,Temperature RMSE (K),0.03067,lower
+211290,Full framework,temperature_rmse_K,Temperature RMSE (K),0.01793,lower
+211290,BO,voltage_mae_mV,Voltage MAE (mV),4.601,lower
+211290,WarmStart + BO,voltage_mae_mV,Voltage MAE (mV),3.851,lower
+211290,BO + Region,voltage_mae_mV,Voltage MAE (mV),1.076,lower
+211290,Full framework,voltage_mae_mV,Voltage MAE (mV),2.421,lower
+211290,BO,temperature_mae_K,Temperature MAE (K),0.03872,lower
+211290,WarmStart + BO,temperature_mae_K,Temperature MAE (K),0.02503,lower
+211290,BO + Region,temperature_mae_K,Temperature MAE (K),0.02601,lower
+211290,Full framework,temperature_mae_K,Temperature MAE (K),0.01433,lower
+644353,BO,final_hv,Final HV,0.970563,higher
+644353,WarmStart + BO,final_hv,Final HV,0.980145,higher
+644353,BO + Region,final_hv,Final HV,0.973761,higher
+644353,Full framework,final_hv,Final HV,0.985493,higher
+644353,BO,full_budget_hv_auc,Full-Budget HV-AUC,0.905150,higher
+644353,WarmStart + BO,full_budget_hv_auc,Full-Budget HV-AUC,0.921152,higher
+644353,BO + Region,full_budget_hv_auc,Full-Budget HV-AUC,0.911045,higher
+644353,Full framework,full_budget_hv_auc,Full-Budget HV-AUC,0.923229,higher
+644353,BO,early10_hv_auc,Early 10-Round HV-AUC,0.942082,higher
+644353,WarmStart + BO,early10_hv_auc,Early 10-Round HV-AUC,0.928248,higher
+644353,BO + Region,early10_hv_auc,Early 10-Round HV-AUC,0.942082,higher
+644353,Full framework,early10_hv_auc,Early 10-Round HV-AUC,0.923292,higher
+644353,BO,igd_plus,IGD+,0.030520,lower
+644353,WarmStart + BO,igd_plus,IGD+,0.013580,lower
+644353,BO + Region,igd_plus,IGD+,0.026655,lower
+644353,Full framework,igd_plus,IGD+,0.008180,lower
+644353,BO,voltage_rmse_mV,Voltage RMSE (mV),5.061,lower
+644353,WarmStart + BO,voltage_rmse_mV,Voltage RMSE (mV),2.180,lower
+644353,BO + Region,voltage_rmse_mV,Voltage RMSE (mV),3.374,lower
+644353,Full framework,voltage_rmse_mV,Voltage RMSE (mV),2.423,lower
+644353,BO,temperature_rmse_K,Temperature RMSE (K),0.01564,lower
+644353,WarmStart + BO,temperature_rmse_K,Temperature RMSE (K),0.02134,lower
+644353,BO + Region,temperature_rmse_K,Temperature RMSE (K),0.03802,lower
+644353,Full framework,temperature_rmse_K,Temperature RMSE (K),0.00249,lower
+644353,BO,voltage_mae_mV,Voltage MAE (mV),4.088,lower
+644353,WarmStart + BO,voltage_mae_mV,Voltage MAE (mV),2.113,lower
+644353,BO + Region,voltage_mae_mV,Voltage MAE (mV),3.160,lower
+644353,Full framework,voltage_mae_mV,Voltage MAE (mV),2.076,lower
+644353,BO,temperature_mae_K,Temperature MAE (K),0.01325,lower
+644353,WarmStart + BO,temperature_mae_K,Temperature MAE (K),0.01808,lower
+644353,BO + Region,temperature_mae_K,Temperature MAE (K),0.03061,lower
+644353,Full framework,temperature_mae_K,Temperature MAE (K),0.00216,lower
+853734,BO,final_hv,Final HV,0.946832,higher
+853734,WarmStart + BO,final_hv,Final HV,0.974338,higher
+853734,BO + Region,final_hv,Final HV,0.979513,higher
+853734,Full framework,final_hv,Final HV,0.979151,higher
+853734,BO,full_budget_hv_auc,Full-Budget HV-AUC,0.879049,higher
+853734,WarmStart + BO,full_budget_hv_auc,Full-Budget HV-AUC,0.912028,higher
+853734,BO + Region,full_budget_hv_auc,Full-Budget HV-AUC,0.901313,higher
+853734,Full framework,full_budget_hv_auc,Full-Budget HV-AUC,0.918928,higher
+853734,BO,early10_hv_auc,Early 10-Round HV-AUC,0.882302,higher
+853734,WarmStart + BO,early10_hv_auc,Early 10-Round HV-AUC,0.924715,higher
+853734,BO + Region,early10_hv_auc,Early 10-Round HV-AUC,0.892125,higher
+853734,Full framework,early10_hv_auc,Early 10-Round HV-AUC,0.926638,higher
+853734,BO,igd_plus,IGD+,0.054531,lower
+853734,WarmStart + BO,igd_plus,IGD+,0.020341,lower
+853734,BO + Region,igd_plus,IGD+,0.018823,lower
+853734,Full framework,igd_plus,IGD+,0.008808,lower
+853734,BO,voltage_rmse_mV,Voltage RMSE (mV),4.896,lower
+853734,WarmStart + BO,voltage_rmse_mV,Voltage RMSE (mV),2.898,lower
+853734,BO + Region,voltage_rmse_mV,Voltage RMSE (mV),0.592,lower
+853734,Full framework,voltage_rmse_mV,Voltage RMSE (mV),2.550,lower
+853734,BO,temperature_rmse_K,Temperature RMSE (K),0.06205,lower
+853734,WarmStart + BO,temperature_rmse_K,Temperature RMSE (K),0.02791,lower
+853734,BO + Region,temperature_rmse_K,Temperature RMSE (K),0.03471,lower
+853734,Full framework,temperature_rmse_K,Temperature RMSE (K),0.01189,lower
+853734,BO,voltage_mae_mV,Voltage MAE (mV),4.108,lower
+853734,WarmStart + BO,voltage_mae_mV,Voltage MAE (mV),2.621,lower
+853734,BO + Region,voltage_mae_mV,Voltage MAE (mV),0.496,lower
+853734,Full framework,voltage_mae_mV,Voltage MAE (mV),2.176,lower
+853734,BO,temperature_mae_K,Temperature MAE (K),0.05322,lower
+853734,WarmStart + BO,temperature_mae_K,Temperature MAE (K),0.02395,lower
+853734,BO + Region,temperature_mae_K,Temperature MAE (K),0.02766,lower
+853734,Full framework,temperature_mae_K,Temperature MAE (K),0.00983,lower
+845958,BO,final_hv,Final HV,0.959481,higher
+845958,WarmStart + BO,final_hv,Final HV,0.970698,higher
+845958,BO + Region,final_hv,Final HV,0.960303,higher
+845958,Full framework,final_hv,Final HV,0.980079,higher
+845958,BO,full_budget_hv_auc,Full-Budget HV-AUC,0.884383,higher
+845958,WarmStart + BO,full_budget_hv_auc,Full-Budget HV-AUC,0.904429,higher
+845958,BO + Region,full_budget_hv_auc,Full-Budget HV-AUC,0.902614,higher
+845958,Full framework,full_budget_hv_auc,Full-Budget HV-AUC,0.899227,higher
+845958,BO,early10_hv_auc,Early 10-Round HV-AUC,0.896853,higher
+845958,WarmStart + BO,early10_hv_auc,Early 10-Round HV-AUC,0.879271,higher
+845958,BO + Region,early10_hv_auc,Early 10-Round HV-AUC,0.883971,higher
+845958,Full framework,early10_hv_auc,Early 10-Round HV-AUC,0.910962,higher
+845958,BO,igd_plus,IGD+,0.031595,lower
+845958,WarmStart + BO,igd_plus,IGD+,0.013977,lower
+845958,BO + Region,igd_plus,IGD+,0.036899,lower
+845958,Full framework,igd_plus,IGD+,0.012230,lower
+845958,BO,voltage_rmse_mV,Voltage RMSE (mV),4.288,lower
+845958,WarmStart + BO,voltage_rmse_mV,Voltage RMSE (mV),2.909,lower
+845958,BO + Region,voltage_rmse_mV,Voltage RMSE (mV),1.822,lower
+845958,Full framework,voltage_rmse_mV,Voltage RMSE (mV),2.738,lower
+845958,BO,temperature_rmse_K,Temperature RMSE (K),0.03116,lower
+845958,WarmStart + BO,temperature_rmse_K,Temperature RMSE (K),0.01207,lower
+845958,BO + Region,temperature_rmse_K,Temperature RMSE (K),0.05630,lower
+845958,Full framework,temperature_rmse_K,Temperature RMSE (K),0.00631,lower
+845958,BO,voltage_mae_mV,Voltage MAE (mV),3.851,lower
+845958,WarmStart + BO,voltage_mae_mV,Voltage MAE (mV),2.683,lower
+845958,BO + Region,voltage_mae_mV,Voltage MAE (mV),1.599,lower
+845958,Full framework,voltage_mae_mV,Voltage MAE (mV),2.517,lower
+845958,BO,temperature_mae_K,Temperature MAE (K),0.02503,lower
+845958,WarmStart + BO,temperature_mae_K,Temperature MAE (K),0.01004,lower
+845958,BO + Region,temperature_mae_K,Temperature MAE (K),0.04741,lower
+845958,Full framework,temperature_mae_K,Temperature MAE (K),0.00552,lower
+245821,BO,final_hv,Final HV,0.943459,higher
+245821,WarmStart + BO,final_hv,Final HV,0.984481,higher
+245821,BO + Region,final_hv,Final HV,0.970850,higher
+245821,Full framework,final_hv,Final HV,0.984601,higher
+245821,BO,full_budget_hv_auc,Full-Budget HV-AUC,0.858290,higher
+245821,WarmStart + BO,full_budget_hv_auc,Full-Budget HV-AUC,0.952686,higher
+245821,BO + Region,full_budget_hv_auc,Full-Budget HV-AUC,0.869364,higher
+245821,Full framework,full_budget_hv_auc,Full-Budget HV-AUC,0.952919,higher
+245821,BO,early10_hv_auc,Early 10-Round HV-AUC,0.881322,higher
+245821,WarmStart + BO,early10_hv_auc,Early 10-Round HV-AUC,0.971277,higher
+245821,BO + Region,early10_hv_auc,Early 10-Round HV-AUC,0.878673,higher
+245821,Full framework,early10_hv_auc,Early 10-Round HV-AUC,0.971277,higher
+245821,BO,igd_plus,IGD+,0.039945,lower
+245821,WarmStart + BO,igd_plus,IGD+,0.009656,lower
+245821,BO + Region,igd_plus,IGD+,0.027558,lower
+245821,Full framework,igd_plus,IGD+,0.008665,lower
+245821,BO,voltage_rmse_mV,Voltage RMSE (mV),3.028,lower
+245821,WarmStart + BO,voltage_rmse_mV,Voltage RMSE (mV),2.738,lower
+245821,BO + Region,voltage_rmse_mV,Voltage RMSE (mV),2.637,lower
+245821,Full framework,voltage_rmse_mV,Voltage RMSE (mV),2.738,lower
+245821,BO,temperature_rmse_K,Temperature RMSE (K),0.05436,lower
+245821,WarmStart + BO,temperature_rmse_K,Temperature RMSE (K),0.00631,lower
+245821,BO + Region,temperature_rmse_K,Temperature RMSE (K),0.03973,lower
+245821,Full framework,temperature_rmse_K,Temperature RMSE (K),0.00631,lower
+245821,BO,voltage_mae_mV,Voltage MAE (mV),2.608,lower
+245821,WarmStart + BO,voltage_mae_mV,Voltage MAE (mV),2.517,lower
+245821,BO + Region,voltage_mae_mV,Voltage MAE (mV),2.445,lower
+245821,Full framework,voltage_mae_mV,Voltage MAE (mV),2.517,lower
+245821,BO,temperature_mae_K,Temperature MAE (K),0.04460,lower
+245821,WarmStart + BO,temperature_mae_K,Temperature MAE (K),0.00552,lower
+245821,BO + Region,temperature_mae_K,Temperature MAE (K),0.03347,lower
+245821,Full framework,temperature_mae_K,Temperature MAE (K),0.00552,lower
+328096,BO,final_hv,Final HV,0.965127,higher
+328096,WarmStart + BO,final_hv,Final HV,0.969039,higher
+328096,BO + Region,final_hv,Final HV,0.979471,higher
+328096,Full framework,final_hv,Final HV,0.972214,higher
+328096,BO,full_budget_hv_auc,Full-Budget HV-AUC,0.871209,higher
+328096,WarmStart + BO,full_budget_hv_auc,Full-Budget HV-AUC,0.886865,higher
+328096,BO + Region,full_budget_hv_auc,Full-Budget HV-AUC,0.894644,higher
+328096,Full framework,full_budget_hv_auc,Full-Budget HV-AUC,0.894958,higher
+328096,BO,early10_hv_auc,Early 10-Round HV-AUC,0.874654,higher
+328096,WarmStart + BO,early10_hv_auc,Early 10-Round HV-AUC,0.868971,higher
+328096,BO + Region,early10_hv_auc,Early 10-Round HV-AUC,0.881174,higher
+328096,Full framework,early10_hv_auc,Early 10-Round HV-AUC,0.874289,higher
+328096,BO,igd_plus,IGD+,0.044683,lower
+328096,WarmStart + BO,igd_plus,IGD+,0.011948,lower
+328096,BO + Region,igd_plus,IGD+,0.016582,lower
+328096,Full framework,igd_plus,IGD+,0.007965,lower
+328096,BO,voltage_rmse_mV,Voltage RMSE (mV),6.670,lower
+328096,WarmStart + BO,voltage_rmse_mV,Voltage RMSE (mV),1.178,lower
+328096,BO + Region,voltage_rmse_mV,Voltage RMSE (mV),1.846,lower
+328096,Full framework,voltage_rmse_mV,Voltage RMSE (mV),1.952,lower
+328096,BO,temperature_rmse_K,Temperature RMSE (K),0.00944,lower
+328096,WarmStart + BO,temperature_rmse_K,Temperature RMSE (K),0.02287,lower
+328096,BO + Region,temperature_rmse_K,Temperature RMSE (K),0.02660,lower
+328096,Full framework,temperature_rmse_K,Temperature RMSE (K),0.01060,lower
+328096,BO,voltage_mae_mV,Voltage MAE (mV),4.829,lower
+328096,WarmStart + BO,voltage_mae_mV,Voltage MAE (mV),1.052,lower
+328096,BO + Region,voltage_mae_mV,Voltage MAE (mV),1.313,lower
+328096,Full framework,voltage_mae_mV,Voltage MAE (mV),1.842,lower
+328096,BO,temperature_mae_K,Temperature MAE (K),0.00784,lower
+328096,WarmStart + BO,temperature_mae_K,Temperature MAE (K),0.01998,lower
+328096,BO + Region,temperature_mae_K,Temperature MAE (K),0.02235,lower
+328096,Full framework,temperature_mae_K,Temperature MAE (K),0.00878,lower
+711237,BO,final_hv,Final HV,0.979102,higher
+711237,WarmStart + BO,final_hv,Final HV,0.969096,higher
+711237,BO + Region,final_hv,Final HV,0.971636,higher
+711237,Full framework,final_hv,Final HV,0.969102,higher
+711237,BO,full_budget_hv_auc,Full-Budget HV-AUC,0.861994,higher
+711237,WarmStart + BO,full_budget_hv_auc,Full-Budget HV-AUC,0.938331,higher
+711237,BO + Region,full_budget_hv_auc,Full-Budget HV-AUC,0.872127,higher
+711237,Full framework,full_budget_hv_auc,Full-Budget HV-AUC,0.927118,higher
+711237,BO,early10_hv_auc,Early 10-Round HV-AUC,0.829233,higher
+711237,WarmStart + BO,early10_hv_auc,Early 10-Round HV-AUC,0.941401,higher
+711237,BO + Region,early10_hv_auc,Early 10-Round HV-AUC,0.869111,higher
+711237,Full framework,early10_hv_auc,Early 10-Round HV-AUC,0.934583,higher
+711237,BO,igd_plus,IGD+,0.028976,lower
+711237,WarmStart + BO,igd_plus,IGD+,0.031644,lower
+711237,BO + Region,igd_plus,IGD+,0.015873,lower
+711237,Full framework,igd_plus,IGD+,0.015792,lower
+711237,BO,voltage_rmse_mV,Voltage RMSE (mV),2.949,lower
+711237,WarmStart + BO,voltage_rmse_mV,Voltage RMSE (mV),1.607,lower
+711237,BO + Region,voltage_rmse_mV,Voltage RMSE (mV),1.482,lower
+711237,Full framework,voltage_rmse_mV,Voltage RMSE (mV),1.482,lower
+711237,BO,temperature_rmse_K,Temperature RMSE (K),0.04964,lower
+711237,WarmStart + BO,temperature_rmse_K,Temperature RMSE (K),0.04738,lower
+711237,BO + Region,temperature_rmse_K,Temperature RMSE (K),0.02714,lower
+711237,Full framework,temperature_rmse_K,Temperature RMSE (K),0.02714,lower
+711237,BO,voltage_mae_mV,Voltage MAE (mV),2.640,lower
+711237,WarmStart + BO,voltage_mae_mV,Voltage MAE (mV),1.457,lower
+711237,BO + Region,voltage_mae_mV,Voltage MAE (mV),1.204,lower
+711237,Full framework,voltage_mae_mV,Voltage MAE (mV),1.204,lower
+711237,BO,temperature_mae_K,Temperature MAE (K),0.04096,lower
+711237,WarmStart + BO,temperature_mae_K,Temperature MAE (K),0.03807,lower
+711237,BO + Region,temperature_mae_K,Temperature MAE (K),0.02321,lower
+711237,Full framework,temperature_mae_K,Temperature MAE (K),0.02321,lower
+673607,BO,final_hv,Final HV,0.960791,higher
+673607,WarmStart + BO,final_hv,Final HV,0.970383,higher
+673607,BO + Region,final_hv,Final HV,0.969365,higher
+673607,Full framework,final_hv,Final HV,0.987003,higher
+673607,BO,full_budget_hv_auc,Full-Budget HV-AUC,0.880152,higher
+673607,WarmStart + BO,full_budget_hv_auc,Full-Budget HV-AUC,0.922161,higher
+673607,BO + Region,full_budget_hv_auc,Full-Budget HV-AUC,0.886243,higher
+673607,Full framework,full_budget_hv_auc,Full-Budget HV-AUC,0.931285,higher
+673607,BO,early10_hv_auc,Early 10-Round HV-AUC,0.856728,higher
+673607,WarmStart + BO,early10_hv_auc,Early 10-Round HV-AUC,0.940796,higher
+673607,BO + Region,early10_hv_auc,Early 10-Round HV-AUC,0.850217,higher
+673607,Full framework,early10_hv_auc,Early 10-Round HV-AUC,0.942176,higher
+673607,BO,igd_plus,IGD+,0.020945,lower
+673607,WarmStart + BO,igd_plus,IGD+,0.019136,lower
+673607,BO + Region,igd_plus,IGD+,0.031752,lower
+673607,Full framework,igd_plus,IGD+,0.017252,lower
+673607,BO,voltage_rmse_mV,Voltage RMSE (mV),2.702,lower
+673607,WarmStart + BO,voltage_rmse_mV,Voltage RMSE (mV),2.702,lower
+673607,BO + Region,voltage_rmse_mV,Voltage RMSE (mV),1.566,lower
+673607,Full framework,voltage_rmse_mV,Voltage RMSE (mV),3.541,lower
+673607,BO,temperature_rmse_K,Temperature RMSE (K),0.02669,lower
+673607,WarmStart + BO,temperature_rmse_K,Temperature RMSE (K),0.02669,lower
+673607,BO + Region,temperature_rmse_K,Temperature RMSE (K),0.04888,lower
+673607,Full framework,temperature_rmse_K,Temperature RMSE (K),0.01546,lower
+673607,BO,voltage_mae_mV,Voltage MAE (mV),2.288,lower
+673607,WarmStart + BO,voltage_mae_mV,Voltage MAE (mV),2.288,lower
+673607,BO + Region,voltage_mae_mV,Voltage MAE (mV),1.262,lower
+673607,Full framework,voltage_mae_mV,Voltage MAE (mV),3.273,lower
+673607,BO,temperature_mae_K,Temperature MAE (K),0.02258,lower
+673607,WarmStart + BO,temperature_mae_K,Temperature MAE (K),0.02258,lower
+673607,BO + Region,temperature_mae_K,Temperature MAE (K),0.04073,lower
+673607,Full framework,temperature_mae_K,Temperature MAE (K),0.01267,lower

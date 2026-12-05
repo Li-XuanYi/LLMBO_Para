@@ -1,0 +1,5 @@
+
+[2026-11-22T10:57:25+00:00] verified JES recovery dispatch seed 673607
+2026-11-22T10:59:12+00:00 JES posterior front recovery: {"iteration": 3, "expanded_paths": [{"path": 5, "original_size": 5, "repaired_size": 6}], "points_used_per_path": 6}
+2026-11-22T11:17:40+00:00 JES posterior front recovery: {"iteration": 32, "expanded_paths": [{"path": 3, "original_size": 3, "repaired_size": 6}], "points_used_per_path": 6}
+2026-11-22T11:19:58+00:00 JES posterior front recovery: {"iteration": 36, "expanded_paths": [{"path": 1, "original_size": 4, "repaired_size": 6}], "points_used_per_path": 6}

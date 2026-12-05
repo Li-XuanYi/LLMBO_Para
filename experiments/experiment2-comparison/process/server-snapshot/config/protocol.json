@@ -1,0 +1,650 @@
+{
+  "version": "formal-four-arm-20261120-v1",
+  "created_utc": "2026-11-20T05:39:14.682366+00:00",
+  "seeds": [
+    564973,
+    713332,
+    644353,
+    505364,
+    407924,
+    853734,
+    323268,
+    845958,
+    245821,
+    537778,
+    211290,
+    545002,
+    240428,
+    232398,
+    423828,
+    328096,
+    589702,
+    485249,
+    993676,
+    446704,
+    264346,
+    711237,
+    789238,
+    673607,
+    413404,
+    192583,
+    413581,
+    156113,
+    221858,
+    850061
+  ],
+  "seed_generator": 20261120,
+  "seed_selection": "Python Random.sample; fixed before new outcomes; no substitutions",
+  "excluded_pilot_seeds": [
+    872104,
+    195447,
+    221402,
+    513225,
+    162634
+  ],
+  "arms": [
+    "A00",
+    "A10",
+    "A01",
+    "A11"
+  ],
+  "arm_order": {
+    "564973": [
+      "A00",
+      "A11",
+      "A10",
+      "A01"
+    ],
+    "713332": [
+      "A01",
+      "A11",
+      "A10",
+      "A00"
+    ],
+    "644353": [
+      "A01",
+      "A11",
+      "A10",
+      "A00"
+    ],
+    "505364": [
+      "A11",
+      "A10",
+      "A01",
+      "A00"
+    ],
+    "407924": [
+      "A00",
+      "A01",
+      "A11",
+      "A10"
+    ],
+    "853734": [
+      "A01",
+      "A00",
+      "A10",
+      "A11"
+    ],
+    "323268": [
+      "A11",
+      "A00",
+      "A01",
+      "A10"
+    ],
+    "845958": [
+      "A01",
+      "A10",
+      "A00",
+      "A11"
+    ],
+    "245821": [
+      "A10",
+      "A01",
+      "A11",
+      "A00"
+    ],
+    "537778": [
+      "A01",
+      "A11",
+      "A00",
+      "A10"
+    ],
+    "211290": [
+      "A11",
+      "A00",
+      "A10",
+      "A01"
+    ],
+    "545002": [
+      "A10",
+      "A01",
+      "A11",
+      "A00"
+    ],
+    "240428": [
+      "A11",
+      "A01",
+      "A00",
+      "A10"
+    ],
+    "232398": [
+      "A11",
+      "A00",
+      "A10",
+      "A01"
+    ],
+    "423828": [
+      "A11",
+      "A01",
+      "A10",
+      "A00"
+    ],
+    "328096": [
+      "A01",
+      "A00",
+      "A11",
+      "A10"
+    ],
+    "589702": [
+      "A01",
+      "A00",
+      "A10",
+      "A11"
+    ],
+    "485249": [
+      "A00",
+      "A01",
+      "A10",
+      "A11"
+    ],
+    "993676": [
+      "A10",
+      "A00",
+      "A11",
+      "A01"
+    ],
+    "446704": [
+      "A01",
+      "A00",
+      "A11",
+      "A10"
+    ],
+    "264346": [
+      "A10",
+      "A01",
+      "A00",
+      "A11"
+    ],
+    "711237": [
+      "A01",
+      "A10",
+      "A11",
+      "A00"
+    ],
+    "789238": [
+      "A10",
+      "A00",
+      "A01",
+      "A11"
+    ],
+    "673607": [
+      "A11",
+      "A10",
+      "A01",
+      "A00"
+    ],
+    "413404": [
+      "A11",
+      "A01",
+      "A00",
+      "A10"
+    ],
+    "192583": [
+      "A10",
+      "A00",
+      "A11",
+      "A01"
+    ],
+    "413581": [
+      "A01",
+      "A00",
+      "A10",
+      "A11"
+    ],
+    "156113": [
+      "A10",
+      "A01",
+      "A11",
+      "A00"
+    ],
+    "221858": [
+      "A11",
+      "A10",
+      "A00",
+      "A01"
+    ],
+    "850061": [
+      "A10",
+      "A00",
+      "A11",
+      "A01"
+    ]
+  },
+  "pool_order": {
+    "564973": [
+      "numeric",
+      "llm_v3"
+    ],
+    "713332": [
+      "llm_v3",
+      "numeric"
+    ],
+    "644353": [
+      "numeric",
+      "llm_v3"
+    ],
+    "505364": [
+      "llm_v3",
+      "numeric"
+    ],
+    "407924": [
+      "numeric",
+      "llm_v3"
+    ],
+    "853734": [
+      "llm_v3",
+      "numeric"
+    ],
+    "323268": [
+      "numeric",
+      "llm_v3"
+    ],
+    "845958": [
+      "llm_v3",
+      "numeric"
+    ],
+    "245821": [
+      "numeric",
+      "llm_v3"
+    ],
+    "537778": [
+      "llm_v3",
+      "numeric"
+    ],
+    "211290": [
+      "numeric",
+      "llm_v3"
+    ],
+    "545002": [
+      "llm_v3",
+      "numeric"
+    ],
+    "240428": [
+      "numeric",
+      "llm_v3"
+    ],
+    "232398": [
+      "llm_v3",
+      "numeric"
+    ],
+    "423828": [
+      "numeric",
+      "llm_v3"
+    ],
+    "328096": [
+      "llm_v3",
+      "numeric"
+    ],
+    "589702": [
+      "numeric",
+      "llm_v3"
+    ],
+    "485249": [
+      "llm_v3",
+      "numeric"
+    ],
+    "993676": [
+      "numeric",
+      "llm_v3"
+    ],
+    "446704": [
+      "llm_v3",
+      "numeric"
+    ],
+    "264346": [
+      "numeric",
+      "llm_v3"
+    ],
+    "711237": [
+      "llm_v3",
+      "numeric"
+    ],
+    "789238": [
+      "numeric",
+      "llm_v3"
+    ],
+    "673607": [
+      "llm_v3",
+      "numeric"
+    ],
+    "413404": [
+      "numeric",
+      "llm_v3"
+    ],
+    "192583": [
+      "llm_v3",
+      "numeric"
+    ],
+    "413581": [
+      "numeric",
+      "llm_v3"
+    ],
+    "156113": [
+      "llm_v3",
+      "numeric"
+    ],
+    "221858": [
+      "numeric",
+      "llm_v3"
+    ],
+    "850061": [
+      "llm_v3",
+      "numeric"
+    ]
+  },
+  "fit_rates": [
+    "0.5C",
+    "1C",
+    "2C"
+  ],
+  "window_s": 60,
+  "observation_period_s": 10,
+  "data_kind": "one fixed noise-free synthetic DFN dataset; not measured-cell evidence",
+  "parameter_order": [
+    "eps_s_n",
+    "eps_s_p",
+    "D_s_n_ref",
+    "D_s_p_ref",
+    "C_th",
+    "G_th"
+  ],
+  "rounds": 50,
+  "screened_pool_size": 16,
+  "GP_initial_count": 8,
+  "paired_initialization": {
+    "A00": "numeric",
+    "A10": "llm_v3",
+    "A01": "numeric",
+    "A11": "llm_v3"
+  },
+  "region_policy": "GitHub f1101 lgbo_v2 at every round",
+  "response_parser": "strict original f1101; no offline decimal repair installed",
+  "timeout_s": 180,
+  "phase_timeout_s": 10800,
+  "stop_at_cumulative_invalid_per_arm": 6,
+  "stop_policy": "Stop entire campaign at sixth invalid reply in a phase or any failed phase; preserve all costs; no automatic paid retry or seed replacement",
+  "abstention_policy": "Valid none and unchanged EI selections are not failures",
+  "endpoint": "https://newapi.xinghengcode.shop/v1/chat/completions",
+  "model": "deepseek-v4.1-flash",
+  "native_HV_reference": [
+    10.0,
+    10.0
+  ],
+  "objective_scales_V_K": [
+    0.1,
+    1.0
+  ],
+  "main_HV_reference_V_K": [
+    0.1,
+    1.0
+  ],
+  "sensitivity_HV_references_V_K": [
+    [
+      0.01,
+      0.1
+    ],
+    [
+      1.0,
+      10.0
+    ]
+  ],
+  "metrics": {
+    "primary": [
+      "HV_at_198_DFN_calls",
+      "HV_AUC_0_198_DFN_calls"
+    ],
+    "secondary": [
+      "HV_after_50_rounds",
+      "HV_AUC_rounds_0_10",
+      "log10_HV_gap_to_pooled_reference_floor_1e-12",
+      "IGD",
+      "IGD_plus",
+      "balanced_scalar_best_so_far_AUC_0_198_calls",
+      "representative_voltage_RMSE_mV",
+      "representative_temperature_RMSE_K",
+      "representative_voltage_MAE_mV",
+      "representative_temperature_MAE_K",
+      "min_voltage_RMSE_mV",
+      "min_temperature_RMSE_K",
+      "parameter_recovery",
+      "budget_conversion",
+      "calls_to_target",
+      "hit_rate",
+      "Region_diagnostics"
+    ],
+    "main_budget_DFN": 198,
+    "history": "All screened initialization evaluations plus sequential attempts; the numerical GP uses only the selected eight initial observations",
+    "fixed_budget_rule": "Use only evaluations completed by call 198; carry last quality forward if no further calls occur; disclose screening failures",
+    "AUC_rule": "Right-continuous step function, normalized by integration interval",
+    "reference_set": "Pooled all-method all-seed nondominated union; fixed scaling by [0.1 V,1 K]; empirical descriptive reference, not true front",
+    "HV_gap": "log10(max(HV_pooled_reference-HV_run,1e-12)); smaller is better",
+    "balanced_scalar": "max(0.5*U/0.1,0.5*T)+0.05*(0.5*U/0.1+0.5*T)",
+    "targets": {
+      "HV": [
+        0.75,
+        0.95,
+        0.97,
+        0.98
+      ],
+      "voltage_RMSE_mV": [
+        15.0,
+        3.0,
+        2.0
+      ],
+      "joint_RMSE_mV_K": [
+        [
+          3.0,
+          0.03
+        ],
+        [
+          2.0,
+          0.02
+        ]
+      ]
+    },
+    "target_reporting": "Hits/30 plus conditional mean calls among hits, and capped calls with misses at budget; no success-only performance claim",
+    "representative": "Pareto member minimizing fixed balanced augmented Tchebycheff; ties by normalized six-parameter vector then evaluation ID"
+  },
+  "statistics": {
+    "independent_unit": "seed; 30 paired optimization seeds on one fixed dataset",
+    "main_contrasts": [
+      [
+        "A11",
+        "A00"
+      ],
+      [
+        "A11",
+        "A10"
+      ],
+      [
+        "A11",
+        "A01"
+      ]
+    ],
+    "interval": "paired seed percentile bootstrap; 20000 resamples; RNG 20261120",
+    "test": "two-sided paired permutation mean-difference; 100000 sign flips; Holm over six primary endpoint/contrast tests",
+    "win_tie_loss": "paired at common budget; tolerance 1e-12",
+    "secondary": "all outcomes retained; exploratory interpretation"
+  },
+  "figures": [
+    "HV-versus-DFN-budget with 95% seed-bootstrap bands",
+    "final-HV paired seed distributions and primary paired contrasts",
+    "IGD and IGD+ distributions",
+    "representative RMSE and MAE distributions",
+    "target hit-rate curves",
+    "budget conversion by candidate validity and competitiveness",
+    "wall-clock and API/token costs",
+    "Region validity and selection-change rates",
+    "balanced representative U/T fits at each rate for prespecified first seed",
+    "per-seed Pareto fronts and empirical reference front"
+  ],
+  "costs": {
+    "nominal_DFN_actual_campaign": 20880,
+    "DFN_hard_cap": 29520,
+    "typical_API": 3030,
+    "API_hard_cap": 3090,
+    "concurrency": 2,
+    "numerical_threads_per_worker": 1,
+    "initialization": "Executed once per seed/pool; full pool cost attributed to each method using it; report actual campaign totals separately",
+    "usage": "Archive raw supplier usage fields; missing fields remain missing",
+    "monetary_cost": "No validated supplier tariff available; report requests and token usage, and label currency cost unavailable"
+  },
+  "online_evidence": [
+    "ordered evaluated six-parameter vectors, U/T residuals and coupled traces",
+    "per-rate attempted solves, statuses, elapsed times and DFN call ledger",
+    "per-round GP fit time, raw scalar context, candidate pool and chosen candidate",
+    "raw API payload/response, latency, finish reason, reported model and token usage",
+    "initialization source, failures, Region outcomes, and phase/end-to-end wall time"
+  ],
+  "source_root": "/home/wang/kitty/LLMBO_Para/workspace/LLMBO_Para_latest_20261111/restored_experiments/runs/f1101/s872104-A00/20261101T055556Z_8d2778e12d1d_bfe03b33/source",
+  "source_fingerprint": "0fb9366d594bf5a1aa7e943173ee88dc23e46d0f2a818bb83c75381d2da091e2",
+  "source_hashes": {
+    "pyproject.toml": "afbdb3414d4beb874cce4b2b95dfd80bdd325357cc8af33ea314bf326b0f6d7d",
+    "requirements-py312.lock": "ae6fc1a394c671d29c051a8fa05c2d1eb18421ea51af131b90230be5ea921f4d",
+    "requirements-research.lock": "407701ab29bdb68c9e85b4130128b415880395a7397a0dad3fa7e468652055ec",
+    "requirements-test.lock": "64225c52c088659c5998024f68f4103d9d3170441ffcfbb63a49f4244de4c74f",
+    "scripts/analyze_et_factorial_validation.py": "031bccf001292f0803355b720e99a742241f0d7bdccd1cb8dadb1ff565fb1c7c",
+    "scripts/analyze_et_three_arm_validation.py": "5c08d41df7495991c6b80dd04f6e8ef2fa7346a1f4c50f73a45170292bbf947f",
+    "scripts/analyze_et_warmstart_quality_gate_trial.py": "641868757aa7b9d3f2917acc3ea8e4fe82174ddfc7e2f23e2e2420aa68f298ea",
+    "scripts/et_factorial_budget.py": "fc956ff0d215bd7066c351d5eb658ce3f640c998c67aef757ed58079ca3fe152",
+    "scripts/et_factorial_worker.py": "9530854d12b253f598fce201e11bb7943a1a6bfb3eab9a1e87d5983e160a209c",
+    "scripts/et_selection_trial_budget.py": "c4ae834826b5a9a70a48179b744f142b7ab3c222785301fb16323ba6d38cfd28",
+    "scripts/et_three_arm_validation_worker.py": "a1da843f3c6746f651e0d04c8e5f91586c2b577777f1f8b8fd7564ceb55dc584",
+    "scripts/et_warmstart_selection_paired_worker.py": "c5a1387e698da9331410174fb4d76d0fc18ac5dba769829e6e4abb9d3562d1f9",
+    "scripts/lgbo_real_gain_worker.py": "f386ed1503405f0a8e2ebf69470a1f84b0105cb3165f917bab9184b6a5333fb2",
+    "scripts/prepare_et_ablation_benchmarks.py": "7ca2e5bee54f1d9884d7791429739b70eca1e95f36538f0d58b2cf5d0828ef80",
+    "scripts/run_et_factorial_validation.py": "a7ce0004c3242ec029e360d0977c6177078384b45660d2a5883b31d6e4223a08",
+    "scripts/run_et_warmstart_quality_gate_trial.py": "4a7828a996b5b319d455914a1a5674a0bea504a9971d7636ba9c27cc7bd6a93f",
+    "scripts/run_lgbo_real_gain.py": "c28d6e00a9f532c3e9c17e79b2830093c89c0da58d9e58167707f3e498d86200",
+    "scripts/run_region_transport_validation.py": "cfd0ca743ffbd8bbdd12b959f0d25bd7d9e87ded42302825a8dfaf5e17773499",
+    "src/llmbo_para/__init__.py": "3878c9db47c375074510b0752df7ed6537e745a1dcc7aabe65c29bad779363a5",
+    "src/llmbo_para/__main__.py": "482b8693e2fe6dbd732e3d7961e03827d3efa187bad11d29da188be580ebbeea",
+    "src/llmbo_para/ablation.py": "a1121b0116b7f47e496e4c7007228d158022abbf5f52e17a9ad7e72c11df7417",
+    "src/llmbo_para/acquisition.py": "ee0e9298f123b8ae05d2416fcb043fe9201e7f8f9cafd64a2f808627a4473ebb",
+    "src/llmbo_para/audit.py": "f701a6aae484ffdb4a1b04311c0866ca9db5577d0c9669e03a3c576f2f7ecfe1",
+    "src/llmbo_para/bo_repair.py": "947910e005a017d2add7564a95b0280c5f3ffa53ed8c40af2b457893a5bafe9b",
+    "src/llmbo_para/cli.py": "87995a2ca40827405aea2a1bce0f0995c6867c4cf183b59f4eb285844812c9bc",
+    "src/llmbo_para/config.py": "defcb1ff6bd31a750d7eee3d9911cb4b0331ec7c64e17d4a9a05fbb8aface477",
+    "src/llmbo_para/data.py": "445cf83be840073312a9686229a81a18c12ec65391c6321366e7829d302f9dd4",
+    "src/llmbo_para/electrothermal_audit.py": "ebdb53dd2a33ae753e04a265f30e60a576f0928ba7fde6e428be9f98629cffb2",
+    "src/llmbo_para/electrothermal_config.py": "162a23c832bdf543bb73ff428c99932a38e2119c437301278ecfad718b7f47ce",
+    "src/llmbo_para/electrothermal_data.py": "a6ef56c7d085586f3eb64c296e02ea1ae7d936841640fac9567ed67f109816e0",
+    "src/llmbo_para/electrothermal_dynamic_evidence.py": "f1b9a0f53ae3c576f6b8d9dd1248a346da358f894ec6b1e084d958781fe09f0d",
+    "src/llmbo_para/electrothermal_evaluation.py": "607bc47cebacb0d3e98d0d0d9088e8240cacd5f4a92414684a240478b8fc31a0",
+    "src/llmbo_para/electrothermal_execution.py": "65491f57c814685c1ee0df25ec10c6b26ef212437909e3faf3cfc6ea783969b3",
+    "src/llmbo_para/electrothermal_json.py": "03173cdc9227a492eede7ec2229aaa82f5a8bf79095fc70adf17542b04476762",
+    "src/llmbo_para/electrothermal_lgbo.py": "76c3d82e700e88407facf37083080f262558229694c452759b017059d8a0315b",
+    "src/llmbo_para/electrothermal_lgbo_audit.py": "05a1534f10ef914a409a5ff1da7b8890b3a4f7251a21f227d21bb9596be0b4fa",
+    "src/llmbo_para/electrothermal_lgbo_wire.py": "4dc2d77b2f2a7f0d91f3fcdb07b902b83668bdc9194d454bdfe98c772b9cc730",
+    "src/llmbo_para/electrothermal_llm.py": "ff0b24e70841bce854502cdffa682afcd63824a48cc4764133a8ceefad052a44",
+    "src/llmbo_para/electrothermal_parameters.py": "6e4c8d71d191fc6d6c806255a54d027fb352336f7ae4be3f41f28d75bcb914c2",
+    "src/llmbo_para/electrothermal_payloads.py": "b49caccdbc21d7dbf557631e05a9923948626b03b91cb919771ece6a3b98e03c",
+    "src/llmbo_para/electrothermal_provenance.py": "65d45b3f32957c0e1fe671253dbd12df8f8bbfd10e83bd702203e2d638addb6a",
+    "src/llmbo_para/electrothermal_region_advice.py": "a232445c261f49574a374270acd13e0e6bef68f1fe265ec5cff0bfa96f75aa62",
+    "src/llmbo_para/electrothermal_region_catalog.py": "33d80220b4d7b3e0c6e4ee33518d7f8f75bb9a3d54770ae490e99d5e6491da19",
+    "src/llmbo_para/electrothermal_region_context.py": "e7ca0fad785ec6588a93ffb6287fe5d4345a83ea24b1a44ec70b438016d1b413",
+    "src/llmbo_para/electrothermal_region_evidence.py": "ce4728207a5fcc777aafbffac3c36cacb9bcc8b3e9364936b4a9bb0bb75d2544",
+    "src/llmbo_para/electrothermal_region_selection.py": "00f1cde62560e1cdb96b7127cab12e05b22ddbd1b71722607e948a921aa5b3e9",
+    "src/llmbo_para/electrothermal_region_wire.py": "21ae92192bc42cc10adc31f4118d3ee834d8d60d2e3a9fa6e3428a6499b65a59",
+    "src/llmbo_para/electrothermal_requests.py": "84f80e7200daefc07f0e70ce7adf3ddf30f015677101ee604edde0a93566a327",
+    "src/llmbo_para/electrothermal_residuals.py": "145fbdd7094465e38422aca7f9dbe3968f45b9cfbf78b291d1c7b7517b40e07a",
+    "src/llmbo_para/electrothermal_responses.py": "74fad276aea0339d8a2e8b6bef060f3780ccbafa17b212f3a7c9cacad2b4bc88",
+    "src/llmbo_para/electrothermal_sse.py": "b29fc26c7ddbb055b142c01b7ddabd09e7c3ba8de583db54c1b97c7d183d2cfe",
+    "src/llmbo_para/electrothermal_store.py": "7bc7ca902a41f70657d27b9fc61c4f1eced44eb807426ce3de1f649a5e7f55b0",
+    "src/llmbo_para/electrothermal_synthetic.py": "749be1fda8cdcaea2808d1d8f55798915ee70dca763a7479e392dab13f9f3e3f",
+    "src/llmbo_para/electrothermal_warmstart_wire.py": "14d283254854d33c41a612b14ce031915d937b92c4cc96668b3696433c331ed4",
+    "src/llmbo_para/electrothermal_workflow.py": "997771074e459d5b840e6c550c72b6f9ec3dd6965f5a440319862416ad80a51d",
+    "src/llmbo_para/evaluation.py": "3d9105e4fb13c39c780829b4b513041fba11e29aae9f833417fd0e57bc6874e8",
+    "src/llmbo_para/feasibility.py": "33c2d83b34f39fea205bc38b27ba2b0e4eec077b0b7347bf4cc7ca367bc3a186",
+    "src/llmbo_para/gp_prior.py": "c8b496301be21aa2dbb5ef7ae16804f6f5a397f9403b8766abceeef10bd81241",
+    "src/llmbo_para/http_diagnostics.py": "aed87ce9160599f839b82fe28be5c4dc882414179b5c20e7ca025d0acf812742",
+    "src/llmbo_para/informed.py": "4cbf4266f63f8aba062545a5c391457628ff95eb61d75549590374f186da50e0",
+    "src/llmbo_para/informed_audit.py": "29fc6f3a9a81a3fdca43dd7afbcc3bff9fa4505f412deba5966c95f0ace8bdea",
+    "src/llmbo_para/initialization.py": "bb8dc9596d214e37b66a4901d3d7fbb5d27afe50bf93309275835ccd868d6f5d",
+    "src/llmbo_para/llm.py": "d46d12afabfbc9410e4be3540257c0b13c99d9b6ca21701a96014645cf41f929",
+    "src/llmbo_para/llm_gp_prior.py": "f3e906f106fabd12b630b2c5f6eb844bf7956510a7cc3984f5fe64e66410c852",
+    "src/llmbo_para/metrics.py": "48354216085596c0f54d0f4bab602d70c64c01d25707734efbd77846f8fe185e",
+    "src/llmbo_para/mo_optimizer.py": "5bed7e477b16b45404210f3f76c02b1f8aec83665e42689aa5b3b4b46ea7f1f2",
+    "src/llmbo_para/optimizer.py": "72a8cea70e4dc8cb3c275b42d35dd0f8d9a4473923a29e6027bf3b2496bb1244",
+    "src/llmbo_para/parameters.py": "a2901bb42ef2c3e24aac8cc57e9925c9302ef60b51533dcd57faaecae045d46d",
+    "src/llmbo_para/pareto.py": "8645a763a861c2d5f6f5361ed954f953f5f9d4dce43c7f9280c76f02c93ababa",
+    "src/llmbo_para/progress.py": "e07ca3832446895ef05c923dd223afd8952b703eda30c0770958c72a54501723",
+    "src/llmbo_para/prompt_initialization.py": "62aa72feeec39289a353fb91bd9ee068dd95308b8dd2e5451d7a9298322c561c",
+    "src/llmbo_para/prompts/lengthscale_prior.txt": "7b6b65449b6fa02b670e194be5a1dd72e17df2eaa2e90de23f638d3335d81a3d",
+    "src/llmbo_para/prompts/parameter_groups.txt": "e5cd479d64c046872f1b57eb9f569f4c228805fc289715d70eee2b8c9e4c4be0",
+    "src/llmbo_para/prompts/region_preference.txt": "03aa1ac04f71f64a16b88a85eba6d04cbfaa27717f4d72cd9f75fb15eb1d0451",
+    "src/llmbo_para/prompts/region_preference_action_electrothermal.txt": "7a879a665083b69e02e3d3b760734a40c1b690c783f23c292cd6ac5368302eaa",
+    "src/llmbo_para/prompts/region_preference_candidate_aware_electrothermal.txt": "282869bc272ef8d3a82bd38f2992363130b5936889397172793b4a9ad5cbfdf9",
+    "src/llmbo_para/prompts/region_preference_catalog_electrothermal.txt": "c1da670feef6fa37a9eae3789d4ce3fe05b830f3c4c41360c516af8959da00b2",
+    "src/llmbo_para/prompts/region_preference_decision_electrothermal.txt": "dc0e20db76df7a0fc2d1700df0c50559dc6e4091358cd4118065fcb32d946fa3",
+    "src/llmbo_para/prompts/region_preference_dynamic_electrothermal.txt": "e3494e478a3c0f0765b52bb92f50e82ec9368430b191298edf942fd2f9fea665",
+    "src/llmbo_para/prompts/region_preference_electrothermal.txt": "09e4fd0780cd3813a99b1b6183aa5a3fbdfb72b95c4888f9c2fc4e2e0587b175",
+    "src/llmbo_para/prompts/region_preference_fair_electrothermal.txt": "c0ae1a2b0501ee3b129d8e46179a8bb8b4f82b6421b8cc1b4092774d5ce1ae5e",
+    "src/llmbo_para/prompts/region_preference_lgbo_electrothermal.txt": "07ff091094194b9355cca1537b1a6d7bd2f4c185a121612011481ecd8bbaede7",
+    "src/llmbo_para/prompts/region_preference_lgbo_v2_electrothermal.txt": "1ac26c3de5301821e89ef463e03f52f30fa05cf662a98d6a4349020a9c841e74",
+    "src/llmbo_para/prompts/region_preference_residual_electrothermal.txt": "93b6a353ddc4567709c5f542429b96eec6b634d22416b84b9b2420aec4892e52",
+    "src/llmbo_para/prompts/warm_start.txt": "858cbe1348df6d91bc5f4505df1144b7b9a3184d24695d49e2a8f352ec0aed2b",
+    "src/llmbo_para/prompts/warm_start_candidates_electrothermal.txt": "8490142dfa3005fac2b0683109138fee08a25e052d7ada88b160d6d63c93c23f",
+    "src/llmbo_para/prompts/warm_start_electrothermal.txt": "021108082b2e8a72754449d3af9340813b91d6d5d7f6655dce0a288065c32b05",
+    "src/llmbo_para/prompts/warm_start_quality.txt": "7593f7e71b04ae2f872bcb033762a874a100ea7259ff320dbc43de27b568f8ad",
+    "src/llmbo_para/prompts/warm_start_select.txt": "d53cdefe9bf1f1d752ff0918c908b7e16bb35525dc5e2de023639938594c3ed2",
+    "src/llmbo_para/prompts/warm_start_select_quality.txt": "6c805d3284e9ba886bed769a5681d6a6040df458cd8403096cb79b5d0fa0e61e",
+    "src/llmbo_para/prompts/warm_start_select_staged.txt": "f4f9c19a6aa6845860e768b450037c073e19ccac86abc95f789af23aa334a9a9",
+    "src/llmbo_para/prompts/warm_start_staged.txt": "75bd16dec946b1ff41a3c84402856dd2dbb63b3b01da66f5c8ab9d20e018213d",
+    "src/llmbo_para/providers.py": "066002cfab7bfdc6522fe8f3999170c92143d78766c8902dd982f6ebd662fbb8",
+    "src/llmbo_para/pybamm_adapter.py": "38e01a5fb4df607dc0d94768e9e515ede58148f813e474529cc3177a17bae7b5",
+    "src/llmbo_para/pybamm_compat.py": "94b76c2cbba9231ba13e658ab9d5ee5fd03c649f5ac7752fbb8e63f3b89b8292",
+    "src/llmbo_para/quality_initialization.py": "710c5c22ec404adb5fc5f9b3d10e42b8b5131095762590cece05517f8277c09a",
+    "src/llmbo_para/recovery.py": "b8a18fa1ebf1f5cd20b3cdc58621c7831ae6e3e8cce931c2b39872988054fbd2",
+    "src/llmbo_para/reference_cell.py": "9c7e301c9f558cb4455ed5859119115c2e33f559e8a0b224f96db732396d4700",
+    "src/llmbo_para/rejection_initialization.py": "c1c1a4d8ed13d83bcf5e0b6d317d91792238daf716078254c935a5152d9c06f7",
+    "src/llmbo_para/runstore.py": "501885afb4480a025b5f0aabae6d807db2665e1d357c8fa6f3bf8db179bc4be7",
+    "src/llmbo_para/scalarization.py": "a625691306bdd787e3b57ab02e92e8eec71b5e796f8c79cb355fe9ccc7cd4da0",
+    "src/llmbo_para/screening_history.py": "488b1e7e4ad35819a2fc3ebd5311ecf700ae5689c79ec6b23c7d192cdffc03ac",
+    "src/llmbo_para/sobol.py": "ede2bbbef47c9a6da4d94dd01274262c32d2b5fb04c700edcc8a3d8254672b15",
+    "src/llmbo_para/staged_initialization.py": "bfa73f759506745b306073672e3fcdb82eadfdc71b53cd54d7aa612f80b66088",
+    "src/llmbo_para/surrogate.py": "d4fde8f15c3fc6a752a304fc8bea58ef190b2c308d323b56046df6871b4a33b9",
+    "src/llmbo_para/synthetic.py": "e314107dba72e8ddeaab1f6aa13c8432c3a7de20ec4248ee7b75d49a38506f2b",
+    "src/llmbo_para/workflow.py": "7a46c43d6d36d94d6babf39feb88e46fe8b32abeb9127f13c23309bad65e7384"
+  },
+  "tool_hashes": {
+    "common.py": "1572d5bc8acb6a3deb3048105fb43a94ca2c909382388c7a7360699d3f3a5d28",
+    "worker.py": "da710620c7ff48c556c6e8dfbaf1ba18da936c7e85f104e78e6ef2e5a0ab89fd",
+    "run.py": "459bde9a0a7a960daaa30be2acf5fbfcaec9ac5b770adce39aef823a61e1a2c0"
+  },
+  "parent_sha256": "9ab4ba796c32e0664defbb8b7a6c43a5b35a0188514ccee145eebcd0b53a665e",
+  "template_sha256": "1b554b1c46cc012979b432ba651cfd8a4e961629fefcf044eec9cf8ae5977d83",
+  "base_config_sha256": "d22625ada0287f555716baf8320c21c45c4383f11d5ffed1f94a103f81effd80",
+  "plan_sha256": "4f064f5b0d18a716033c9096d7a626070bc6aedcefa769dab651933a7f90176f",
+  "runtime": {
+    "python": "3.12.14 (main, Sep  2 2026, 23:27:36) [GCC 15.3.0]",
+    "platform": "Linux-5.15.0-140-generic-x86_64-with-glibc2.31",
+    "packages": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "pybamm": "25.10.2",
+      "casadi": "3.6.7",
+      "pybammsolvers": "0.3.3"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"status": "pass", "details": {"batch_size": 2, "n_beta": 4, "completed_batches": 1, "feedback_after_batch": true, "execution": "serial directions for smoke"}, "HV": 0.7829643345633233, "api_requests": 0, "new_DFN_calls": 0, "seconds": 37.537, "method": "MOBO-OSD", "seed": 192583, "physical_initialization": false}

@@ -1,0 +1,63 @@
+Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple
+Collecting jmetalpy==1.9.0
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/f2/74/93e0625a5fbe8c087a64ab9fe950721b61b7b38befa1672d632553631712/jmetalpy-1.9.0-py3-none-any.whl (171 kB)
+Collecting pymoo==0.6.2
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/0d/a5/9d021ea98d01f85625e6ff71ba28cf5168567f2583d6177fec003ce9527d/pymoo-0.6.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (5.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.2/5.2 MB 15.0 MB/s  0:00:00
+Collecting botorch==0.16.1
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/c9/18/a97c9aef5b874b4476697a63151ff9c0165273b8df995673f5111594382d/botorch-0.16.1-py3-none-any.whl (3.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 6.8 MB/s  0:00:00
+Collecting gpytorch==1.14.3
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/df/dd/9f5252f474e851fc9ac4b6d2dbdf23a01b7dfd8ed8a1fdce780432af74df/gpytorch-1.14.3-py3-none-any.whl (280 kB)
+Collecting linear_operator==0.6.1
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/e6/34/ee74708a93704baca5c1ef439817c4cb649f73382c518380ccc5ab335603/linear_operator-0.6.1-py3-none-any.whl (174 kB)
+Collecting moocore==0.3.2
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/1b/c7/94409509ade3775b4fe3e2af98c143ffbd8ee9d757f096a970ed191d41b3/moocore-0.3.2-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (879 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 879.5/879.5 kB 6.1 MB/s  0:00:00
+Collecting autograd
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/6e/ce/8c98e6604bb1ec9d03c8493c328185b69bb7533fe08f3640f0f3641bd9d1/autograd-1.9.1-py3-none-any.whl (54 kB)
+Collecting cma
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/68/d4/a591dd5ab88bd701cc6eb99cff506a9bf4a59844aec2a715dfc41b320e47/cma-4.6.0-py3-none-any.whl (357 kB)
+Collecting alive-progress
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/26/85/ec72f6c885703d18f3b09769645e950e14c7d0cc0a0e35d94127983f666f/alive_progress-3.3.0-py3-none-any.whl (78 kB)
+Collecting about-time==4.2.1
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/fb/cd/7ee00d6aa023b1d0551da0da5fee3bc23c3eeea632fbfc5126d1fec52b7e/about_time-4.2.1-py3-none-any.whl (13 kB)
+Collecting graphemeu
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/61/ec/69a36a4a669e968088448f69f10b2333e3218d0ebec043a6064b6af5f3e8/graphemeu-0.11.0-py3-none-any.whl (23 kB)
+Collecting Deprecated
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/84/d0/205d54408c08b13550c733c4b85429e7ead111c7f0014309637425520a9a/deprecated-1.3.1-py2.py3-none-any.whl (11 kB)
+Collecting wrapt
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/98/00/a0effd5872aed3271b28b4740a71bc2d7406d33b4e03eac01ae099ac8569/wrapt-2.5.2-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (240 kB)
+Collecting multipledispatch
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/51/c0/00c9809d8b9346eb238a6bbd5f83e846a4ce4503da94a4c08cb7284c325b/multipledispatch-1.0.0-py3-none-any.whl (12 kB)
+Collecting pyre_extensions
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/a4/7a/9812cb8be9828ab688203c5ac5f743c60652887f0c00995a6f6f19f912bd/pyre_extensions-0.0.32-py3-none-any.whl (12 kB)
+Collecting typing-inspect
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/65/f3/107a22063bf27bdccf2024833d3445f4eea42b2e598abfbd46f6a63b6cb0/typing_inspect-0.9.0-py3-none-any.whl (8.8 kB)
+Collecting mockito
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/01/70/625563b5925ee5393a971f4790aab4b0059deda3bf9196c57ba7172e9ab3/mockito-2.0.4-py3-none-any.whl (51 kB)
+Collecting PyHamcrest
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/0c/71/1b25d3797a24add00f6f8c1bb0ac03a38616e2ec6606f598c1d50b0b0ffb/pyhamcrest-2.1.0-py3-none-any.whl (54 kB)
+Collecting formulaic
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/fc/75/0576b03f7889ad25b5385b4f6c69e0543713425a6f193b056c9b0a2e65ce/formulaic-1.2.2-py3-none-any.whl (118 kB)
+Collecting interface-meta
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/a1/d3/20a61a248feb1249cd81f83ce731f0bdf5170ed96a08a298f7081cda9e90/interface_meta-2.0.1-py3-none-any.whl (15 kB)
+Collecting ninja
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/6e/53/ebfed7b689c338dd8ebeec9c0730c8d56821292f14e2536e5f3ef1a05744/ninja-1.13.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (183 kB)
+Installing collected packages: typing-inspect, pyre_extensions, multipledispatch, cma, wrapt, pymoo, PyHamcrest, ninja, moocore, mockito, linear_operator, jmetalpy, interface-meta, graphemeu, gpytorch, formulaic, Deprecated, botorch, autograd, alive-progress, about-time
+
+Successfully installed Deprecated-1.3.1 PyHamcrest-2.1.0 about-time-4.2.1 alive-progress-3.3.0 autograd-1.9.1 botorch-0.16.1 cma-4.6.0 formulaic-1.2.2 gpytorch-1.14.3 graphemeu-0.11.0 interface-meta-2.0.1 jmetalpy-1.9.0 linear_operator-0.6.1 mockito-2.0.4 moocore-0.3.2 multipledispatch-1.0.0 ninja-1.13.2 pymoo-0.6.2 pyre_extensions-0.0.32 typing-inspect-0.9.0 wrapt-2.5.2
+Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple
+Collecting pyro-ppl
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/45/65/bc5253ac2542e25fac17f7ede4946f9f70f5b415fe788f49c3d31e548a58/pyro_ppl-1.9.2-py3-none-any.whl (760 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 760.7/760.7 kB 14.9 MB/s  0:00:00
+Collecting pyro-api
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/fc/81/957ae78e6398460a7230b0eb9b8f1cb954c5e913e868e48d89324c68cec7/pyro_api-0.1.2-py3-none-any.whl (11 kB)
+Installing collected packages: pyro-api, pyro-ppl
+
+Successfully installed pyro-api-0.1.2 pyro-ppl-1.9.2
+Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple
+Collecting opt_einsum
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/23/cd/066e86230ae37ed0be70aae89aabf03ca8d9f39c8aea0dec8029455b5540/opt_einsum-3.4.0-py3-none-any.whl (71 kB)
+Installing collected packages: opt_einsum
+Successfully installed opt_einsum-3.4.0

@@ -1,0 +1,26 @@
+
+[2026-11-21T16:10:59+00:00] parallel dispatch JES-LB seed 192583
+Traceback (most recent call last):
+  File "/home/wang/kitty/LLMBO_Para/experiments/02_comparison/scripts/run_comparison.py", line 378, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/wang/kitty/LLMBO_Para/experiments/02_comparison/scripts/run_comparison.py", line 368, in main
+    seed_run(root, args.method, args.seed)
+  File "/home/wang/kitty/LLMBO_Para/experiments/02_comparison/scripts/run_comparison.py", line 204, in seed_run
+    settings = ADAPTERS[method](ledger)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wang/kitty/LLMBO_Para/experiments/02_comparison/scripts/validated_acquisitions.py", line 193, in <lambda>
+    "JES-LB": lambda ledger: bayes(ledger, "JES-LB"),
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wang/kitty/LLMBO_Para/experiments/02_comparison/scripts/validated_acquisitions.py", line 70, in bayes
+    sets, fronts = sample_optimal_points(model, bounds, num_samples=10, num_points=6,
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/botorch/acquisition/multi_objective/utils.py", line 348, in sample_optimal_points
+    ps_i, pf_i = optimizer(
+                 ^^^^^^^^^^
+  File "/home/wang/kitty/LLMBO_Para/experiments/02_comparison/environment/modern/botorch/acquisition/multi_objective/utils.py", line 287, in random_search_optimizer
+    raise RuntimeError(error_text)
+RuntimeError: Only found 5 optimal points instead of 6.
+
+[2026-11-21T23:49:28+00:00] verified JES recovery dispatch seed 192583
+2026-11-22T00:31:07+00:00 JES posterior front recovery: {"iteration": 44, "expanded_paths": [{"path": 2, "original_size": 5, "repaired_size": 6}], "points_used_per_path": 6}

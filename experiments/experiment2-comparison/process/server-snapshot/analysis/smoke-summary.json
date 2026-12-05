@@ -1,0 +1,191 @@
+{
+  "seed": 192583,
+  "selected_formal_seeds": [
+    192583,
+    446704,
+    993676,
+    713332,
+    211290,
+    644353,
+    853734,
+    845958,
+    245821,
+    328096,
+    711237,
+    673607
+  ],
+  "shared_initial_rate_solves": 24,
+  "measured_new_DFN_calls_on_passed_runs": 54,
+  "methods": {
+    "NSGA-II": {
+      "status": "pass",
+      "seconds": 80.699,
+      "new_DFN_calls": 6,
+      "truncated_generation": true,
+      "final_hv_at_30_calls": 0.8280398619258102,
+      "full_budget_hv_auc_0_30": 0.6032417938446912,
+      "early10_hv_auc": null,
+      "igd_plus_smoke_reference": 0.06209356043305723,
+      "voltage_rmse_mV": 19.685728872712474,
+      "temperature_rmse_K": 0.2284580631273144,
+      "voltage_mae_mV": 19.48287332597042,
+      "temperature_mae_K": 0.18720895248245703
+    },
+    "SMPSO": {
+      "status": "pass",
+      "seconds": 81.262,
+      "new_DFN_calls": 6,
+      "truncated_generation": true,
+      "final_hv_at_30_calls": 0.8216924654487975,
+      "full_budget_hv_auc_0_30": 0.6026070541969898,
+      "early10_hv_auc": null,
+      "igd_plus_smoke_reference": 0.0643034772682679,
+      "voltage_rmse_mV": 19.685728872712474,
+      "temperature_rmse_K": 0.2284580631273144,
+      "voltage_mae_mV": 19.48287332597042,
+      "temperature_mae_K": 0.18720895248245703
+    },
+    "GDE3": {
+      "status": "pass",
+      "seconds": 82.303,
+      "new_DFN_calls": 6,
+      "truncated_generation": true,
+      "final_hv_at_30_calls": 0.8261264194283526,
+      "full_budget_hv_auc_0_30": 0.6026070541969898,
+      "early10_hv_auc": null,
+      "igd_plus_smoke_reference": 0.05631491569460283,
+      "voltage_rmse_mV": 19.685728872712474,
+      "temperature_rmse_K": 0.2284580631273144,
+      "voltage_mae_mV": 19.48287332597042,
+      "temperature_mae_K": 0.18720895248245703
+    },
+    "MOEA-D": {
+      "status": "pass",
+      "seconds": 56.817,
+      "new_DFN_calls": 6,
+      "truncated_generation": false,
+      "final_hv_at_30_calls": 0.8270897385267475,
+      "full_budget_hv_auc_0_30": 0.6026070541969898,
+      "early10_hv_auc": null,
+      "igd_plus_smoke_reference": 0.051790404895816246,
+      "voltage_rmse_mV": 22.045605085234964,
+      "temperature_rmse_K": 0.14219191014265545,
+      "voltage_mae_mV": 21.14512383038757,
+      "temperature_mae_K": 0.11844448487430069
+    },
+    "qLogEHVI": {
+      "status": "pass",
+      "seconds": 85.623,
+      "new_DFN_calls": 6,
+      "q": 1,
+      "reference_in_acquisition_space": [
+        -1.0,
+        -1.0
+      ],
+      "final_hv_at_30_calls": 0.8720557486592851,
+      "full_budget_hv_auc_0_30": 0.6060594597615218,
+      "early10_hv_auc": null,
+      "igd_plus_smoke_reference": 0.008157224711688314,
+      "voltage_rmse_mV": 9.546398544036839,
+      "temperature_rmse_K": 0.14973970197489994,
+      "voltage_mae_mV": 8.86073034135839,
+      "temperature_mae_K": 0.11869304115990753
+    },
+    "STAGE-BO": {
+      "status": "pass",
+      "seconds": 110.148,
+      "new_DFN_calls": 6,
+      "posterior_generations": 8,
+      "true_outcomes_rounded": false,
+      "diagnostic_truth_queries": 0,
+      "objective_multiplier": -100,
+      "final_hv_at_30_calls": 0.8589700901009082,
+      "full_budget_hv_auc_0_30": 0.606334816662201,
+      "early10_hv_auc": null,
+      "igd_plus_smoke_reference": 0.03703317729396508,
+      "voltage_rmse_mV": 19.685728872712474,
+      "temperature_rmse_K": 0.2284580631273144,
+      "voltage_mae_mV": 19.48287332597042,
+      "temperature_mae_K": 0.18720895248245703
+    },
+    "MOBO-OSD": {
+      "status": "pass",
+      "seconds": 117.556,
+      "new_DFN_calls": 6,
+      "batch_size": 2,
+      "n_beta": 4,
+      "completed_batches": 1,
+      "feedback_after_batch": true,
+      "execution": "serial directions for smoke",
+      "final_hv_at_30_calls": 0.8216924654487975,
+      "full_budget_hv_auc_0_30": 0.6026070541969898,
+      "early10_hv_auc": null,
+      "igd_plus_smoke_reference": 0.0643034772682679,
+      "voltage_rmse_mV": 19.685728872712474,
+      "temperature_rmse_K": 0.2284580631273144,
+      "voltage_mae_mV": 19.48287332597042,
+      "temperature_mae_K": 0.18720895248245703
+    },
+    "LMABO": {
+      "status": "pass",
+      "seconds": 99.548,
+      "new_DFN_calls": 6,
+      "LLM": "mock responses passed through upstream parser",
+      "choices": [
+        "LogEI",
+        "UCB"
+      ],
+      "scalarization": "fixed balanced augmented Tchebycheff",
+      "final_hv_at_30_calls": 0.8216924654487975,
+      "full_budget_hv_auc_0_30": 0.6026070541969898,
+      "early10_hv_auc": null,
+      "igd_plus_smoke_reference": 0.0643034772682679,
+      "voltage_rmse_mV": 19.685728872712474,
+      "temperature_rmse_K": 0.2284580631273144,
+      "voltage_mae_mV": 19.48287332597042,
+      "temperature_mae_K": 0.18720895248245703
+    },
+    "LGBO": {
+      "status": "pass",
+      "seconds": 88.079,
+      "new_DFN_calls": 6,
+      "LLM": "mock region passed through upstream parser",
+      "plan_modes": [
+        "point",
+        "point"
+      ],
+      "scalarization": "fixed balanced augmented Tchebycheff",
+      "q": 1,
+      "final_hv_at_30_calls": 0.8555991974505762,
+      "full_budget_hv_auc_0_30": 0.6034756628315567,
+      "early10_hv_auc": null,
+      "igd_plus_smoke_reference": 0.04473470274336437,
+      "voltage_rmse_mV": 19.685728872712474,
+      "temperature_rmse_K": 0.2284580631273144,
+      "voltage_mae_mV": 19.48287332597042,
+      "temperature_mae_K": 0.18720895248245703
+    }
+  },
+  "smoke_reference": [
+    [
+      0.005493297611493623,
+      0.5002823500882735
+    ],
+    [
+      0.006091405829766423,
+      0.3201429326164565
+    ],
+    [
+      0.00954639854403684,
+      0.14973970197489994
+    ],
+    [
+      0.022045605085234964,
+      0.14219191014265545
+    ],
+    [
+      0.02830214127146079,
+      0.028222182030433817
+    ]
+  ]
+}

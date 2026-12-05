@@ -1,0 +1,184 @@
+{
+  "seeds": [
+    993676,
+    446704,
+    245821,
+    328096
+  ],
+  "source_sha256": "c3484455900dd6a15d46ab78fa75318d0d6df690c5bab0abd701165807a9fd58",
+  "rows": 40,
+  "metric_values": 320,
+  "means_computed": false,
+  "our_metric_ranks": {
+    "993676": {
+      "final_hv": 1,
+      "full_budget_hv_auc": 1,
+      "early10_hv_auc": 1,
+      "igd_plus": 3,
+      "voltage_rmse_mV": 4,
+      "temperature_rmse_K": 1,
+      "voltage_mae_mV": 4,
+      "temperature_mae_K": 1
+    },
+    "446704": {
+      "final_hv": 1,
+      "full_budget_hv_auc": 1,
+      "early10_hv_auc": 1,
+      "igd_plus": 2,
+      "voltage_rmse_mV": 5,
+      "temperature_rmse_K": 1,
+      "voltage_mae_mV": 5,
+      "temperature_mae_K": 1
+    },
+    "245821": {
+      "final_hv": 2,
+      "full_budget_hv_auc": 1,
+      "early10_hv_auc": 1,
+      "igd_plus": 4,
+      "voltage_rmse_mV": 5,
+      "temperature_rmse_K": 1,
+      "voltage_mae_mV": 5,
+      "temperature_mae_K": 1
+    },
+    "328096": {
+      "final_hv": 3,
+      "full_budget_hv_auc": 2,
+      "early10_hv_auc": 10,
+      "igd_plus": 2,
+      "voltage_rmse_mV": 1,
+      "temperature_rmse_K": 6,
+      "voltage_mae_mV": 1,
+      "temperature_mae_K": 6
+    }
+  },
+  "error_reductions": [
+    {
+      "seed": 993676,
+      "metric": "voltage_rmse_mV",
+      "best_external_method": "MOBO-OSD",
+      "ours": 2.250436714060521,
+      "best_external": 0.887108420844497,
+      "error_reduction_percent": -153.68226263912385
+    },
+    {
+      "seed": 993676,
+      "metric": "temperature_rmse_K",
+      "best_external_method": "STAGE-BO",
+      "ours": 0.007366498646691648,
+      "best_external": 0.011282797822047568,
+      "error_reduction_percent": 34.71035497687578
+    },
+    {
+      "seed": 993676,
+      "metric": "voltage_mae_mV",
+      "best_external_method": "MOBO-OSD",
+      "ours": 2.0220770420256056,
+      "best_external": 0.8035478339723803,
+      "error_reduction_percent": -151.6436429215873
+    },
+    {
+      "seed": 993676,
+      "metric": "temperature_mae_K",
+      "best_external_method": "STAGE-BO",
+      "ours": 0.005950826414315695,
+      "best_external": 0.008891529044149136,
+      "error_reduction_percent": 33.073081302799125
+    },
+    {
+      "seed": 446704,
+      "metric": "voltage_rmse_mV",
+      "best_external_method": "MOBO-OSD",
+      "ours": 2.9316167345859663,
+      "best_external": 1.4422130174422225,
+      "error_reduction_percent": -103.27210329755685
+    },
+    {
+      "seed": 446704,
+      "metric": "temperature_rmse_K",
+      "best_external_method": "qLogEHVI",
+      "ours": 0.00524263875915756,
+      "best_external": 0.018919589143287712,
+      "error_reduction_percent": 72.28989107822386
+    },
+    {
+      "seed": 446704,
+      "metric": "voltage_mae_mV",
+      "best_external_method": "MOBO-OSD",
+      "ours": 2.856143802598793,
+      "best_external": 1.3591231993864323,
+      "error_reduction_percent": -110.14605621390183
+    },
+    {
+      "seed": 446704,
+      "metric": "temperature_mae_K",
+      "best_external_method": "qLogEHVI",
+      "ours": 0.004297785133541679,
+      "best_external": 0.01615874567103977,
+      "error_reduction_percent": 73.40273050250238
+    },
+    {
+      "seed": 245821,
+      "metric": "voltage_rmse_mV",
+      "best_external_method": "qLogEHVI",
+      "ours": 2.7384666588787416,
+      "best_external": 1.183561094895727,
+      "error_reduction_percent": -131.37518381507834
+    },
+    {
+      "seed": 245821,
+      "metric": "temperature_rmse_K",
+      "best_external_method": "qLogEHVI",
+      "ours": 0.006310184864677884,
+      "best_external": 0.012594272681906252,
+      "error_reduction_percent": 49.89639319352277
+    },
+    {
+      "seed": 245821,
+      "metric": "voltage_mae_mV",
+      "best_external_method": "qLogEHVI",
+      "ours": 2.517415149274066,
+      "best_external": 1.0130921377582003,
+      "error_reduction_percent": -148.4882722359958
+    },
+    {
+      "seed": 245821,
+      "metric": "temperature_mae_K",
+      "best_external_method": "qLogEHVI",
+      "ours": 0.005518625074904277,
+      "best_external": 0.010212070978701334,
+      "error_reduction_percent": 45.9597853715067
+    },
+    {
+      "seed": 328096,
+      "metric": "voltage_rmse_mV",
+      "best_external_method": "MOEA-D",
+      "ours": 1.1784646209414447,
+      "best_external": 2.4478614362837794,
+      "error_reduction_percent": 51.857380345411606
+    },
+    {
+      "seed": 328096,
+      "metric": "temperature_rmse_K",
+      "best_external_method": "MOEA-D",
+      "ours": 0.02286629899007824,
+      "best_external": 0.007573970471995948,
+      "error_reduction_percent": -201.90636568526713
+    },
+    {
+      "seed": 328096,
+      "metric": "voltage_mae_mV",
+      "best_external_method": "MOEA-D",
+      "ours": 1.0518904021297817,
+      "best_external": 2.186151638614935,
+      "error_reduction_percent": 51.88392316663722
+    },
+    {
+      "seed": 328096,
+      "metric": "temperature_mae_K",
+      "best_external_method": "MOEA-D",
+      "ours": 0.019978678283659217,
+      "best_external": 0.006013936300383822,
+      "error_reduction_percent": -232.20635014681045
+    }
+  ]
+}
