@@ -542,7 +542,7 @@ def draw_llm_radar() -> None:
 
     handles = [
         Line2D([], [], color="#4D565F", lw=1.5, marker="o", markersize=3, label="Model profile"),
-        Line2D([], [], color="#80858B", lw=1.0, ls=(0, (4, 3)), label="Eight-route mean"),
+        Line2D([], [], color="#80858B", lw=1.0, ls=(0, (4, 3)), label="Six-backend mean"),
     ]
     fig.legend(
         handles=handles,
