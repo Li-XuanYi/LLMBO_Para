@@ -2,7 +2,7 @@
 
 \subsection{Overall framework}\label{sec:overview}
 
-Figure~\ref{fig:framework} summarizes the three components of the optimization loop. A decomposition-based multiobjective BO backbone maps the current voltage--temperature trade-off to a GP-guided acquisition. The LLM contributes separately through physically screened initialization and weight-conditioned regional guidance; posterior covariance transfers the latter into a bounded acquisition preference. The coupled DFN--thermal model evaluates each selected parameter vector, and only simulated error pairs update the search history and Pareto set. This design adapts the warm-start and regional-guidance structure of LLMBO-MO\refnote{R16} to joint electrochemical--thermal identification.
+Figure~\ref{fig:framework} summarizes the three components of the optimization loop. A decomposition-based multiobjective BO backbone maps the current voltage--temperature trade-off to a GP-guided acquisition. The LLM contributes separately through physically screened initialization and weight-conditioned regional guidance; posterior covariance transfers the latter into a bounded acquisition preference. The coupled DFN--thermal model evaluates each selected parameter vector, and only simulated error pairs update the search history and Pareto set.
 
 \begin{figure*}[t]
 \centering
@@ -30,7 +30,7 @@ Every historical pair is re-scalarized under the current weights. The resulting 
 &\bar g_t &=&\frac{1}{n_t}\sum_{i=1}^{n_t}g_t(\boldsymbol F_i),
 \end{alignedat}
 \end{equation}
-where $b_t$ is the population standard deviation of the current scalar targets, replaced by one only when it is numerically negligible. One GP is fitted to these targets in the full six-dimensional transformed space. The surrogate uses an automatic relevance determination Mat\'{e}rn-$5/2$ covariance, allowing the learned characteristic length scale to differ among parameters. Denote its posterior mean and covariance by $\mu_t(\boldsymbol z)$ and $K_t(\boldsymbol z,\boldsymbol z')$, with $\sigma_t^2(\boldsymbol z)=K_t(\boldsymbol z,\boldsymbol z)$. Neither an LLM-generated objective value nor an LLM-generated observation is added to this regression problem.
+where $b_t$ is the population standard deviation of the current scalar targets, replaced by one only when it is numerically negligible. One GP is fitted to these targets in the full six-dimensional transformed space. The surrogate uses an automatic relevance determination Mat\'{e}rn-$5/2$ covariance, allowing the learned characteristic length scale to differ among parameters.\refnote{GPML} Denote its posterior mean and covariance by $\mu_t(\boldsymbol z)$ and $K_t(\boldsymbol z,\boldsymbol z')$, with $\sigma_t^2(\boldsymbol z)=K_t(\boldsymbol z,\boldsymbol z)$. Neither an LLM-generated objective value nor an LLM-generated observation is added to this regression problem.
 
 For minimization, the expected improvement over the best standardized observed value $y_t^{\star}=\min_i y_{t,i}$ is\refnote{R10}
 \begin{equation}\label{eq:ei}
@@ -41,13 +41,13 @@ For minimization, the expected improvement over the best standardized observed v
 &\Delta_t(\boldsymbol z) &=&y_t^{\star}-\mu_t(\boldsymbol z).
 \end{alignedat}
 \end{equation}
-where $\Phi$ and $\phi$ are the standard normal distribution and density functions. The zero-variance case is evaluated by its deterministic limit. EI balances a low predicted fitting error with uncertainty about unevaluated parameters. It is calculated on a candidate pool that combines feasible global Sobol points with local perturbations around the current scalar incumbent. Previously evaluated physical vectors are excluded. The global component allows the search to leave the incumbent neighborhood, while the local component supports refinement of promising fits.
+where $\Phi$ and $\phi$ are the standard normal distribution and density functions. The zero-variance case is evaluated by its deterministic limit. EI balances a low predicted fitting error with uncertainty about unevaluated parameters. It is calculated on a candidate pool that combines feasible global Sobol points\refnote{Sobol1967} with local perturbations around the current scalar incumbent. Previously evaluated physical vectors are excluded. The global component allows the search to leave the incumbent neighborhood, while the local component supports refinement of promising fits.
 
 \subsection{LLM-informed warm start}\label{sec:warmstart}
 
-An informative initial design should contain plausible fitting solutions while retaining sufficient parameter-space coverage for surrogate learning. The LLM is supplied with the parameter definitions, units, bounds, discharge conditions, thermal boundary conditions, and fitting objectives, and proposes complete six-parameter vectors. Proposals are screened using Eq.~\eqref{eq:domain}; repeated physical vectors are removed before simulation. Each accepted candidate is evaluated under all fitting conditions, and only complete voltage--temperature error pairs enter the selection pool. Bounded numerical completion is used if the proposal pool is incomplete, with every additional simulation included in the evaluation record.
+An informative initial design should contain plausible fitting solutions while retaining sufficient parameter-space coverage for surrogate learning. Following the use of LLMs to propose initial evaluations in BO,\refnote{R13,R15} the LLM is supplied with the parameter definitions, units, bounds, discharge conditions, thermal boundary conditions, and fitting objectives, and proposes complete six-parameter vectors. Proposals are screened using Eq.~\eqref{eq:domain}; repeated physical vectors are removed before simulation. Each accepted candidate is evaluated under all fitting conditions, and only complete voltage--temperature error pairs enter the selection pool. Bounded numerical completion is used if the proposal pool is incomplete, with every additional simulation included in the evaluation record.
 
-The selection balances fitting quality with coverage in the transformed parameter space. Let $\boldsymbol z=\mathcal T(\boldsymbol\theta)\in[0,1]^6$, where
+The selection combines a problem-specific fitting-quality gate with the maximin space-filling criterion.\refnote{Maximin1990} Let $\boldsymbol z=\mathcal T(\boldsymbol\theta)\in[0,1]^6$, where
 \begin{equation}\label{eq:transform}
 \begin{alignedat}{2}
 &z_d &=&\frac{h_d(\theta_d)-h_d(\theta_d^{\mathrm{lb}})}

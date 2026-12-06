@@ -1,6 +1,6 @@
 # Energy manuscript project
 
-English manuscript draft updated on December 5, 2026.
+English manuscript draft updated on December 6, 2026.
 
 **Title:** LLM-informed multiobjective Bayesian optimization for electrochemical-thermal parameter identification of lithium-ion batteries
 
@@ -8,9 +8,9 @@ English manuscript draft updated on December 5, 2026.
 
 ## Read the draft
 
-Open `main.pdf` for the latest compiled draft. The 10-page manuscript includes the abstract and Sections 1--4, a vector framework figure, model and experimental-setting tables, a numbered algorithm, selected optimizer results, ablation results, and the LLM-route comparison. The matching Chinese review text for Section 4 is in `sections/04_experimental_setup_zh.md`; outstanding data and author-confirmation items are listed separately in `sections/04_author_checks.md`.
+Open `main.pdf` for the latest compiled draft. The manuscript includes the abstract, Sections 1--5, a verified 35-entry bibliography, and Appendix A with the frozen prompts and actual runtime interfaces. The matching Chinese review text for Section 4 is in `sections/04_experimental_setup_zh.md`; outstanding data and author-confirmation items are listed separately in `sections/04_author_checks.md`.
 
-The previously accepted Introduction and Section 2 have been retained with limited corrections needed to match the completed experiments and the final method. The scientific source is the current electrochemical-thermal LLMBO-MO method, specifically LGBO-v2, together with the frozen f1101 worker. The abandoned voltage-only v0.2 document is not a source for this paper.
+The December 6 revision retains the author's supplied Conclusion, revises literature support and citation placement in Sections 1--4, and reconstructs Appendix A from the frozen implementation. Existing equations, experimental tables, figures, result values, and run cohorts are preserved. The scientific source is the electrochemical-thermal LLMBO-MO method, specifically LGBO-v2, together with the frozen f1101 worker.
 
 ## Directory layout
 
@@ -70,11 +70,13 @@ The Python plotting script uses the existing `reproduction_20261114/.venv-pybamm
 
 ## Journal format and citation status
 
-The manuscript uses Elsevier's installed `elsarticle` class in its 10-point, `final,5p,twocolumn` configuration. The title and confirmed author names are centered across the page; the unruled abstract and keywords occupy one column, followed by the two-column body. Equations and parameter/performance tables fit one column. Section 4 begins on page 7; its 12-run optimizer figure is on page 8, and the three-panel ablation is on page 9. Page 10 combines the five-axis LLM radar, single-column heatmap, and request-overhead table. The laboratory photograph is excluded. The earlier single-column draft is preserved under `tmp/previous_single_column/`.
+The manuscript uses Elsevier's installed `elsarticle` class in its 10-point, `final,5p,twocolumn` configuration. The title and confirmed author names are centered across the page; the unruled abstract and keywords occupy one column, followed by the two-column body. Equations and parameter/performance tables fit one column. References precede Appendix A, which starts on a new page. The laboratory photograph is excluded.
 
 The live Energy Guide for Authors could not be fully retrieved during preparation because the publisher access route presented a verification page and the search tool did not return usable text. Accordingly, current journal-specific requirements have not all been independently verified. The draft is not labelled submission-ready. The official guide should be checked again before final submission, together with highlights, declarations, author metadata, and any required separate files.
 
-As requested, references are listed only in `references/reference_inventory.md`. The source contains invisible `\refnote{R...}` markers to preserve future citation positions. No numbered literature citations or bibliography have been inserted into the PDF. Author-attribution prose remains visible. Unpublished supplied manuscripts are identified as such in the inventory.
+References use `references/references.bib` and `elsarticle-num`; `\refnote` expands to a numeric citation. The bibliography contains 35 cited entries, including five Energy papers. Twelve references were added and two unverified unpublished manuscripts were removed. The old `reference_inventory.md` is retained as a historical record. The current complete verification table, publication records, and citation locations are in `evidence/reference_revision/reference_verification.md`.
+
+Appendix changes, source mapping, hashes, and unresolved provenance items are documented in `evidence/appendix_interfaces/appendix_revision_report.md`. Reproducible checks are in `scripts/audit_appendix_interfaces.py` and `scripts/finalize_revision_audit.py`. No optimization experiments were rerun for this revision.
 
 ## Evidence boundaries
 

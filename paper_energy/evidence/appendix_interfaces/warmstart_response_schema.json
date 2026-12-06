@@ -1,0 +1,59 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "candidates": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "C_th": {
+                "maximum": 80.0,
+                "minimum": 20.0,
+                "type": "number"
+              },
+              "D_s_n_ref": {
+                "maximum": 1e-12,
+                "minimum": 1e-15,
+                "type": "number"
+              },
+              "D_s_p_ref": {
+                "maximum": 1e-12,
+                "minimum": 1e-15,
+                "type": "number"
+              },
+              "G_th": {
+                "maximum": 0.3,
+                "minimum": 0.02,
+                "type": "number"
+              },
+              "eps_s_n": {"maximum": 0.7, "minimum": 0.3, "type": "number"},
+              "eps_s_p": {
+                "maximum": 0.65,
+                "minimum": 0.3,
+                "type": "number"
+              }
+            },
+            "required": [
+              "eps_s_n",
+              "eps_s_p",
+              "D_s_n_ref",
+              "D_s_p_ref",
+              "C_th",
+              "G_th"
+            ],
+            "type": "object"
+          }
+        },
+        "required": ["parameters"],
+        "type": "object"
+      },
+      "maxItems": 48,
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": ["candidates"],
+  "type": "object"
+}

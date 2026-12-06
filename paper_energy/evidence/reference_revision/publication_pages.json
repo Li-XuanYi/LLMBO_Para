@@ -1,0 +1,194 @@
+{
+  "R12": {
+    "url": "https://openreview.net/challenge?redirect=%2Fforum%3Fid%3DIrL6vRYNS3Z",
+    "checked": "2026-12-06",
+    "meta": {},
+    "links": [],
+    "text": "OpenReview .net Verifying your browser Complete the check below to continue to OpenReview Please complete the verification above. Have an OpenReview account? Sign in to skip this check. OpenReview — Open Peer Review. Open Publishing. Open Access."
+  },
+  "R13": {
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/84b8d9fcb4e262fcd429544697e1e720-Abstract-Conference.html",
+    "checked": "2026-12-06",
+    "meta": {
+      "citation_title": [
+        "Large Language Models to Enhance Bayesian Optimization"
+      ],
+      "citation_author": [
+        "Liu, Tennison",
+        "Astorga, Nicolás",
+        "Seedat, Nabeel",
+        "van der Schaar, Mihaela"
+      ],
+      "citation_journal_title": [
+        "International Conference on Learning Representations"
+      ],
+      "citation_volume": [
+        "2024"
+      ],
+      "citation_firstpage": [
+        "31252"
+      ],
+      "citation_lastpage": [
+        "31284"
+      ],
+      "citation_pdf_url": [
+        "https://proceedings.iclr.cc/paper_files/paper/2024/file/84b8d9fcb4e262fcd429544697e1e720-Paper-Conference.pdf"
+      ],
+      "citation_publication_date": [
+        "2024-05-31"
+      ]
+    },
+    "links": [
+      {
+        "text": "Bibtex",
+        "href": "/paper_files/paper/4780-/bibtex"
+      }
+    ],
+    "text": "ICLR Proceedings Search Large Language Models to Enhance Bayesian Optimization Tennison Liu, Nicolás Astorga, Nabeel Seedat, Mihaela van der Schaar International Conference on Learning Representations 2024  (ICLR 2024) Conference Bibtex Paper Abstract Bayesian optimization (BO) is a powerful approach for optimizing complex and expensive-to-evaluate black-box functions. Its importance is underscored in many applications, notably including hyperparameter tuning, but its efficacy depends on efficiently balancing exploration and exploitation. While there has been substantial progress in BO methods, striking this balance remains a delicate process. In this light, we present \\texttt{LLAMBO}, a novel approach that integrates the capabilities of Large Language Models (LLM) within BO. At a high level, we frame the BO problem in natural language, enabling LLMs to iteratively \\emph{propose} and \\emph{evaluate} promising solutions conditioned on historical evaluations. More specifically, we explore how combining contextual understanding, few-shot learning proficiency, and domain knowledge of LLMs can improve model-based BO. Our findings illustrate that \\texttt{LLAMBO} is effective at zero-shot warmstarting, and enhances surrogate modeling and candidate sampling, especially in the early stages of search when observations are sparse. Our approach is performed in context and does not require LLM finetuning. Additionally, it is modular by design, allowing individual components to be integrated into existing BO frameworks, or function cohesively as an end-to-end method. We empirically validate \\texttt{LLAMBO}'s efficacy on the problem of hyperparameter tuning, highlighting strong empirical performance across a range of diverse benchmarks, proprietary, and synthetic tasks. Name Change Policy × Requests for name changes in the electronic proceedings will be accepted with no questions asked.  However name changes may cause bibliographic tracking issues.  Authors are asked to consider this carefully and discuss it with their co-authors prior to requesting a name change in the electronic proceedings. Use the \"Report an Issue\" link to request a name change. Report an Issue | Name Change Policy Do not remove: This comment is monitored to verify that the site is working properly"
+  },
+  "R21": {
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/85381f4549b5ddf1d48e2e287d7d3d15-Abstract-Conference.html",
+    "checked": "2026-12-06",
+    "meta": {
+      "citation_title": [
+        "Unleashing LLMs in Bayesian Optimization: Preference-Guided Framework for Scientific Discovery"
+      ],
+      "citation_author": [
+        "Yuan, Xinzhe",
+        "Chen, Zhuo",
+        "Zhang, Jianshu",
+        "Xiong, Huan",
+        "Ye, Nanyang",
+        "Li, Yuqiang",
+        "Gu, Qinying"
+      ],
+      "citation_journal_title": [
+        "International Conference on Learning Representations"
+      ],
+      "citation_volume": [
+        "2026"
+      ],
+      "citation_firstpage": [
+        "82348"
+      ],
+      "citation_lastpage": [
+        "82378"
+      ],
+      "citation_pdf_url": [
+        "https://proceedings.iclr.cc/paper_files/paper/2026/file/85381f4549b5ddf1d48e2e287d7d3d15-Paper-Conference.pdf"
+      ],
+      "citation_publication_date": [
+        "2026-04-20"
+      ]
+    },
+    "links": [
+      {
+        "text": "Bibtex",
+        "href": "/paper_files/paper/9412-/bibtex"
+      }
+    ],
+    "text": "ICLR Proceedings Search Unleashing LLMs in Bayesian Optimization: Preference-Guided Framework for Scientific Discovery Xinzhe Yuan, Zhuo Chen, Jianshu Zhang, Huan Xiong, Nanyang Ye, Yuqiang Li, Qinying Gu International Conference on Learning Representations 2026  (ICLR 2026) Conference Bibtex Paper Supplemental Abstract Scientific discovery is increasingly constrained by costly experiments and limited budgets, making efficient optimization essential for AI for science. Bayesian Optimization (BO), while widely adopted for balancing exploration and exploitation, suffers from slow cold-start performance and poor scalability in high-dimensional settings, limiting its effectiveness in real-world scientific applications. To address these challenges, we propose LLM-Guided Bayesian Optimization (LGBO), the first LLM preference-guided BO framework that continuously integrates the semantic reasoning of large language models (LLMs) into the optimization loop. Unlike prior works that use LLMs only for warm-start initialization or candidate generation, LGBO introduces a region-lifted preference mechanism that embeds LLM-driven preferences into every iteration, shifting the surrogate mean in a stable and controllable way. Theoretically, we prove that LGBO is not perform significantly worse than standard BO in the worst case, while achieving significantly faster convergence when preferences align with the objective. Empirically, LGBO achieves consistent improvements across diverse dry benchmarks in physics, chemistry, biology, and materials science.  Most notably, in a new wet-lab optimization of Fe–Cr battery electrolytes, LGBO reaches \\textbf{90\\% of the best observed value within 6 iterations}, whereas standard BO and existing LLM-augmented baselines require more than 10 iterations. Together, the results suggest that LGBO offers a promising direction for integrating LLMs into scientific optimization workflows. Name Change Policy × Requests for name changes in the electronic proceedings will be accepted with no questions asked.  However name changes may cause bibliographic tracking issues.  Authors are asked to consider this carefully and discuss it with their co-authors prior to requesting a name change in the electronic proceedings. Use the \"Report an Issue\" link to request a name change. Report an Issue | Name Change Policy Do not remove: This comment is monitored to verify that the site is working properly"
+  },
+  "R24": {
+    "url": "https://proceedings.mlr.press/v306/yang26af.html",
+    "checked": "2026-12-06",
+    "meta": {
+      "citation_publisher": [
+        "PMLR"
+      ],
+      "citation_title": [
+        "Multi-Objective Bayesian Optimization via Adaptive $\\varepsilon$-Constraints Decomposition"
+      ],
+      "citation_language": [
+        "en"
+      ],
+      "citation_abstract_html_url": [
+        "https://proceedings.mlr.press/v306/yang26af.html"
+      ],
+      "citation_pdf_url": [
+        "https://raw.githubusercontent.com/mlresearch/v306/main/assets/yang26af/yang26af.pdf"
+      ],
+      "citation_firstpage": [
+        "145028"
+      ],
+      "citation_lastpage": [
+        "145051"
+      ],
+      "citation_author": [
+        "Yaohong Yang",
+        "Sammie Katt",
+        "Samuel Kaski"
+      ],
+      "citation_publication_date": [
+        "2026/09/29"
+      ],
+      "citation_inbook_title": [
+        "International Conference on Machine Learning"
+      ],
+      "citation_conference_title": [
+        "International Conference on Machine Learning"
+      ],
+      "citation_issn": [
+        "2640-3498"
+      ]
+    },
+    "links": [
+      {
+        "text": "Download PDF",
+        "href": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/yang26af/yang26af.pdf"
+      }
+    ],
+    "text": "[ edit ] Multi-Objective Bayesian Optimization via Adaptive $\\varepsilon$-Constraints Decomposition Yaohong Yang, Sammie Katt, Samuel Kaski Proceedings of the 43rd International Conference on Machine Learning , PMLR 306:145028-145051, 2026. Abstract Multi-objective Bayesian optimization (MOBO) provides a principled framework for optimizing multiple expensive black-box functions. However, existing MOBO methods often struggle with coverage, scalability, and handling constraints and preferences. In this work we propose STAGE-BO, Sequential Targeting Adaptive Gap-Filling $\\varepsilon$-Constraint Bayesian Optimization : by analyzing the coverage of the surrogate Pareto front, our method identifies the Pareto front point with the largest uncovered gap, and uses its coordinates to define adaptive constraints in $\\varepsilon$-constraint method, which transforms the problem into a sequence of inequality-constrained subproblems, efficiently solved via constrained expected improvement acquisition. Our approach provides uniform Pareto coverage without hypervolume computation and naturally handles constraints and preferences. Experiments on synthetic and real-world benchmarks demonstrate superior coverage and competitive hypervolume performance against state-of-the-art baselines. Our code implementation can be found at https://github.com/YangYaohong1/STAGE-BO. Cite this Paper BibTeX @InProceedings{pmlr-v306-yang26af,\n  title = \t {Multi-Objective {B}ayesian Optimization via Adaptive $\\varepsilon$-Constraints Decomposition},\n  author =       {Yang, Yaohong and Katt, Sammie and Kaski, Samuel},\n  booktitle = \t {Proceedings of the 43rd International Conference on Machine Learning},\n  pages = \t {145028--145051},\n  year = \t {2026},\n  editor = \t {Zhang, Tong and Dudik, Miroslav and Jaggi, Martin and Agarwal, Alekh and Li, Sharon and Schuurmans, Dale and Zhu, Jerry and Berkenkamp, Felix and Dong, Hanze and Bietti, Alberto},\n  volume = \t {306},\n  series = \t {Proceedings of Machine Learning Research},\n  month = \t {06--11 Jul},\n  publisher =    {PMLR},\n  pdf = \t {https://raw.githubusercontent.com/mlresearch/v306/main/assets/yang26af/yang26af.pdf},\n  url = \t {https://proceedings.mlr.press/v306/yang26af.html},\n  abstract = \t {Multi-objective Bayesian optimization (MOBO) provides a principled framework for optimizing multiple expensive black-box functions. However, existing MOBO methods often struggle with coverage, scalability, and handling constraints and preferences. In this work we propose STAGE-BO, Sequential Targeting Adaptive Gap-Filling $\\varepsilon$-Constraint Bayesian Optimization : by analyzing the coverage of the surrogate Pareto front, our method identifies the Pareto front point with the largest uncovered gap, and uses its coordinates to define adaptive constraints in $\\varepsilon$-constraint method, which transforms the problem into a sequence of inequality-constrained subproblems, efficiently solved via constrained expected improvement acquisition. Our approach provides uniform Pareto coverage without hypervolume computation and naturally handles constraints and preferences. Experiments on synthetic and real-world benchmarks demonstrate superior coverage and competitive hypervolume performance against state-of-the-art baselines. Our code implementation can be found at https://github.com/YangYaohong1/STAGE-BO.}\n} Copy to Clipboard Download Endnote %0 Conference Paper\n%T Multi-Objective Bayesian Optimization via Adaptive $\\varepsilon$-Constraints Decomposition\n%A Yaohong Yang\n%A Sammie Katt\n%A Samuel Kaski\n%B Proceedings of the 43rd International Conference on Machine Learning\n%C Proceedings of Machine Learning Research\n%D 2026\n%E Tong Zhang\n%E Miroslav Dudik\n%E Martin Jaggi\n%E Alekh Agarwal\n%E Sharon Li\n%E Dale Schuurmans\n%E Jerry Zhu\n%E Felix Berkenkamp\n%E Hanze Dong\n%E Alberto Bietti\t\n%F pmlr-v306-yang26af\n%I PMLR\n%P 145028--145051\n%U https://proceedings.mlr.press/v306/yang26af.html\n%V 306\n%X Multi-objective Bayesian optimization (MOBO) provides a principled framework for optimizing multiple expensive black-box functions. However, existing MOBO methods often struggle with coverage, scalability, and handling constraints and preferences. In this work we propose STAGE-BO, Sequential Targeting Adaptive Gap-Filling $\\varepsilon$-Constraint Bayesian Optimization : by analyzing the coverage of the surrogate Pareto front, our method identifies the Pareto front point with the largest uncovered gap, and uses its coordinates to define adaptive constraints in $\\varepsilon$-constraint method, which transforms the problem into a sequence of inequality-constrained subproblems, efficiently solved via constrained expected improvement acquisition. Our approach provides uniform Pareto coverage without hypervolume computation and naturally handles constraints and preferences. Experiments on synthetic and real-world benchmarks demonstrate superior coverage and competitive hypervolume performance against state-of-the-art baselines. Our code implementation can be found at https://github.com/YangYaohong1/STAGE-BO. Copy to Clipboard Download APA Yang, Y., Katt, S. & Kaski, S.. (2026). Multi-Objective Bayesian Optimization via Adaptive $\\varepsilon$-Constraints Decomposition. Proceedings of the 43rd International Conference on Machine Learning , in Proceedings of Machine Learning Research 306:145028-145051 Available from https://proceedings.mlr.press/v306/yang26af.html. Copy to Clipboard Download Related Material Download PDF OpenReview Software"
+  },
+  "GPML": {
+    "url": "https://gaussianprocess.org/gpml/",
+    "checked": "2026-12-06",
+    "meta": {},
+    "links": [
+      {
+        "text": "International Society for Bayesian Analysis",
+        "href": "https://bayesian.org"
+      }
+    ],
+    "text": "Gaussian Processes for Machine Learning Carl Edward Rasmussen and Christopher K. I. Williams The MIT Press, 2006. ISBN 0-262-18253-X. [ Contents | Software | Datasets | Errata | Authors | Order ] Gaussian processes (GPs) provide a principled, practical, probabilistic\napproach to learning in kernel machines. GPs have received increased attention\nin the machine-learning community over the past decade, and this book provides\na long-needed systematic and unified treatment of theoretical and practical\naspects of GPs in machine learning. The treatment is comprehensive and\nself-contained, targeted at researchers and students in machine learning and\napplied statistics. The book deals with the supervised-learning problem for both regression and\nclassification, and includes detailed algorithms. A wide variety of covariance\n(kernel) functions are presented and their properties discussed. Model\nselection is discussed both from a Bayesian and a classical perspective. Many\nconnections to other well-known techniques from machine learning and statistics\nare discussed, including support-vector machines, neural networks, splines,\nregularization networks, relevance vector machines and others. Theoretical\nissues including learning curves and the PAC-Bayesian framework are treated,\nand several approximation methods for learning with large datasets are\ndiscussed. The book contains illustrative examples and exercises, and code and\ndatasets are available on the Web. Appendixes provide mathematical background\nand a discussion of Gaussian Markov processes. The book is available for download in electronic\nformat. The book was awarded the\n2009 DeGroot\n  Prize of the International Society for Bayesian Analysis . This page was most recently updated by Carl Edward Rasmussen on April 1st, 2022."
+  },
+  "EHVI2020": {
+    "url": "https://proceedings.neurips.cc/paper/2020/hash/6fec24eac8f18ed793f5eaad3dd7977c-Abstract.html",
+    "checked": "2026-12-06",
+    "meta": {
+      "citation_title": [
+        "Differentiable Expected Hypervolume Improvement for Parallel Multi-Objective Bayesian Optimization"
+      ],
+      "citation_author": [
+        "Daulton, Samuel",
+        "Balandat, Maximilian",
+        "Bakshy, Eytan"
+      ],
+      "citation_journal_title": [
+        "Advances in Neural Information Processing Systems"
+      ],
+      "citation_volume": [
+        "33"
+      ],
+      "citation_firstpage": [
+        "9851"
+      ],
+      "citation_lastpage": [
+        "9864"
+      ],
+      "citation_pdf_url": [
+        "https://proceedings.neurips.cc/paper_files/paper/2020/file/6fec24eac8f18ed793f5eaad3dd7977c-Paper.pdf"
+      ],
+      "citation_publication_date": [
+        "2020"
+      ]
+    },
+    "links": [
+      {
+        "text": "Bibtex",
+        "href": "/paper_files/paper/10550-/bibtex"
+      }
+    ],
+    "text": "NeurIPS Proceedings Search Differentiable Expected Hypervolume Improvement for Parallel Multi-Objective Bayesian Optimization Samuel Daulton, Maximilian Balandat, Eytan Bakshy Advances in Neural Information Processing Systems 33  (NeurIPS 2020) AuthorFeedback Bibtex MetaReview Paper Review Supplemental Abstract In many real-world scenarios, decision makers seek to efficiently optimize multiple competing objectives in a sample-efficient fashion. Multi-objective Bayesian optimization (BO) is a common approach, but many of the best-performing acquisition functions do not have known analytic gradients and suffer from high computational overhead.  We leverage recent advances in programming models and hardware acceleration for multi-objective BO using Expected Hypervolume Improvement (EHVI)---an algorithm notorious for its high computational complexity. We derive a novel formulation of q-Expected Hypervolume Improvement (qEHVI), an acquisition function that extends EHVI to the parallel, constrained evaluation setting. qEHVI is an exact computation of the joint EHVI of q new candidate points (up to Monte-Carlo (MC) integration error). Whereas previous EHVI formulations rely on gradient-free acquisition optimization or approximated gradients, we compute exact gradients of the MC estimator via auto-differentiation, thereby enabling efficient and effective optimization using first-order and quasi-second-order methods. Our empirical evaluation demonstrates that qEHVI is computationally tractable in many practical scenarios and outperforms state-of-the-art multi-objective BO algorithms at a fraction of their wall time. Name Change Policy × Requests for name changes in the electronic proceedings will be accepted with no questions asked.  However name changes may cause bibliographic tracking issues.  Authors are asked to consider this carefully and discuss it with their co-authors prior to requesting a name change in the electronic proceedings. Use the \"Report an Issue\" link to request a name change. Report an Issue | Name Change Policy Do not remove: This comment is monitored to verify that the site is working properly"
+  }
+}

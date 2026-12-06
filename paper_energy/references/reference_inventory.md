@@ -1,5 +1,10 @@
 # Reference inventory and placement map
 
+Historical inventory retained for traceability. The active bibliography is now
+`references.bib`; the verified 35-entry list and current citation locations are in
+`../evidence/reference_revision/reference_verification.md` (2026-12-06). The
+unpublished R7/R16 records below are excluded from the active manuscript.
+
 This is a working citation file, not a bibliography inserted into the PDF. Keys `R1`--`R19` preserve the accepted Introduction/Section 2 numbering. `R20` and `R21` support the mathematical method description. Invisible `\refnote{...}` markers in the TeX record where citations should later be inserted. No citation is needed in the abstract.
 
 ## Metadata

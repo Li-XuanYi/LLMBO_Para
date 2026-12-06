@@ -1,0 +1,2 @@
+# Frozen experiment files must retain the bytes used by the SHA-256 audit.
+evidence/method_snapshot/frozen_f1101/** -text

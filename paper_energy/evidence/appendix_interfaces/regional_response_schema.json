@@ -1,0 +1,39 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["request_id", "region"],
+  "properties": {
+    "request_id": {"const": "<current-request-sha256>"},
+    "region": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": {"kind": {"const": "none"}}
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "lb", "ub", "confidence"],
+          "properties": {
+            "kind": {"const": "region"},
+            "lb": {
+              "type": "array",
+              "minItems": 6,
+              "maxItems": 6,
+              "items": {"type": "number", "minimum": 0, "maximum": 1}
+            },
+            "ub": {
+              "type": "array",
+              "minItems": 6,
+              "maxItems": 6,
+              "items": {"type": "number", "minimum": 0, "maximum": 1}
+            },
+            "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+          }
+        }
+      ]
+    }
+  }
+}

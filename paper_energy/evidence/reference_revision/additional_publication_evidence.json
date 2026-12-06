@@ -1,0 +1,225 @@
+{
+  "R12": {
+    "url": "https://api.openreview.net/notes?id=IrL6vRYNS3Z",
+    "error": "403 Client Error: Forbidden for url: https://api.openreview.net/notes?id=IrL6vRYNS3Z"
+  },
+  "R12_v2": {
+    "url": "https://api2.openreview.net/notes?id=IrL6vRYNS3Z",
+    "error": "403 Client Error: Forbidden for url: https://api2.openreview.net/notes?id=IrL6vRYNS3Z"
+  },
+  "R22": {
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/419f72cbd568ad62183f8132a3605a2a-Abstract-Conference.html",
+    "meta": {
+      "citation_title": [
+        "Unexpected Improvements to Expected Improvement for Bayesian Optimization"
+      ],
+      "citation_author": [
+        "Ament, Sebastian",
+        "Daulton, Samuel",
+        "Eriksson, David",
+        "Balandat, Maximilian",
+        "Bakshy, Eytan"
+      ],
+      "citation_journal_title": [
+        "Advances in Neural Information Processing Systems"
+      ],
+      "citation_volume": [
+        "36"
+      ],
+      "citation_doi": [
+        "10.52202/075280-0904"
+      ],
+      "citation_firstpage": [
+        "20577"
+      ],
+      "citation_lastpage": [
+        "20612"
+      ],
+      "citation_pdf_url": [
+        "https://proceedings.neurips.cc/paper_files/paper/2023/file/419f72cbd568ad62183f8132a3605a2a-Paper-Conference.pdf"
+      ],
+      "citation_publication_date": [
+        "2023-12-15"
+      ]
+    },
+    "text": "Unexpected Improvements to Expected Improvement for Bayesian Optimization NeurIPS Proceedings Search Unexpected Improvements to Expected Improvement for Bayesian Optimization Sebastian Ament, Samuel Daulton, David Eriksson, Maximilian Balandat, Eytan Bakshy Advances in Neural Information Processing Systems 36  (NeurIPS 2023) Main Conference Track DOI: 10.52202/075280-0904 Bibtex Paper Supplemental Abstract Expected Improvement (EI) is arguably the most popular acquisition function in Bayesian optimization and has found countless successful applications, but its performance is often exceeded by that of more recent methods. Notably, EI and its variants, including for the parallel and multi-objective settings, are challenging to optimize because their acquisition values vanish numerically in many regions. This difficulty generally increases as the number of observations, dimensionality of the search space, or the number of constraints grow, resulting in performance that is inconsistent across the literature and most often sub-optimal. Herein, we propose LogEI, a new family of acquisition functions whose members either have identical or approximately equal optima as their canonical counterparts, but are substantially easier to optimize numerically. We demonstrate that numerical pathologies manifest themselves in “classic” analytic EI, Expected Hypervolume Improvement (EHVI), as well as their constrained, noisy, and parallel variants, and propose corresponding reformulations that remedy these pathologies. Our empirical results show that members of the LogEI family of acquisition functions substantially improve on the optimization performance of their canonical counterparts and surprisingly, are on par with or exceed the performance of recent state-of-the-art acquisition functions, highlighting the understated role of numerical optimization in the literature. Name Change Policy × Requests for name changes in the electronic proceedings will be accepted with no questions asked.  However name changes may cause bibliographic tracking issues.  Authors are asked to consider this carefully and discuss it with their co-authors prior to requesting a name change in the electronic proceedings. Use the \"Report an Issue\" link to request a name change. Report an Issue | Name Change Policy Do not remove: This comment is monitored to verify that the site is working properly"
+  },
+  "R23": {
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/4086fe59dc3584708468fba0e459f6a7-Abstract-Conference.html",
+    "meta": {
+      "citation_title": [
+        "Joint Entropy Search for Multi-Objective Bayesian Optimization"
+      ],
+      "citation_author": [
+        "Tu, Ben",
+        "Gandy, Axel",
+        "Kantas, Nikolas",
+        "Shafei, Behrang"
+      ],
+      "citation_journal_title": [
+        "Advances in Neural Information Processing Systems"
+      ],
+      "citation_volume": [
+        "35"
+      ],
+      "citation_doi": [
+        "10.52202/068431-0721"
+      ],
+      "citation_firstpage": [
+        "9922"
+      ],
+      "citation_lastpage": [
+        "9938"
+      ],
+      "citation_pdf_url": [
+        "https://proceedings.neurips.cc/paper_files/paper/2022/file/4086fe59dc3584708468fba0e459f6a7-Paper-Conference.pdf"
+      ],
+      "citation_publication_date": [
+        "2022-12-06"
+      ]
+    },
+    "text": "Joint Entropy Search for Multi-Objective Bayesian Optimization NeurIPS Proceedings Search Joint Entropy Search for Multi-Objective Bayesian Optimization Ben Tu, Axel Gandy, Nikolas Kantas, Behrang Shafei Advances in Neural Information Processing Systems 35  (NeurIPS 2022) Main Conference Track DOI: 10.52202/068431-0721 Bibtex Paper Supplemental Abstract Many real-world problems can be phrased as a multi-objective optimization problem, where the goal is to identify the best set of compromises between the competing objectives. Multi-objective Bayesian optimization (BO) is a sample efficient strategy that can be deployed to solve these vector-valued optimization problems where access is limited to a number of noisy objective function evaluations. In this paper, we propose a novel information-theoretic acquisition function for BO called Joint Entropy Search (JES), which considers the joint information gain for the optimal set of inputs and outputs. We present several analytical approximations to the JES acquisition function and also introduce an extension to the batch setting. We showcase the effectiveness of this new approach on a range of synthetic and real-world problems in terms of the hypervolume and its weighted variants. Name Change Policy × Requests for name changes in the electronic proceedings will be accepted with no questions asked.  However name changes may cause bibliographic tracking issues.  Authors are asked to consider this carefully and discuss it with their co-authors prior to requesting a name change in the electronic proceedings. Use the \"Report an Issue\" link to request a name change. Report an Issue | Name Change Policy Do not remove: This comment is monitored to verify that the site is working properly"
+  },
+  "R25": {
+    "error": ""
+  },
+  "EnergyDual2025": {
+    "url": "https://api.elsevier.com/content/article/PII:S0360544225036163?httpAccept=text/xml",
+    "abstract": "",
+    "text": "https://api.elsevier.com/content/article/pii/S0360544225036163 doi:10.1016/j.energy.2025.137974 1-s2.0-S0360544225036163 10.1016/j.energy.2025.137974 S0360-5442(25)03616-3 A dual-objective data-driven framework combining Bayesian optimization and improved differential evolution for rapid and accurate parameter identification of lithium-ion battery P2D models Energy Journal 03605442 2025-10-30 30 October 2025 0 false false"
+  },
+  "EnergyCoupled2025": {
+    "url": "https://api.elsevier.com/content/article/PII:S0360544224038982?httpAccept=text/xml",
+    "abstract": "",
+    "text": "https://api.elsevier.com/content/article/pii/S0360544224038982 doi:10.1016/j.energy.2024.134120 1-s2.0-S0360544224038982 10.1016/j.energy.2024.134120 S0360-5442(24)03898-2 Multi-physics coupling model parameter identification of lithium-ion battery based on data driven method and genetic algorithm Energy Journal 03605442 2025-01-01 1 January 2025 0 false false"
+  },
+  "EnergyCalibration2025": {
+    "url": "https://api.elsevier.com/content/article/PII:S0360544225043592?httpAccept=text/xml",
+    "abstract": "",
+    "text": "https://api.elsevier.com/content/article/pii/S0360544225043592 doi:10.1016/j.energy.2025.138717 1-s2.0-S0360544225043592 10.1016/j.energy.2025.138717 S0360-5442(25)04359-2 Calibration of electrochemical, thermal, and aging parameters for a physics-based lithium-ion battery model assisted by a data driven approach Energy Journal 03605442 2025-11-30 30 November 2025 0 false false"
+  },
+  "EnergyHierarchical2026": {
+    "url": "https://api.elsevier.com/content/article/PII:S0360544226015276?httpAccept=text/xml",
+    "abstract": "",
+    "text": "https://api.elsevier.com/content/article/pii/S0360544226015276 doi:10.1016/j.energy.2026.141421 1-s2.0-S0360544226015276 10.1016/j.energy.2026.141421 S0360-5442(26)01527-6 Hierarchically identifying 31 electrochemical model parameters only via battery single dynamic current profiles Energy Journal 03605442 2026-09-01 1 September 2026 0 false false"
+  },
+  "Metaheuristics2024": {
+    "url": "https://api.elsevier.com/content/article/PII:S0306261924008201?httpAccept=text/xml",
+    "abstract": "",
+    "text": "https://api.elsevier.com/content/article/pii/S0306261924008201 doi:10.1016/j.apenergy.2024.123437 1-s2.0-S0306261924008201 10.1016/j.apenergy.2024.123437 S0306-2619(24)00820-1 Comparative study on parameter identification of an electrochemical model for lithium-ion batteries via meta-heuristic methods Applied Energy Journal 03062619 2024-08-01 1 August 2024 0 false false"
+  },
+  "PhysicalIdentification2025": {
+    "url": "https://api.elsevier.com/content/article/PII:S2405829725003447?httpAccept=text/xml",
+    "abstract": "",
+    "text": "https://api.elsevier.com/content/article/pii/S2405829725003447 doi:10.1016/j.ensm.2025.104346 1-s2.0-S2405829725003447 10.1016/j.ensm.2025.104346 S2405-8297(25)00344-7 Non-destructive and rapid parameter identification of a simplified electrochemical model for lithium-ion batteries via multi-step and physical-informed methods Energy Storage Materials Journal 24058297 2025-06-30 June 2025 0 false false"
+  },
+  "R7": {
+    "query": "Generative Parameter Identification of Electrochemical Model of Lithium-Ion Batteries via Response-Guided Distribution Learning",
+    "url": "https://api.crossref.org/works?query.title=Generative+Parameter+Identification+of+Electrochemical+Model+of+Lithium-Ion+Batteries+via+Response-Guided+Distribution+Learning&rows=3",
+    "matches": [
+      {
+        "title": [
+          "Bayesian parameter identification in electrochemical model for lithium-ion batteries"
+        ],
+        "DOI": "10.1016/j.est.2023.108129",
+        "score": 43.52664,
+        "container-title": [
+          "Journal of Energy Storage"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2023,
+              11
+            ]
+          ]
+        }
+      },
+      {
+        "title": [
+          "Electrochemical model-based state estimation and parameter identification for lithium-ion batteries"
+        ],
+        "DOI": "10.14711/thesis-991012818269803412",
+        "score": 40.257984,
+        "container-title": null,
+        "published": null
+      },
+      {
+        "title": [
+          "Electrochemical model parameter identification for lithium-ion batteries via simultaneous charging-voltage and dynamic-impedance measurements"
+        ],
+        "DOI": "10.1016/j.electacta.2026.149016",
+        "score": 39.49927,
+        "container-title": [
+          "Electrochimica Acta"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2026,
+              8
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "R16": {
+    "query": "Battery Fast-Charging Protocol Design via Large Language Model-Informed Multiobjective Bayesian Optimization",
+    "url": "https://api.crossref.org/works?query.title=Battery+Fast-Charging+Protocol+Design+via+Large+Language+Model-Informed+Multiobjective+Bayesian+Optimization&rows=3",
+    "matches": [
+      {
+        "title": [
+          "Learning Model Predictive Control Parameters via Bayesian Optimization for Battery Fast Charging"
+        ],
+        "DOI": "10.1016/j.ifacol.2024.08.426",
+        "score": 41.311836,
+        "container-title": [
+          "IFAC-PapersOnLine"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2024
+            ]
+          ]
+        }
+      },
+      {
+        "title": [
+          "Experience-Informed Multiobjective Optimization for Fast Charging Design of Lithium-Ion Batteries"
+        ],
+        "DOI": "10.1109/tase.2026.3716925",
+        "score": 39.614285,
+        "container-title": [
+          "IEEE Transactions on Automation Science and Engineering"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2026
+            ]
+          ]
+        }
+      },
+      {
+        "title": [
+          "Fast charging design for Lithium-ion batteries via Bayesian optimization"
+        ],
+        "DOI": "10.1016/j.apenergy.2021.118244",
+        "score": 37.692375,
+        "container-title": [
+          "Applied Energy"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2022,
+              2
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}
