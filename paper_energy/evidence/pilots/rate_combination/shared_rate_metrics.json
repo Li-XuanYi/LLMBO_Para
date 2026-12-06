@@ -1,0 +1,190 @@
+{
+  "evaluation_rates": [
+    "0.5C",
+    "1C"
+  ],
+  "selection_rule": "Each arm retains its own-fit symmetric compromise representative",
+  "additional_API_calls": 0,
+  "additional_DFN_calls": 0,
+  "checks": {
+    "r2": {
+      "counts": {
+        "DFN": 480,
+        "API": 110
+      },
+      "elapsed_s": 1605.7542809059378,
+      "paired_contexts_verified": true,
+      "phase_timings": {
+        "r2-numeric": {
+          "elapsed_s": 69.93462161393836,
+          "counts": {
+            "DFN": 32,
+            "API": 0
+          }
+        },
+        "r2-llm_v3": {
+          "elapsed_s": 73.89884876902215,
+          "counts": {
+            "DFN": 32,
+            "API": 1
+          }
+        },
+        "r2-A00": {
+          "elapsed_s": 223.23830638988875,
+          "counts": {
+            "DFN": 100,
+            "API": 0
+          }
+        },
+        "r2-A10": {
+          "elapsed_s": 229.02919065905735,
+          "counts": {
+            "DFN": 100,
+            "API": 0
+          }
+        },
+        "r2-A01": {
+          "elapsed_s": 425.98463588999584,
+          "counts": {
+            "DFN": 100,
+            "API": 50
+          }
+        },
+        "r2-A11": {
+          "elapsed_s": 520.6257696419489,
+          "counts": {
+            "DFN": 100,
+            "API": 50
+          }
+        }
+      }
+    },
+    "r3": {
+      "counts": {
+        "DFN": 753,
+        "API": 121
+      },
+      "elapsed_s": 2242.293636249844,
+      "paired_contexts_verified": true,
+      "phase_timings": {
+        "r3-numeric": {
+          "elapsed_s": 101.83886434184387,
+          "counts": {
+            "DFN": 48,
+            "API": 0
+          }
+        },
+        "r3-llm_v3": {
+          "elapsed_s": 105.34607595810667,
+          "counts": {
+            "DFN": 48,
+            "API": 1
+          }
+        },
+        "r3-A00": {
+          "elapsed_s": 331.95154636190273,
+          "counts": {
+            "DFN": 150,
+            "API": 0
+          }
+        },
+        "r3-A10": {
+          "elapsed_s": 330.44834534311667,
+          "counts": {
+            "DFN": 150,
+            "API": 0
+          }
+        },
+        "r3-A01": {
+          "elapsed_s": 584.6003595299553,
+          "counts": {
+            "DFN": 150,
+            "API": 50
+          }
+        },
+        "r3-A11": {
+          "elapsed_s": 591.0347277480178,
+          "counts": {
+            "DFN": 150,
+            "API": 50
+          }
+        }
+      }
+    },
+    "same_numeric_pool_parameters_across_rate_sets": true
+  },
+  "results": [
+    {
+      "fit_rates": "0.5C+1C",
+      "method": "A00",
+      "common_voltage_RMSE_mV": 2.016831019706498,
+      "common_temperature_RMSE_K": 0.025682899092281053,
+      "common_HV_ref_100mV_1K": 0.97295617667464,
+      "representative_id": "mo-3b035486feb8db28d4114fec693d2476",
+      "valid_archived_candidates": 66
+    },
+    {
+      "fit_rates": "0.5C+1C",
+      "method": "A10",
+      "common_voltage_RMSE_mV": 0.9950167007980437,
+      "common_temperature_RMSE_K": 0.02546594953891039,
+      "common_HV_ref_100mV_1K": 0.9796391672454122,
+      "representative_id": "mo-af2add975605401e8be32eb4a3733c4c",
+      "valid_archived_candidates": 66
+    },
+    {
+      "fit_rates": "0.5C+1C",
+      "method": "A01",
+      "common_voltage_RMSE_mV": 2.016831019706498,
+      "common_temperature_RMSE_K": 0.025682899092281053,
+      "common_HV_ref_100mV_1K": 0.9849162599804666,
+      "representative_id": "mo-3b035486feb8db28d4114fec693d2476",
+      "valid_archived_candidates": 66
+    },
+    {
+      "fit_rates": "0.5C+1C",
+      "method": "A11",
+      "common_voltage_RMSE_mV": 1.1738656760173185,
+      "common_temperature_RMSE_K": 0.008529736383401884,
+      "common_HV_ref_100mV_1K": 0.9859527029712924,
+      "representative_id": "mo-557a946df950744918c732260d32783f",
+      "valid_archived_candidates": 66
+    },
+    {
+      "fit_rates": "0.5C+1C+2C",
+      "method": "A00",
+      "common_voltage_RMSE_mV": 1.8449855349274542,
+      "common_temperature_RMSE_K": 0.037825056230204296,
+      "common_HV_ref_100mV_1K": 0.9848300787740714,
+      "representative_id": "mo-413370177cb61cf552d41bcea1a89362",
+      "valid_archived_candidates": 66
+    },
+    {
+      "fit_rates": "0.5C+1C+2C",
+      "method": "A10",
+      "common_voltage_RMSE_mV": 1.416685553863138,
+      "common_temperature_RMSE_K": 0.00774629170164584,
+      "common_HV_ref_100mV_1K": 0.9789367663191342,
+      "representative_id": "mo-c5122a5b57ab4aeb9216777e5d267b45",
+      "valid_archived_candidates": 66
+    },
+    {
+      "fit_rates": "0.5C+1C+2C",
+      "method": "A01",
+      "common_voltage_RMSE_mV": 3.4943266199649194,
+      "common_temperature_RMSE_K": 0.06962244955463702,
+      "common_HV_ref_100mV_1K": 0.9823811724395491,
+      "representative_id": "mo-607c6e5f90af1c69f58e15fb1554f7a3",
+      "valid_archived_candidates": 66
+    },
+    {
+      "fit_rates": "0.5C+1C+2C",
+      "method": "A11",
+      "common_voltage_RMSE_mV": 3.051403157075007,
+      "common_temperature_RMSE_K": 0.011422047032288421,
+      "common_HV_ref_100mV_1K": 0.9831250044893716,
+      "representative_id": "mo-8ce4a2463117ca3980274d063b0c4503",
+      "valid_archived_candidates": 66
+    }
+  ]
+}

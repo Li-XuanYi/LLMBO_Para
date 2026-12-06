@@ -1,0 +1,21 @@
+﻿batch,seed,arm,provider,request_attempts,responses,valid_actions,tilt_applied,selection_changed,request_failures,fallback_counts
+github,872104,A01,OpenCode,50,50,50,50,11,0,{}
+github,872104,A11,OpenCode,50,50,50,50,15,0,{}
+github,195447,A01,OpenCode,50,50,50,50,11,0,{}
+github,195447,A11,OpenCode,50,50,50,50,9,0,{}
+github,221402,A01,OpenCode,50,50,50,50,9,0,{}
+github,221402,A11,OpenCode,50,50,50,50,10,0,{}
+github,513225,A01,OpenCode,50,50,50,50,10,0,{}
+github,513225,A11,OpenCode,50,48,48,48,7,2,"{""no_response"": 2}"
+github,162634,A01,OpenCode,50,26,26,26,7,24,"{""no_response"": 24}"
+github,162634,A11,OpenCode,50,50,50,50,15,0,{}
+reproduction,872104,A01,YYT,50,36,36,36,10,14,"{""no_response"": 14}"
+reproduction,872104,A11,YYT,50,47,47,47,11,3,"{""no_response"": 3}"
+reproduction,195447,A01,YYT,50,35,35,35,10,15,"{""no_response"": 15}"
+reproduction,195447,A11,YYT,50,47,47,47,15,3,"{""no_response"": 3}"
+reproduction,221402,A01,YYT,50,46,46,46,7,4,"{""no_response"": 4}"
+reproduction,221402,A11,YYT,50,35,35,35,11,15,"{""no_response"": 15}"
+reproduction,513225,A01,Sidrune,50,50,50,50,11,0,{}
+reproduction,513225,A11,Sidrune,50,50,50,50,13,0,{}
+reproduction,162634,A01,Sidrune,50,50,50,50,10,0,{}
+reproduction,162634,A11,Sidrune,50,50,50,50,9,0,{}

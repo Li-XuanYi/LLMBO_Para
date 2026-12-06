@@ -1,0 +1,30 @@
+\appendix
+\section{LLM Prompt Templates}\label{app:prompts}
+
+The following listings reproduce the static prompts used for initial candidate generation and weight-conditioned regional guidance. Runtime context, including parameter bounds, objective weights, evaluated observations, Pareto information, and residual summaries, is supplied separately and is not part of these prompt templates.
+
+\subsection{LLM Prompt for Initial Candidate Generation}\label{app:warmstart-prompt}
+\lstinputlisting[
+  basicstyle=\ttfamily\scriptsize,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  frame=single,
+  xleftmargin=0.5em,
+  xrightmargin=0.5em
+]{evidence/method_snapshot/frozen_f1101/src/llmbo_para/prompts/warm_start_electrothermal.txt}
+
+\subsection{LLM Prompt for Weight-Conditioned Regional Guidance}\label{app:regional-prompt}
+\lstinputlisting[
+  basicstyle=\ttfamily\scriptsize,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  frame=single,
+  xleftmargin=0.5em,
+  xrightmargin=0.5em
+]{evidence/method_snapshot/frozen_f1101/src/llmbo_para/prompts/region_preference_lgbo_v2_electrothermal.txt}

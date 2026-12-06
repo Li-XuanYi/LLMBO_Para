@@ -1,0 +1,430 @@
+{
+  "scope": "Each rate set on its own fitted rates; no extra or standalone 2C evaluation",
+  "region": "GitHub f1101 native lgbo_v2; no external gate",
+  "HV_scope": "nondominated set from complete evaluated initialization and sequential candidates",
+  "HV_dimensionless": true,
+  "results": [
+    {
+      "fit_rates": "0.5C+1C",
+      "method": "A00",
+      "rounds": 50,
+      "voltage_RMSE_mV": 2.016831019706498,
+      "temperature_RMSE_K": 0.025682899092281053,
+      "HV_ref_100mV_1K": 0.97295617667464,
+      "HV_ref_1000mV_10K": 0.9974785547653461,
+      "failed_candidates": 0,
+      "representative_id": "mo-3b035486feb8db28d4114fec693d2476",
+      "warm_LLM_selected": 0,
+      "region_requests": 0,
+      "region_valid": 0,
+      "region_changed": 0,
+      "supplier_origin": "original",
+      "new_provider_invalid": null
+    },
+    {
+      "fit_rates": "0.5C+1C",
+      "method": "A10",
+      "rounds": 50,
+      "voltage_RMSE_mV": 0.9950167007980437,
+      "temperature_RMSE_K": 0.02546594953891039,
+      "HV_ref_100mV_1K": 0.9796391672454122,
+      "HV_ref_1000mV_10K": 0.9980012214385388,
+      "failed_candidates": 0,
+      "representative_id": "mo-af2add975605401e8be32eb4a3733c4c",
+      "warm_LLM_selected": 8,
+      "region_requests": 0,
+      "region_valid": 0,
+      "region_changed": 0,
+      "supplier_origin": "original",
+      "new_provider_invalid": null
+    },
+    {
+      "fit_rates": "0.5C+1C",
+      "method": "A01",
+      "rounds": 50,
+      "voltage_RMSE_mV": 2.016831019706498,
+      "temperature_RMSE_K": 0.025682899092281053,
+      "HV_ref_100mV_1K": 0.9849162599804666,
+      "HV_ref_1000mV_10K": 0.998585312443868,
+      "failed_candidates": 0,
+      "representative_id": "mo-3b035486feb8db28d4114fec693d2476",
+      "warm_LLM_selected": 0,
+      "region_requests": 50,
+      "region_valid": 50,
+      "region_changed": 12,
+      "supplier_origin": "original",
+      "new_provider_invalid": null
+    },
+    {
+      "fit_rates": "0.5C+1C",
+      "method": "A11",
+      "rounds": 50,
+      "voltage_RMSE_mV": 1.1738656760173185,
+      "temperature_RMSE_K": 0.008529736383401884,
+      "HV_ref_100mV_1K": 0.9859527029712924,
+      "HV_ref_1000mV_10K": 0.9986514532452527,
+      "failed_candidates": 0,
+      "representative_id": "mo-557a946df950744918c732260d32783f",
+      "warm_LLM_selected": 8,
+      "region_requests": 50,
+      "region_valid": 48,
+      "region_changed": 10,
+      "supplier_origin": "relaxed_provider_continuation",
+      "new_provider_invalid": 2
+    },
+    {
+      "fit_rates": "0.5C+1C+2C",
+      "method": "A00",
+      "rounds": 50,
+      "voltage_RMSE_mV": 2.8934040187566246,
+      "temperature_RMSE_K": 0.03851913394315301,
+      "HV_ref_100mV_1K": 0.9790230457006558,
+      "HV_ref_1000mV_10K": 0.9982549071213587,
+      "failed_candidates": 0,
+      "representative_id": "mo-413370177cb61cf552d41bcea1a89362",
+      "warm_LLM_selected": 0,
+      "region_requests": 0,
+      "region_valid": 0,
+      "region_changed": 0,
+      "supplier_origin": "original",
+      "new_provider_invalid": null
+    },
+    {
+      "fit_rates": "0.5C+1C+2C",
+      "method": "A10",
+      "rounds": 50,
+      "voltage_RMSE_mV": 1.5676159926144835,
+      "temperature_RMSE_K": 0.024379262201672424,
+      "HV_ref_100mV_1K": 0.9624242048094379,
+      "HV_ref_1000mV_10K": 0.9962260816367474,
+      "failed_candidates": 0,
+      "representative_id": "mo-c5122a5b57ab4aeb9216777e5d267b45",
+      "warm_LLM_selected": 8,
+      "region_requests": 0,
+      "region_valid": 0,
+      "region_changed": 0,
+      "supplier_origin": "original",
+      "new_provider_invalid": null
+    },
+    {
+      "fit_rates": "0.5C+1C+2C",
+      "method": "A01",
+      "rounds": 50,
+      "voltage_RMSE_mV": 3.654194666094708,
+      "temperature_RMSE_K": 0.05082048178796711,
+      "HV_ref_100mV_1K": 0.965458566424681,
+      "HV_ref_1000mV_10K": 0.9971919651164922,
+      "failed_candidates": 0,
+      "representative_id": "mo-607c6e5f90af1c69f58e15fb1554f7a3",
+      "warm_LLM_selected": 0,
+      "region_requests": 50,
+      "region_valid": 49,
+      "region_changed": 13,
+      "supplier_origin": "relaxed_provider_continuation",
+      "new_provider_invalid": 1
+    },
+    {
+      "fit_rates": "0.5C+1C+2C",
+      "method": "A11",
+      "rounds": 50,
+      "voltage_RMSE_mV": 2.7618704780034857,
+      "temperature_RMSE_K": 0.028689223443715595,
+      "HV_ref_100mV_1K": 0.9769753045733921,
+      "HV_ref_1000mV_10K": 0.9977353043826435,
+      "failed_candidates": 0,
+      "representative_id": "mo-8ce4a2463117ca3980274d063b0c4503",
+      "warm_LLM_selected": 8,
+      "region_requests": 50,
+      "region_valid": 50,
+      "region_changed": 12,
+      "supplier_origin": "relaxed_provider_continuation",
+      "new_provider_invalid": 0
+    }
+  ],
+  "checks": {
+    "r2": {
+      "counts": {
+        "DFN": 480,
+        "API": 110
+      },
+      "elapsed_s": 1605.7542809059378,
+      "paired_contexts_verified": true,
+      "phase_timings": {
+        "r2-numeric": {
+          "elapsed_s": 69.93462161393836,
+          "counts": {
+            "DFN": 32,
+            "API": 0
+          }
+        },
+        "r2-llm_v3": {
+          "elapsed_s": 73.89884876902215,
+          "counts": {
+            "DFN": 32,
+            "API": 1
+          }
+        },
+        "r2-A00": {
+          "elapsed_s": 223.23830638988875,
+          "counts": {
+            "DFN": 100,
+            "API": 0
+          }
+        },
+        "r2-A10": {
+          "elapsed_s": 229.02919065905735,
+          "counts": {
+            "DFN": 100,
+            "API": 0
+          }
+        },
+        "r2-A01": {
+          "elapsed_s": 425.98463588999584,
+          "counts": {
+            "DFN": 100,
+            "API": 50
+          }
+        },
+        "r2-A11": {
+          "elapsed_s": 520.6257696419489,
+          "counts": {
+            "DFN": 100,
+            "API": 50
+          }
+        }
+      }
+    },
+    "r3": {
+      "counts": {
+        "DFN": 753,
+        "API": 121
+      },
+      "elapsed_s": 2242.293636249844,
+      "paired_contexts_verified": true,
+      "phase_timings": {
+        "r3-numeric": {
+          "elapsed_s": 101.83886434184387,
+          "counts": {
+            "DFN": 48,
+            "API": 0
+          }
+        },
+        "r3-llm_v3": {
+          "elapsed_s": 105.34607595810667,
+          "counts": {
+            "DFN": 48,
+            "API": 1
+          }
+        },
+        "r3-A00": {
+          "elapsed_s": 331.95154636190273,
+          "counts": {
+            "DFN": 150,
+            "API": 0
+          }
+        },
+        "r3-A10": {
+          "elapsed_s": 330.44834534311667,
+          "counts": {
+            "DFN": 150,
+            "API": 0
+          }
+        },
+        "r3-A01": {
+          "elapsed_s": 584.6003595299553,
+          "counts": {
+            "DFN": 150,
+            "API": 50
+          }
+        },
+        "r3-A11": {
+          "elapsed_s": 591.0347277480178,
+          "counts": {
+            "DFN": 150,
+            "API": 50
+          }
+        }
+      }
+    },
+    "same_numeric_pool_parameters_across_rate_sets": true
+  },
+  "supplier_details": {
+    "r2-A00": {
+      "origin": {
+        "origin": "original",
+        "run_directory": "/home/wang/kitty/LLMBO_Para/runs/original-region-rates-20261119-s872104/r2/r2-A00/20261119T013611Z_dc18fb512ab4_d83f8273"
+      },
+      "configured_model": "deepseek-v4-1-flash",
+      "API_timeout_s": 120.0,
+      "region_validity": null,
+      "reported_models": []
+    },
+    "r2-A10": {
+      "origin": {
+        "origin": "original",
+        "run_directory": "/home/wang/kitty/LLMBO_Para/runs/original-region-rates-20261119-s872104/r2/r2-A10/20261119T013955Z_32df389429b3_1f4c4021"
+      },
+      "configured_model": "deepseek-v4-1-flash",
+      "API_timeout_s": 120.0,
+      "region_validity": null,
+      "reported_models": []
+    },
+    "r2-A01": {
+      "origin": {
+        "origin": "original",
+        "run_directory": "/home/wang/kitty/LLMBO_Para/runs/original-region-rates-20261119-s872104/r2/r2-A01/20261119T014344Z_c3cfdd706578_2d2a3e15"
+      },
+      "configured_model": "deepseek-v4-1-flash",
+      "API_timeout_s": 120.0,
+      "region_validity": null,
+      "reported_models": [
+        "deepseek-v4-1-flash"
+      ]
+    },
+    "r2-A11": {
+      "origin": {
+        "origin": "relaxed_provider_continuation",
+        "endpoint": "https://newapi.xinghengcode.shop/v1/chat/completions",
+        "model": "deepseek-v4.1-flash",
+        "run_directory": "/home/wang/kitty/LLMBO_Para/runs/original-region-rates-relaxed-v2-20261119-s872104/r2/r2-A11/20261119T095827Z_697bd853efa5_68a7f7bd"
+      },
+      "configured_model": "deepseek-v4.1-flash",
+      "API_timeout_s": 180.0,
+      "region_validity": {
+        "request_count": 50,
+        "cumulative_invalid": 2,
+        "stop_at_cumulative_invalid": 6,
+        "timeout_s": 180,
+        "latest_invalid": false,
+        "latest_reason": "response_received"
+      },
+      "reported_models": [
+        "deepseek-v4.1-flash"
+      ]
+    },
+    "r3-A00": {
+      "origin": {
+        "origin": "original",
+        "run_directory": "/home/wang/kitty/LLMBO_Para/runs/original-region-rates-20261119-s872104/r3/r3-A00/20261119T013715Z_d563bf7e680e_f32da81f"
+      },
+      "configured_model": "deepseek-v4-1-flash",
+      "API_timeout_s": 120.0,
+      "region_validity": null,
+      "reported_models": []
+    },
+    "r3-A10": {
+      "origin": {
+        "origin": "original",
+        "run_directory": "/home/wang/kitty/LLMBO_Para/runs/original-region-rates-20261119-s872104/r3/r3-A10/20261119T014247Z_529039305269_3470dea0"
+      },
+      "configured_model": "deepseek-v4-1-flash",
+      "API_timeout_s": 120.0,
+      "region_validity": null,
+      "reported_models": []
+    },
+    "r3-A01": {
+      "origin": {
+        "origin": "relaxed_provider_continuation",
+        "endpoint": "https://newapi.xinghengcode.shop/v1/chat/completions",
+        "model": "deepseek-v4.1-flash",
+        "run_directory": "/home/wang/kitty/LLMBO_Para/runs/original-region-rates-relaxed-v2-20261119-s872104/r3/r3-A01/20261119T100708Z_b0cbb968ed46_75ffe432"
+      },
+      "configured_model": "deepseek-v4.1-flash",
+      "API_timeout_s": 180.0,
+      "region_validity": {
+        "request_count": 50,
+        "cumulative_invalid": 1,
+        "stop_at_cumulative_invalid": 6,
+        "timeout_s": 180,
+        "latest_invalid": false,
+        "latest_reason": "response_received"
+      },
+      "reported_models": [
+        "deepseek-v4.1-flash"
+      ]
+    },
+    "r3-A11": {
+      "origin": {
+        "origin": "relaxed_provider_continuation",
+        "endpoint": "https://newapi.xinghengcode.shop/v1/chat/completions",
+        "model": "deepseek-v4.1-flash",
+        "run_directory": "/home/wang/kitty/LLMBO_Para/runs/original-region-rates-relaxed-v2-20261119-s872104/r3/r3-A11/20261119T101652Z_95da9b582575_89467294"
+      },
+      "configured_model": "deepseek-v4.1-flash",
+      "API_timeout_s": 180.0,
+      "region_validity": {
+        "request_count": 50,
+        "cumulative_invalid": 0,
+        "stop_at_cumulative_invalid": 6,
+        "timeout_s": 180,
+        "latest_invalid": false,
+        "latest_reason": "response_received"
+      },
+      "reported_models": [
+        "deepseek-v4.1-flash"
+      ]
+    }
+  },
+  "continuation_settings": {
+    "created_utc": "2026-11-19T09:58:07.194508+00:00",
+    "previous_root": "/home/wang/kitty/LLMBO_Para/runs/original-region-rates-20261119-s872104",
+    "previous_protocol_sha256": "f64f036cc729f721f9baf41ec67638ab8faeecae872642c7ee9f0a4224de9ccd",
+    "previous_result_hashes": {
+      "r2": "a3c0828e77fd9e3463703935858b4de285d54d541547e552135cd0232e19b47d",
+      "r3": "0887193cc40f91587572c327b2250a01482dcf6fc7e563654731210dbfa57acc"
+    },
+    "runner_sha256": "046b9c831081a0f7c8f6f61bbbf1fbdfcfe03e3444ef4113efc0678394f9fb06",
+    "activation_sha256": "df03815eb5a0c1f86de0b278ec103371b4afdad17ad8abc27d5b64a784c6dc5a",
+    "endpoint": "https://newapi.xinghengcode.shop/v1/chat/completions",
+    "model": "deepseek-v4.1-flash",
+    "phases": [
+      [
+        "r2",
+        "A11"
+      ],
+      [
+        "r3",
+        "A01"
+      ],
+      [
+        "r3",
+        "A11"
+      ]
+    ],
+    "API_cap": 150,
+    "DFN_cap": 400,
+    "new_warmstart_requests": 0,
+    "request_timeout_s": 180,
+    "phase_timeout_s": 10800,
+    "stop_at_cumulative_invalid_per_arm": 6,
+    "invalid_definition": "Timeout, HTTP/transport error, blank, unfinished or invalid JSON/binding; a valid none action or a valid region that leaves EI unchanged is not invalid",
+    "failure_action": "Stop batch immediately; preserve and invalidate the affected arm; no auto retry",
+    "region_policy": "Unchanged GitHub f1101 lgbo_v2 with one request each round",
+    "comparison_limitation": "Mixed provider continuation with original signed numeric and LLM pools"
+  },
+  "new_batch_counts": {
+    "DFN": 400,
+    "API": 150
+  },
+  "activation": {
+    "host": "newapi.xinghengcode.shop",
+    "model": "deepseek-v4.1-flash",
+    "request_timeout_s": 180,
+    "stop_at_cumulative_invalid": 6,
+    "first_probe": "/home/wang/kitty/LLMBO_Para/evidence/provider-relaxed-20261119-1748.json",
+    "records": [
+      {
+        "task": "r3_real_region",
+        "attempt": 1,
+        "ok": true,
+        "HTTP": 200,
+        "elapsed_s": 5.863,
+        "valid_response": true,
+        "reported_model": "deepseek-v4.1-flash"
+      }
+    ],
+    "passed": true,
+    "credential_installed": true,
+    "credential_mode": "0o600"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "comparison_table_seeds": [
+    "993676",
+    "446704",
+    "245821"
+  ],
+  "comparison_distribution_seeds": [
+    "192583",
+    "211290",
+    "245821",
+    "328096",
+    "446704",
+    "644353",
+    "673607",
+    "711237",
+    "713332",
+    "845958",
+    "853734",
+    "993676"
+  ],
+  "comparison_curve_seeds": [
+    "245821",
+    "446704",
+    "673607",
+    "993676"
+  ],
+  "comparison_cohort_rule": "12-run distribution; author-requested three-run table and previously selected four-run illustrative curve; not interchangeable statistics",
+  "comparison_curve_selection_source": "evidence/exp2/four_seed_curves/seed_screening_audit.csv",
+  "ablation_source": "evidence\\exp1\\source_values.csv",
+  "ablation_metrics": [
+    "final_hv",
+    "voltage_rmse_mV",
+    "temperature_rmse_K",
+    "igd_plus",
+    "voltage_mae_mV",
+    "temperature_mae_K"
+  ],
+  "llm_seeds": [
+    "446704",
+    "211290",
+    "713332"
+  ],
+  "llm_normalization": "unchanged original eight-route scale and mean profile",
+  "llm_radar_metrics": [
+    "HV_AUC_rounds_0_10",
+    "HV_at_198_DFN_calls",
+    "IGD_plus",
+    "representative_voltage_RMSE_mV",
+    "representative_temperature_RMSE_K"
+  ],
+  "llm_cost_source": "evidence\\exp3\\source_rows_A11.csv",
+  "llm_cost_rule": "sum of logged request seconds divided by 51 logical calls per run; includes retries",
+  "table_metrics": [
+    "final_hv",
+    "voltage_rmse_mV",
+    "temperature_rmse_K"
+  ],
+  "comparison_table": {
+    "BO": {
+      "final_hv": {
+        "mean": 0.9538456314635999,
+        "sd": 0.013107872536214602
+      },
+      "voltage_rmse_mV": {
+        "mean": 3.978651529532112,
+        "sd": 1.9354292235904547
+      },
+      "temperature_rmse_K": {
+        "mean": 0.0451808518474285,
+        "sd": 0.016010712718893778
+      }
+    },
+    "Full framework": {
+      "final_hv": {
+        "mean": 0.9877438725310409,
+        "sd": 0.004409415727025101
+      },
+      "voltage_rmse_mV": {
+        "mean": 2.6401733691750766,
+        "sd": 0.351066565185775
+      },
+      "temperature_rmse_K": {
+        "mean": 0.006306440756842301,
+        "sd": 0.0010619348940621093
+      }
+    },
+    "qLogEHVI": {
+      "final_hv": {
+        "mean": 0.9842544096037463,
+        "sd": 0.002946796767725734
+      },
+      "voltage_rmse_mV": {
+        "mean": 1.5913761860295417,
+        "sd": 0.40033534753017447
+      },
+      "temperature_rmse_K": {
+        "mean": 0.0160032589641308,
+        "sd": 0.003191306881369031
+      }
+    },
+    "JES-LB": {
+      "final_hv": {
+        "mean": 0.9761586130251381,
+        "sd": 0.005935592011745813
+      },
+      "voltage_rmse_mV": {
+        "mean": 2.4704065762335623,
+        "sd": 1.1401838159339988
+      },
+      "temperature_rmse_K": {
+        "mean": 0.024839106229091565,
+        "sd": 0.011489898881971406
+      }
+    },
+    "STAGE-BO": {
+      "final_hv": {
+        "mean": 0.9803799902798586,
+        "sd": 0.010658435745207112
+      },
+      "voltage_rmse_mV": {
+        "mean": 2.558052484078904,
+        "sd": 1.5818510957325251
+      },
+      "temperature_rmse_K": {
+        "mean": 0.02360050364241977,
+        "sd": 0.01673850060948577
+      }
+    },
+    "MOBO-OSD": {
+      "final_hv": {
+        "mean": 0.9799311866323165,
+        "sd": 0.008307849516040178
+      },
+      "voltage_rmse_mV": {
+        "mean": 1.435923144927801,
+        "sd": 0.545696975636075
+      },
+      "temperature_rmse_K": {
+        "mean": 0.0182039158464244,
+        "sd": 0.0033077372697151446
+      }
+    }
+  },
+  "source_sha256": {
+    "D:\\A\u79d1\u7814\u76f8\u5173\\\u53c2\u6570\u8bc6\u522b\\paper_energy\\evidence\\exp2\\comparison-final.csv": "c3484455900dd6a15d46ab78fa75318d0d6df690c5bab0abd701165807a9fd58",
+    "D:\\A\u79d1\u7814\u76f8\u5173\\\u53c2\u6570\u8bc6\u522b\\outputs\\experiment2_comparison_20261122\\server_convergence_20261204\\combined_12seed_convergence\\raw_hv_trajectories_12seeds.csv": "6087903e5858592a8dbeccb586105ac3148261ec5e8fbb3a0de23cb7ad1e197c",
+    "D:\\A\u79d1\u7814\u76f8\u5173\\\u53c2\u6570\u8bc6\u522b\\paper_energy\\evidence\\exp1\\source_values.csv": "6f23932bfe8e49be365c5ceaca5ca05762758cf52b6d22050eb37f3bb8e46a4a",
+    "D:\\A\u79d1\u7814\u76f8\u5173\\\u53c2\u6570\u8bc6\u522b\\paper_energy\\evidence\\exp3\\metric_summary.csv": "7b4d884b99db93f34a494000e4251d5f1abc033a4eed93c728168c8b189b4baa",
+    "D:\\A\u79d1\u7814\u76f8\u5173\\\u53c2\u6570\u8bc6\u522b\\paper_energy\\evidence\\exp3\\manifest.json": "b4b4b8dab2aec07e12f97649b230abcdf9f296bf7e25f384486f2833b5c41a5a",
+    "D:\\A\u79d1\u7814\u76f8\u5173\\\u53c2\u6570\u8bc6\u522b\\paper_energy\\evidence\\exp3\\source_rows_A11.csv": "8e9c4c7033db6c9107ebe9ed2db909ee025033dbf562e7bc284b4ea621e54987"
+  }
+}

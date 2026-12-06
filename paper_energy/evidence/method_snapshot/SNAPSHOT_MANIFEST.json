@@ -1,0 +1,3214 @@
+{
+  "snapshotType": "Commit-pinned source snapshot; not a Git clone or checkout",
+  "repository": "https://github.com/Li-XuanYi/LLMBO_Para",
+  "branch": "master",
+  "commit": "5f34851723b3d789df9ee20dd0b1ac8fcbd393ca",
+  "commitTimeUtc": "2026-11-11T06:39:14Z",
+  "commitSubject": "Fix template and record LLMBO experiment results",
+  "tree": "27d94963ef6b1487c94162d3bec4710e8159d596",
+  "includedFileCount": 533,
+  "includedBytes": 2329844188.0,
+  "excludedArchivePartCount": 0,
+  "excludedArchivePartBytes": 0,
+  "excludedArchiveParts": [],
+  "files": [
+    {
+      "path": ".gitattributes",
+      "mode": "100644",
+      "size": 42,
+      "gitBlobSha": "aab19563eca6391e2c19b78fecb2a1fafdccb737"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "size": 132,
+      "gitBlobSha": "ae610bfbb633c72c5fd42c59cbc894c903ce1339"
+    },
+    {
+      "path": "BO-Repair-Report.md",
+      "mode": "100644",
+      "size": 13197,
+      "gitBlobSha": "cbf78ca80f5e1f12ec8ba7092f0544d3602e9b8c"
+    },
+    {
+      "path": "DELIVERY.md",
+      "mode": "100644",
+      "size": 3491,
+      "gitBlobSha": "4c28919012c7c9acc87c28da097a2bff7e2dfd15"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "size": 16577,
+      "gitBlobSha": "9cefcdff9321501745d5b6b7d367b395ce98c5e7"
+    },
+    {
+      "path": "configs/21700-4gp-history-feasibility-fit320.json",
+      "mode": "100644",
+      "size": 4271,
+      "gitBlobSha": "49dec3c0560e86145c92bf6a22ea247bcf1b77ec"
+    },
+    {
+      "path": "configs/21700-4gp-history-feasibility.json",
+      "mode": "100644",
+      "size": 4259,
+      "gitBlobSha": "fac70c256c51160178954d7832722613790e93ef"
+    },
+    {
+      "path": "configs/21700-4gp-linear-completion.json",
+      "mode": "100644",
+      "size": 4312,
+      "gitBlobSha": "1d12ab9834e3a79d1990133fba53c93667b2233f"
+    },
+    {
+      "path": "configs/21700-feasible-ablation.json",
+      "mode": "100644",
+      "size": 4132,
+      "gitBlobSha": "eb8fc7aefab8582fa9b6e48cf0bbfd5a4556b147"
+    },
+    {
+      "path": "configs/21700-high-rate-repair-candidate.json",
+      "mode": "100644",
+      "size": 774,
+      "gitBlobSha": "3a02135e6a5706624885a9cc2290241575919335"
+    },
+    {
+      "path": "configs/21700-high-rate-repair.json",
+      "mode": "100644",
+      "size": 3669,
+      "gitBlobSha": "27acdb580f348a9e2c14850f05ef3dde48b30223"
+    },
+    {
+      "path": "configs/21700-local-gpt56sol-20261011.json",
+      "mode": "100644",
+      "size": 4134,
+      "gitBlobSha": "81468acb9a911acf42a503e1d3d04237ebb1e4b4"
+    },
+    {
+      "path": "configs/21700-local-qwen-20261011.json",
+      "mode": "100644",
+      "size": 4129,
+      "gitBlobSha": "a92fdc5697a4bbc780f4a84011689fd750a4640f"
+    },
+    {
+      "path": "configs/21700-reference-calibrated-pilot.json",
+      "mode": "100644",
+      "size": 3986,
+      "gitBlobSha": "1cc309e1d594cbb6195c4f7894711597639b05a5"
+    },
+    {
+      "path": "configs/21700-single-gp-informed.json",
+      "mode": "100644",
+      "size": 4696,
+      "gitBlobSha": "ec3cfaf69b1c7123c3ae886211d1da0526adceb3"
+    },
+    {
+      "path": "configs/agent-rejection-warmstart.json",
+      "mode": "100644",
+      "size": 371,
+      "gitBlobSha": "7d3c0952c753a6c027078078e04ee118260eeddb"
+    },
+    {
+      "path": "configs/agent-success-reference-warmstart.json",
+      "mode": "100644",
+      "size": 1006,
+      "gitBlobSha": "9bc068296dc32ffe75ef2ed25914bf01d4913623"
+    },
+    {
+      "path": "configs/bo-repair-21700.json",
+      "mode": "100644",
+      "size": 4232,
+      "gitBlobSha": "8b5fb831ed10f3f5c1ba8b54195ff2dddd675b5f"
+    },
+    {
+      "path": "configs/bo-repair-initial-points.json",
+      "mode": "100644",
+      "size": 2515,
+      "gitBlobSha": "531ee4ac8f3fce584c763ce29c36e000b0bcefdf"
+    },
+    {
+      "path": "configs/electrothermal-dfn-synthetic.json",
+      "mode": "100644",
+      "size": 9289,
+      "gitBlobSha": "6690cb6b06447f373f173e800ac0d68d39474887"
+    },
+    {
+      "path": "configs/electrothermal-lgbo-numerical-ablation-software.json",
+      "mode": "100644",
+      "size": 4472,
+      "gitBlobSha": "f10d92c4cfa8f75f9b463c71b64e999cafcd8932"
+    },
+    {
+      "path": "configs/electrothermal-opencode-software-template.json",
+      "mode": "100644",
+      "size": 4964,
+      "gitBlobSha": "c35cced886e988e3558504ef727ba70a1bae3ec0"
+    },
+    {
+      "path": "configs/electrothermal-research-template.json",
+      "mode": "100644",
+      "size": 6106,
+      "gitBlobSha": "b30fc8c41b9a32a565c957d57fec267adbe04b77"
+    },
+    {
+      "path": "configs/electrothermal-sub2api-action-software-template.json",
+      "mode": "100644",
+      "size": 5273,
+      "gitBlobSha": "9af87a7ae6f3cb716ead0d981f2a34cccef2bb46"
+    },
+    {
+      "path": "configs/electrothermal-sub2api-lgbo-software-template.json",
+      "mode": "100644",
+      "size": 5072,
+      "gitBlobSha": "02379a3db30b7751ca94e953f5f3f25e71b1c3d4"
+    },
+    {
+      "path": "configs/electrothermal-sub2api-lgbo-v2-software-template.json",
+      "mode": "100644",
+      "size": 4473,
+      "gitBlobSha": "b3dd4d9a8b2f2ffd8b9efaa328ff737dff01d4f3"
+    },
+    {
+      "path": "configs/electrothermal-sub2api-software-template.json",
+      "mode": "100644",
+      "size": 4952,
+      "gitBlobSha": "dbff393ad0de71411b02e3833f1afdde4e576ce8"
+    },
+    {
+      "path": "configs/electrothermal-sub2api-stream-software-template.json",
+      "mode": "100644",
+      "size": 4628,
+      "gitBlobSha": "23d1ef1b0362b3757e8acde24a05471003ad1b41"
+    },
+    {
+      "path": "configs/electrothermal-synthetic.json",
+      "mode": "100644",
+      "size": 4820,
+      "gitBlobSha": "db0c2fb7e299d0537d00bfb3fd30dcd5f3072b30"
+    },
+    {
+      "path": "configs/newapi-synthetic-smoke.json",
+      "mode": "100644",
+      "size": 2893,
+      "gitBlobSha": "9ba52366335dcd73290c13954496e7c9dca96b36"
+    },
+    {
+      "path": "configs/prompt-only-warmstart.json",
+      "mode": "100644",
+      "size": 201,
+      "gitBlobSha": "080148f86e10b9166d51fa6d461a4d6b5b9a5f07"
+    },
+    {
+      "path": "configs/research-template.json",
+      "mode": "100644",
+      "size": 3575,
+      "gitBlobSha": "a312b68b7dd77a68878e53873952dc3877f11365"
+    },
+    {
+      "path": "configs/single-gp-synthetic-smoke.json",
+      "mode": "100644",
+      "size": 3021,
+      "gitBlobSha": "049b0bfba7ab49492b8a4d87f21e3300d62fb31c"
+    },
+    {
+      "path": "data/metadata/6c796b3f08156229636b033d3e6ff036ad8ae143525e86c5de16983e5a1483a7/20261011T013203Z_user-clarification.json",
+      "mode": "100644",
+      "size": 724,
+      "gitBlobSha": "86b4c2d92757883f5c5c2f9f3a4d1866aa2f7417"
+    },
+    {
+      "path": "data/metadata/6c796b3f08156229636b033d3e6ff036ad8ae143525e86c5de16983e5a1483a7/20261011T021237Z_21700-reference-correction.json",
+      "mode": "100644",
+      "size": 561,
+      "gitBlobSha": "ab6342b81695cab8a8170ceb6c72dfcadba94684"
+    },
+    {
+      "path": "docs/4gp-screening-history.md",
+      "mode": "100644",
+      "size": 5652,
+      "gitBlobSha": "cc382465621511d89026348c75ab6c124bd12757"
+    },
+    {
+      "path": "docs/Method.md",
+      "mode": "100644",
+      "size": 25213,
+      "gitBlobSha": "f683c61bc7f80a551088b95386da247509c68b70"
+    },
+    {
+      "path": "docs/agent-rejection-warmstart.md",
+      "mode": "100644",
+      "size": 3214,
+      "gitBlobSha": "dd128e4726f0659a6408a6515c712f13549466f6"
+    },
+    {
+      "path": "docs/agent-success-reference-warmstart.md",
+      "mode": "100644",
+      "size": 2928,
+      "gitBlobSha": "cab98d6b7a510c3ccbe79e2be8e58c07e6d0c3d2"
+    },
+    {
+      "path": "docs/architecture.md",
+      "mode": "100644",
+      "size": 13015,
+      "gitBlobSha": "198e434d4b6409c33a93ce3294954948aa87f1d4"
+    },
+    {
+      "path": "docs/audits/21700-electrolyte-calibration-2026-10-11.md",
+      "mode": "100644",
+      "size": 11415,
+      "gitBlobSha": "445ac9dda570b7beaa0672c69bb028fd56537232"
+    },
+    {
+      "path": "docs/audits/21700-reference-alignment-2026-10-11.md",
+      "mode": "100644",
+      "size": 5943,
+      "gitBlobSha": "5b511ed72f5dd9ab1e008884f2ecdbcebd94ec4b"
+    },
+    {
+      "path": "docs/audits/2c-3c-repair-2026-10-13.md",
+      "mode": "100644",
+      "size": 10565,
+      "gitBlobSha": "1c81d89b611ae72ac3e5266c8bc3949cbac7b965"
+    },
+    {
+      "path": "docs/audits/4gp-history-feasibility-repair-2026-10-14.md",
+      "mode": "100644",
+      "size": 8543,
+      "gitBlobSha": "2a47c5e1f7a6cc983cec0268d57c409969a1fc72"
+    },
+    {
+      "path": "docs/audits/4gp-vs-single-gp-2026-10-14.md",
+      "mode": "100644",
+      "size": 6922,
+      "gitBlobSha": "7251a1217e8e35e7bd231e29f9ce720cae8d8773"
+    },
+    {
+      "path": "docs/audits/ablation-benchmark-design-2026-11-01.md",
+      "mode": "100644",
+      "size": 2683,
+      "gitBlobSha": "8249b19542a950a5f0d8b96d4554ff446ed99cd8"
+    },
+    {
+      "path": "docs/audits/ablation-zju-2026-10-11.md",
+      "mode": "100644",
+      "size": 8176,
+      "gitBlobSha": "a0cbd2e19ab567d01fcc5e55f4e3dbf0e8701f9c"
+    },
+    {
+      "path": "docs/audits/agent-rejection-feedback-2026-10-15.md",
+      "mode": "100644",
+      "size": 6342,
+      "gitBlobSha": "434ede3b5ec69c51aaa2f056d0e9266b87e2213e"
+    },
+    {
+      "path": "docs/audits/agent-success-reference-pilot-2026-10-15.md",
+      "mode": "100644",
+      "size": 6749,
+      "gitBlobSha": "66e42bc3349b746ba47a58b21c1cf72d80b69151"
+    },
+    {
+      "path": "docs/audits/api-connectivity-2026-10-11.md",
+      "mode": "100644",
+      "size": 3563,
+      "gitBlobSha": "b142081d829142c6f610a58170c13d12ac2db2f0"
+    },
+    {
+      "path": "docs/audits/api-transport-investigation-2026-10-24.md",
+      "mode": "100644",
+      "size": 5227,
+      "gitBlobSha": "7f6178dff97cd91103389627b89086481265acb1"
+    },
+    {
+      "path": "docs/audits/bo-vs-llmbo-25-2026-10-14.md",
+      "mode": "100644",
+      "size": 11798,
+      "gitBlobSha": "638e054b44ce131a9f86625451ee965cd167c099"
+    },
+    {
+      "path": "docs/audits/cutoff-design-attribution-2026-10-11.md",
+      "mode": "100644",
+      "size": 5589,
+      "gitBlobSha": "dee48769b5d186c3d01b570e828e67a5784c9ccf"
+    },
+    {
+      "path": "docs/audits/electrothermal-final-review-2026-10-18.md",
+      "mode": "100644",
+      "size": 5779,
+      "gitBlobSha": "f35446661975e6840b4aeb2ece65a097e1080c7e"
+    },
+    {
+      "path": "docs/audits/electrothermal-identification-design-review-2026-10-16.json",
+      "mode": "100644",
+      "size": 3320,
+      "gitBlobSha": "1c3881a2790cb9f1e1b7f8aadc8ed05e07487c07"
+    },
+    {
+      "path": "docs/audits/electrothermal-identification-design-review-2026-10-16.md",
+      "mode": "100644",
+      "size": 2170,
+      "gitBlobSha": "78b0baf3d045678c44540a15749debf462ea52e6"
+    },
+    {
+      "path": "docs/audits/electrothermal-identification-migration-2026-10-16.md",
+      "mode": "100644",
+      "size": 5573,
+      "gitBlobSha": "830f79f76f78527888f977e48420c03a44eb2822"
+    },
+    {
+      "path": "docs/audits/electrothermal-identification-preparation-2026-10-16.json",
+      "mode": "100644",
+      "size": 38424,
+      "gitBlobSha": "c93139a5f867c8a975069106270620ce1b992f46"
+    },
+    {
+      "path": "docs/audits/electrothermal-identification-preparation-2026-10-16.md",
+      "mode": "100644",
+      "size": 8967,
+      "gitBlobSha": "9dc0475219158d2c2d20177459104b8316bdb66c"
+    },
+    {
+      "path": "docs/audits/electrothermal-identification-scope-2026-10-16.md",
+      "mode": "100644",
+      "size": 6835,
+      "gitBlobSha": "86c201be49a3c9f481c45971bf78c226e168be73"
+    },
+    {
+      "path": "docs/audits/electrothermal-identification-source-manifest-2026-10-16.json",
+      "mode": "100644",
+      "size": 723856,
+      "gitBlobSha": "bacc1e8593ada4b78ec561f9b0892144fe40fe4b"
+    },
+    {
+      "path": "docs/audits/electrothermal-parego-vs-llmbo-mo-2026-10-18.md",
+      "mode": "100644",
+      "size": 5639,
+      "gitBlobSha": "160b24c6e7d7de3557f7c052505806893c5b5f1e"
+    },
+    {
+      "path": "docs/audits/electrothermal-stage-a-2026-10-17.md",
+      "mode": "100644",
+      "size": 2530,
+      "gitBlobSha": "cddb23563fe8a1d5e7a75519365202db956d40f6"
+    },
+    {
+      "path": "docs/audits/electrothermal-stage-b-2026-10-18.md",
+      "mode": "100644",
+      "size": 1398,
+      "gitBlobSha": "80fdbe680486bd9e9437cfb8e9ce94109fd9d795"
+    },
+    {
+      "path": "docs/audits/electrothermal-stage-c-2026-10-18.md",
+      "mode": "100644",
+      "size": 2362,
+      "gitBlobSha": "cf87bb72c8fd362aae1694b5dc97d742e8c89679"
+    },
+    {
+      "path": "docs/audits/electrothermal-stage0-2026-10-17.json",
+      "mode": "100644",
+      "size": 4264,
+      "gitBlobSha": "ab996d81eca43810e7a79bfa08bdca63e76039c3"
+    },
+    {
+      "path": "docs/audits/electrothermal-stage0-2026-10-17.md",
+      "mode": "100644",
+      "size": 4962,
+      "gitBlobSha": "212432ddd4a163c0be3e456381b441f22ce7b64e"
+    },
+    {
+      "path": "docs/audits/electrothermal-testing-and-rmse-readiness-2026-10-17.json",
+      "mode": "100644",
+      "size": 6794,
+      "gitBlobSha": "fa2e48c0a8d2f942aee5cc69486b20232e8e81a1"
+    },
+    {
+      "path": "docs/audits/electrothermal-testing-and-rmse-readiness-2026-10-17.md",
+      "mode": "100644",
+      "size": 5896,
+      "gitBlobSha": "1fee899ab0e68fe9e28cfce92e05483387bb90b2"
+    },
+    {
+      "path": "docs/audits/feasibility-repair-2026-10-11.md",
+      "mode": "100644",
+      "size": 6388,
+      "gitBlobSha": "d48306ab52e5d8662db0e8090e61d6f5f77b7b14"
+    },
+    {
+      "path": "docs/audits/four-arm-ablation-results-2026-11-02.md",
+      "mode": "100644",
+      "size": 7717,
+      "gitBlobSha": "8fab0eb7137191d3171be245d781a28a29a49528"
+    },
+    {
+      "path": "docs/audits/framework-2026-10-10.md",
+      "mode": "100644",
+      "size": 9203,
+      "gitBlobSha": "8c232223ec2e4946423743a7aa172732492e4b17"
+    },
+    {
+      "path": "docs/audits/full-method-diagnosis-2026-10-13.md",
+      "mode": "100644",
+      "size": 10368,
+      "gitBlobSha": "aa228b0d477bb0725960b2e4aaf855de84eee714"
+    },
+    {
+      "path": "docs/audits/full-method-pilot-2026-10-13.md",
+      "mode": "100644",
+      "size": 7585,
+      "gitBlobSha": "687af0bde469f30bc2e3479af1f67a8c04efbb6e"
+    },
+    {
+      "path": "docs/audits/lgbo-engineering-cleanup-validation-2026-10-23.md",
+      "mode": "100644",
+      "size": 7150,
+      "gitBlobSha": "a1cd101c4356d959b67674d4e7cd9261e6ad8623"
+    },
+    {
+      "path": "docs/audits/lgbo-numerical-ablation-2026-10-22.md",
+      "mode": "100644",
+      "size": 10963,
+      "gitBlobSha": "8939704d15bc3c0244ae7973b87638c166b07e4f"
+    },
+    {
+      "path": "docs/audits/lgbo-numerical-prompt-validation-2026-10-22.md",
+      "mode": "100644",
+      "size": 12526,
+      "gitBlobSha": "c9c6715181e822c9f20b33882df41fab1bd9e845"
+    },
+    {
+      "path": "docs/audits/lgbo-real-gain-validation-2026-10-24.md",
+      "mode": "100644",
+      "size": 12388,
+      "gitBlobSha": "9d71a0cb1e2228ed6abc86c836d07ee034bab6da"
+    },
+    {
+      "path": "docs/audits/lgbo-region-optimization-options-2026-10-22.md",
+      "mode": "100644",
+      "size": 9544,
+      "gitBlobSha": "1968479f08e2c60d4df3c1f677f59b63a6669036"
+    },
+    {
+      "path": "docs/audits/lgbo-region-simplification-2026-10-22.md",
+      "mode": "100644",
+      "size": 10464,
+      "gitBlobSha": "fc65bd0c035a960a2ac086d7959139cce64ca6aa"
+    },
+    {
+      "path": "docs/audits/linear-completion-pilot-2026-10-14.md",
+      "mode": "100644",
+      "size": 9153,
+      "gitBlobSha": "d8213d46d9d9c7a78d19927d9f28c0b2a5633bc4"
+    },
+    {
+      "path": "docs/audits/llm-informed-implementation-2026-10-14.md",
+      "mode": "100644",
+      "size": 8959,
+      "gitBlobSha": "98e6b707b4665bc54a5b32519080f3a4aba64d87"
+    },
+    {
+      "path": "docs/audits/llmbo-mo-api-precheck-2026-10-17.json",
+      "mode": "100644",
+      "size": 4476,
+      "gitBlobSha": "966de433bb69246d3c6613f3b580a20978b16619"
+    },
+    {
+      "path": "docs/audits/llmbo-mo-api-precheck-2026-10-17.md",
+      "mode": "100644",
+      "size": 4321,
+      "gitBlobSha": "207843c955898fea3e02468863dcbdc8a5811578"
+    },
+    {
+      "path": "docs/audits/llmgp-full-ard-prior-2026-10-15.md",
+      "mode": "100644",
+      "size": 12803,
+      "gitBlobSha": "789079f03ffff6ce41dd9400353b024f665d349b"
+    },
+    {
+      "path": "docs/audits/llmgp-matched-5bo-2026-10-15.md",
+      "mode": "100644",
+      "size": 7748,
+      "gitBlobSha": "c416f419863e62ebba963a09770740f5a3e1aaba"
+    },
+    {
+      "path": "docs/audits/local-ablation-2026-10-11.md",
+      "mode": "100644",
+      "size": 5617,
+      "gitBlobSha": "119d5759cd6dbd89d68ca9768a339a9bd3bcb40e"
+    },
+    {
+      "path": "docs/audits/newapi-live-2026-10-11.md",
+      "mode": "100644",
+      "size": 9771,
+      "gitBlobSha": "5bb4bd5254638bbf164272abfbb0ce6a4cd5f24a"
+    },
+    {
+      "path": "docs/audits/opencode-endpoint-switch-2026-10-25.md",
+      "mode": "100644",
+      "size": 3545,
+      "gitBlobSha": "2aa315dc89bc6a3cdd8852e4ae27eb93478a08c1"
+    },
+    {
+      "path": "docs/audits/opencode-paired-gain-2026-10-25.md",
+      "mode": "100644",
+      "size": 4095,
+      "gitBlobSha": "7fac350464f548761d058c03404fdc202e1dcf21"
+    },
+    {
+      "path": "docs/audits/plain-bo-two-rate-20-2026-10-17.json",
+      "mode": "100644",
+      "size": 4341,
+      "gitBlobSha": "e86389016c4ae695eaf7ff72967690dfd264ce7d"
+    },
+    {
+      "path": "docs/audits/plain-bo-two-rate-20-2026-10-17.md",
+      "mode": "100644",
+      "size": 6768,
+      "gitBlobSha": "a1d2ae416920b119557aaa4f4986437024654885"
+    },
+    {
+      "path": "docs/audits/prompt-only-adoption-2026-10-15.md",
+      "mode": "100644",
+      "size": 3337,
+      "gitBlobSha": "65d56de32fa655b629c772cc22e6af5827cceeda"
+    },
+    {
+      "path": "docs/audits/prompt-only-live-2026-10-15.md",
+      "mode": "100644",
+      "size": 5361,
+      "gitBlobSha": "e0efbbec71567a001e5fc05b6811baf040e7317a"
+    },
+    {
+      "path": "docs/audits/prompt-only-vs-feedback-warmstart-2026-10-14.md",
+      "mode": "100644",
+      "size": 6640,
+      "gitBlobSha": "78e2bc4d60b2cd1aac19d2c8052cdc2940930387"
+    },
+    {
+      "path": "docs/audits/quality-warmstart-repair-2026-10-14.md",
+      "mode": "100644",
+      "size": 14395,
+      "gitBlobSha": "f9306fcf29005fb2c8dc4558b5445ac4520533aa"
+    },
+    {
+      "path": "docs/audits/random-initial-cutoff-2026-10-11.md",
+      "mode": "100644",
+      "size": 4571,
+      "gitBlobSha": "37cfff97147bd3cbded01c1de2814d2396c28e8a"
+    },
+    {
+      "path": "docs/audits/reference-paper-rmse-diagnosis-2026-10-14.md",
+      "mode": "100644",
+      "size": 18381,
+      "gitBlobSha": "dddf15e8433745b64d6afaf659b5ea91edd95ce4"
+    },
+    {
+      "path": "docs/audits/reference-reproduction-and-continuation-2026-10-14.md",
+      "mode": "100644",
+      "size": 13245,
+      "gitBlobSha": "5f42e66fe10196d3af39d692918e3e7bc6767f3c"
+    },
+    {
+      "path": "docs/audits/region-ablation-2026-10-19.md",
+      "mode": "100644",
+      "size": 8154,
+      "gitBlobSha": "08a7a7b2ccade2d42c5b2c12043edcd1df4f5681"
+    },
+    {
+      "path": "docs/audits/region-action-reply-2026-10-22.md",
+      "mode": "100644",
+      "size": 10456,
+      "gitBlobSha": "05a79539cff29927a2d4dc17b434cf31cfbdd8fa"
+    },
+    {
+      "path": "docs/audits/region-bootstrap-repair-2026-10-21.md",
+      "mode": "100644",
+      "size": 4639,
+      "gitBlobSha": "e53d027439ec56b5a964cb8c4e0cca694f90544d"
+    },
+    {
+      "path": "docs/audits/region-candidate-advice-2026-10-19.md",
+      "mode": "100644",
+      "size": 7559,
+      "gitBlobSha": "ace45be76f1152578336723a1b2170560b6f2482"
+    },
+    {
+      "path": "docs/audits/region-competition-2026-10-19.md",
+      "mode": "100644",
+      "size": 7573,
+      "gitBlobSha": "9d1aa2d8dac3a22156a35449bde10397fe1de208"
+    },
+    {
+      "path": "docs/audits/region-decision-evidence-2026-10-20.md",
+      "mode": "100644",
+      "size": 5268,
+      "gitBlobSha": "7dabe0925a51486aa7269d3130a3ebb185d92415"
+    },
+    {
+      "path": "docs/audits/region-dynamic-catalog-2026-10-20.md",
+      "mode": "100644",
+      "size": 13390,
+      "gitBlobSha": "08f94a764af79e8453fe37bf4ad7ebdb0f1ed1cf"
+    },
+    {
+      "path": "docs/audits/region-eligible-ablation-attempt-2026-10-19.md",
+      "mode": "100644",
+      "size": 3285,
+      "gitBlobSha": "2f5364beefffab325b01107c7c28a513e3b7ee20"
+    },
+    {
+      "path": "docs/audits/region-fairness-repair-2026-10-20.md",
+      "mode": "100644",
+      "size": 7730,
+      "gitBlobSha": "d8535cd1adc5fc4674d7032c34b127a4a708cc9b"
+    },
+    {
+      "path": "docs/audits/region-gain-readiness-2026-10-21.md",
+      "mode": "100644",
+      "size": 4905,
+      "gitBlobSha": "49fce36a299a69335aad0406d55f51df60210cfc"
+    },
+    {
+      "path": "docs/audits/region-gain-runtime-2026-10-21.md",
+      "mode": "100644",
+      "size": 6200,
+      "gitBlobSha": "583e799817d62bd836075e4df03f6f0b1e33bf28"
+    },
+    {
+      "path": "docs/audits/region-influence-diagnosis-2026-10-19.md",
+      "mode": "100644",
+      "size": 12744,
+      "gitBlobSha": "e7a1fc1e72347131087257a3d39e69c27ae750e7"
+    },
+    {
+      "path": "docs/audits/region-lift-diagnosis-2026-10-18.md",
+      "mode": "100644",
+      "size": 9137,
+      "gitBlobSha": "1410425c059044a68b96ac9c50d438c3885e2617"
+    },
+    {
+      "path": "docs/audits/region-live-preflight-2026-10-21.md",
+      "mode": "100644",
+      "size": 3402,
+      "gitBlobSha": "6e97704b5c667434a60465774e9f5f911c955e1e"
+    },
+    {
+      "path": "docs/audits/region-output-allowance-2026-10-22.md",
+      "mode": "100644",
+      "size": 4250,
+      "gitBlobSha": "326d9346c47540916ff6e15a0b4ac60b8c5360ac"
+    },
+    {
+      "path": "docs/audits/region-request-repair-2026-10-20.md",
+      "mode": "100644",
+      "size": 6541,
+      "gitBlobSha": "d1491f64d6d0bc11a0f9ebb0717bea28045db57d"
+    },
+    {
+      "path": "docs/audits/region-response-repair-2026-10-20.md",
+      "mode": "100644",
+      "size": 5885,
+      "gitBlobSha": "47b20dc5a170c7ce34888a884f561e202838da1c"
+    },
+    {
+      "path": "docs/audits/region-stream-transport-validation-2026-10-25.md",
+      "mode": "100644",
+      "size": 10533,
+      "gitBlobSha": "1c2abf10a70c93755d0650ddd22763201e1259e2"
+    },
+    {
+      "path": "docs/audits/region-timeout-root-cause-2026-10-24.md",
+      "mode": "100644",
+      "size": 4984,
+      "gitBlobSha": "e65899009c50d530ece63ec4e82ff11a98b7ab67"
+    },
+    {
+      "path": "docs/audits/region-transport-diagnostic-2026-10-22.md",
+      "mode": "100644",
+      "size": 4487,
+      "gitBlobSha": "4b1d3f1d12c49a50e2f8965592ccd9007dc0e1a4"
+    },
+    {
+      "path": "docs/audits/region-transport-diagnostic-result-2026-10-22.md",
+      "mode": "100644",
+      "size": 5357,
+      "gitBlobSha": "58c0480a4260ffa12eadb52ca00f6da4df97d90a"
+    },
+    {
+      "path": "docs/audits/region-transport-stages-investigation-2026-10-24.md",
+      "mode": "100644",
+      "size": 6197,
+      "gitBlobSha": "621857bc4ea269c4fde29f54f39a9c0a95661030"
+    },
+    {
+      "path": "docs/audits/region-transport-validation-2026-10-24.md",
+      "mode": "100644",
+      "size": 9569,
+      "gitBlobSha": "a8d2ee0b1fa913ab41fb020eb5901748861e6763"
+    },
+    {
+      "path": "docs/audits/region-type-repair-validation-2026-10-26.md",
+      "mode": "100644",
+      "size": 5395,
+      "gitBlobSha": "20183ea911beae95c8c5ae3658a694b38bb54855"
+    },
+    {
+      "path": "docs/audits/region-warmstart-contract-review-2026-10-22.md",
+      "mode": "100644",
+      "size": 6293,
+      "gitBlobSha": "d68fdcb630fd6a93110e1080f9bba72288ab701a"
+    },
+    {
+      "path": "docs/audits/responses-reasoning-control-validation-2026-10-24.md",
+      "mode": "100644",
+      "size": 9424,
+      "gitBlobSha": "6402b269f33dcf3a4e2ab39626798ec9a62a31b8"
+    },
+    {
+      "path": "docs/audits/single-gp-informed-2026-10-14.md",
+      "mode": "100644",
+      "size": 6248,
+      "gitBlobSha": "12a2698016b852d4f7b10aa56e50f6bf56b5d7df"
+    },
+    {
+      "path": "docs/audits/sub2api-responses-2026-10-21.md",
+      "mode": "100644",
+      "size": 11595,
+      "gitBlobSha": "2f409176750fed9e6660cee92f19f2cefcf1276b"
+    },
+    {
+      "path": "docs/audits/tail-feasibility-repair-2026-10-14.md",
+      "mode": "100644",
+      "size": 11090,
+      "gitBlobSha": "537658a493ec9975c8146091c77d45c9b8da5381"
+    },
+    {
+      "path": "docs/audits/three-arm-50round-bound-tls-eof-2026-10-26.md",
+      "mode": "100644",
+      "size": 4430,
+      "gitBlobSha": "04d0daf8eb2abd06636cdc936df6a67fa6df48df"
+    },
+    {
+      "path": "docs/audits/three-arm-50round-first-live-failure-2026-10-26.md",
+      "mode": "100644",
+      "size": 4301,
+      "gitBlobSha": "4e3680d69c1d1193a1f53adeb03b39f98facb7cc"
+    },
+    {
+      "path": "docs/audits/warmstart-five-seed-diagnosis-2026-10-27.md",
+      "mode": "100644",
+      "size": 5451,
+      "gitBlobSha": "ae57b800c5f77bfd43c5676d243dfff8696cc4d2"
+    },
+    {
+      "path": "docs/audits/warmstart-fresh-24-comparison-2026-10-14.md",
+      "mode": "100644",
+      "size": 9612,
+      "gitBlobSha": "b32cd7133b4d6149c9ed005c564a0d3049a1ebe0"
+    },
+    {
+      "path": "docs/audits/warmstart-gp-diagnosis-2026-10-14.md",
+      "mode": "100644",
+      "size": 11755,
+      "gitBlobSha": "712f292d0f359d0335c95d208f95fcc01031768e"
+    },
+    {
+      "path": "docs/audits/warmstart-mechanism-related-work-2026-10-14.md",
+      "mode": "100644",
+      "size": 5989,
+      "gitBlobSha": "9766bf01b1592fc078b2eed8c0afa134b7f3a83b"
+    },
+    {
+      "path": "docs/audits/warmstart-prompt-comparison-2026-10-14.md",
+      "mode": "100644",
+      "size": 8454,
+      "gitBlobSha": "a39b2b1e993c7d0ac9d33d0e03ec57d23edb36b5"
+    },
+    {
+      "path": "docs/audits/warmstart-rmse-comparison-2026-10-15.md",
+      "mode": "100644",
+      "size": 2865,
+      "gitBlobSha": "ddaf11a92b119a17b1dee662e4c6849c8b7ccd13"
+    },
+    {
+      "path": "docs/audits/warmstart-trial-failfast-2026-10-29.md",
+      "mode": "100644",
+      "size": 3542,
+      "gitBlobSha": "146c8a965d98208f1cc0d4c2b2803755ce34a32f"
+    },
+    {
+      "path": "docs/audits/warmstart-v1-v2-paired-2026-10-28.md",
+      "mode": "100644",
+      "size": 7181,
+      "gitBlobSha": "bafcfd44fe3101e6965af197461bd560c8553e69"
+    },
+    {
+      "path": "docs/audits/warmstart-v2-final-hv-diagnosis-2026-10-29.md",
+      "mode": "100644",
+      "size": 4136,
+      "gitBlobSha": "af3aa7436d61cf54270c3ecfa24458ae24650607"
+    },
+    {
+      "path": "docs/audits/workflow-review-2026-10-11.md",
+      "mode": "100644",
+      "size": 10163,
+      "gitBlobSha": "1e019c6a61e852a86f05f7644f2a61ab0601c488"
+    },
+    {
+      "path": "docs/bo-repair-lessons.md",
+      "mode": "100644",
+      "size": 7021,
+      "gitBlobSha": "1ab6b9694c2e5a7c89193dd730aacf38f0c84534"
+    },
+    {
+      "path": "docs/bo-repair-remote.md",
+      "mode": "100644",
+      "size": 7185,
+      "gitBlobSha": "64788170d1d10be008d1480bcadbe6f6a7dcfbed"
+    },
+    {
+      "path": "docs/decisions.md",
+      "mode": "100644",
+      "size": 11637,
+      "gitBlobSha": "7ecb307c3a8c4d1569335878e4ee57167589b5fb"
+    },
+    {
+      "path": "docs/experiments/2026-10-21-region-gain-validation-protocol.md",
+      "mode": "100644",
+      "size": 6337,
+      "gitBlobSha": "6b1d1b4c892824149e1111d52540057e15dccba5"
+    },
+    {
+      "path": "docs/handoffs/2026-11-02-classical-baselines-handoff.md",
+      "mode": "100644",
+      "size": 10246,
+      "gitBlobSha": "756e9fb83591b76d5f62ef6f9fb3a9cba2cda446"
+    },
+    {
+      "path": "docs/linear-completion-model.md",
+      "mode": "100644",
+      "size": 2907,
+      "gitBlobSha": "59de7683050da3a7d958ece77345940d8c629991"
+    },
+    {
+      "path": "docs/llm-informed.md",
+      "mode": "100644",
+      "size": 43763,
+      "gitBlobSha": "0bccc63f38f1cc50a5b207acdaea4da568d9b9c6"
+    },
+    {
+      "path": "docs/mistakes.md",
+      "mode": "100644",
+      "size": 19524,
+      "gitBlobSha": "a11b4f6743186d11f802422263b9679d06bace1f"
+    },
+    {
+      "path": "docs/prompt-only-warmstart.md",
+      "mode": "100644",
+      "size": 3905,
+      "gitBlobSha": "d4eb18ad14e221d3dd6049afb6d1a4f4d9a0287f"
+    },
+    {
+      "path": "docs/proposals/electrothermal-experiment-plan-2026-11-06.md",
+      "mode": "100644",
+      "size": 11509,
+      "gitBlobSha": "469405de89771545e5c71413d77d87b122a3c594"
+    },
+    {
+      "path": "docs/proposals/electrothermal-identification-stages-2026-10-16.md",
+      "mode": "100644",
+      "size": 6758,
+      "gitBlobSha": "b57bfb5e776e6da0f80d5716e1e0f75e75b66272"
+    },
+    {
+      "path": "docs/proposals/feasible-initialization-2026-10-11.md",
+      "mode": "100644",
+      "size": 5398,
+      "gitBlobSha": "4ec63450f313af830019b9bac335999977a96092"
+    },
+    {
+      "path": "docs/research/2026-10-20-literature-guided-region-design.md",
+      "mode": "100644",
+      "size": 14737,
+      "gitBlobSha": "0ab17fee087ab00c6d7a1e7da386943442ebbe2a"
+    },
+    {
+      "path": "docs/research/2026-10-20-region-literature-sources.json",
+      "mode": "100644",
+      "size": 4203,
+      "gitBlobSha": "76ceda7f79637a1f8a88fe11ecc5f9315647da52"
+    },
+    {
+      "path": "docs/research/2026-10-20-region-literature.bib",
+      "mode": "100644",
+      "size": 4118,
+      "gitBlobSha": "b53b52fc81a185682f23d9cb582ec03f05926d01"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-13-llm-feedback-guard.md",
+      "mode": "100644",
+      "size": 4752,
+      "gitBlobSha": "d1767385843badb100c75dc35f9be95ce5e61329"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-16-electrothermal-identification-plan.md",
+      "mode": "100644",
+      "size": 35486,
+      "gitBlobSha": "fc30ad3edf6e478922839cff2ea535e0eaaaefad"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-20-region-decision-evidence-plan.md",
+      "mode": "100644",
+      "size": 4421,
+      "gitBlobSha": "9bc01b1dc52be59cad01ebe201d8680d2c9be7c6"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-20-region-dynamic-catalog-plan.md",
+      "mode": "100644",
+      "size": 25327,
+      "gitBlobSha": "b85036c70f2316d6f09bdb7f72579b3d876688ef"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-20-region-fairness-plan.md",
+      "mode": "100644",
+      "size": 3953,
+      "gitBlobSha": "2069b7f65e9f6240f71cf6df344153976b917164"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-20-region-request-repair-plan.md",
+      "mode": "100644",
+      "size": 3382,
+      "gitBlobSha": "26d0c102cdb7c52c80dccda2572425d701d7c056"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-20-region-response-plan.md",
+      "mode": "100644",
+      "size": 4867,
+      "gitBlobSha": "a8821fd3df0eeb7c3d1a26ef16620568ce27ac62"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-21-sub2api-responses-transport-plan.md",
+      "mode": "100644",
+      "size": 16798,
+      "gitBlobSha": "97cabe1cda4f8c8b0359d67241293a6b9dc29d69"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-22-lgbo-numerical-prompt-plan.md",
+      "mode": "100644",
+      "size": 19478,
+      "gitBlobSha": "055346db2ab9a5a975f14f4abc3da6fa1843db5f"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-22-lgbo-region-simplification-plan.md",
+      "mode": "100644",
+      "size": 15271,
+      "gitBlobSha": "abf6c283a76a29638075cb208f1d8d65d78bf40d"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-22-region-action-reply-plan.md",
+      "mode": "100644",
+      "size": 10650,
+      "gitBlobSha": "11a42db86777259d4c0f85e3b53d62877b34977d"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-23-lgbo-engineering-cleanup-plan.md",
+      "mode": "100644",
+      "size": 22472,
+      "gitBlobSha": "053fbcab61bde0b03a7a0ce7d2595826ec01b558"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-23-lgbo-real-gain-rollback-plan.md",
+      "mode": "100644",
+      "size": 11522,
+      "gitBlobSha": "1b2d8134c1fb784039eb9a9df0e51dcc76d3cb95"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-24-region-regressions.md",
+      "mode": "100644",
+      "size": 2971,
+      "gitBlobSha": "d7274d655289331ca4e517508c9bb68df2142006"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-24-region-stream-transport-plan.md",
+      "mode": "100644",
+      "size": 13779,
+      "gitBlobSha": "d19bf162269b878ec7189919cdb2830bfa50c8ad"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-24-region-transport-repair-validation-plan.md",
+      "mode": "100644",
+      "size": 13709,
+      "gitBlobSha": "4e07f800fb982beea4a5394ffe4f6227ef6e6119"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-24-responses-reasoning-control-plan.md",
+      "mode": "100644",
+      "size": 10172,
+      "gitBlobSha": "ad5156e51a69e631767219ad705413ecf211cbd2"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-26-region-type-repair-plan.md",
+      "mode": "100644",
+      "size": 3330,
+      "gitBlobSha": "252898e779886a0dede6e8594b4af0d251ab8db4"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-26-three-arm-50round-plan.md",
+      "mode": "100644",
+      "size": 11629,
+      "gitBlobSha": "de1c6b35ed1795655abf1f60f4e41dcb6f843951"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-26-warmstart-preheader-eof-recovery-plan.md",
+      "mode": "100644",
+      "size": 7009,
+      "gitBlobSha": "44cadff2ffb85a59eebc2fdf2004bfc46bc38242"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-26-warmstart-request-bound-plan.md",
+      "mode": "100644",
+      "size": 10896,
+      "gitBlobSha": "5b0a67345bbfa08e7b4fbccea1d93a881580504b"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-27-warmstart-coverage-selection-plan.md",
+      "mode": "100644",
+      "size": 10924,
+      "gitBlobSha": "345ad0a762a45d6edfe8888d6be829ec5b587ada"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-27-warmstart-selection-paired-validation-plan.md",
+      "mode": "100644",
+      "size": 15552,
+      "gitBlobSha": "1f63d4974e9933b7eba99ab8f67a4233119e09b4"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-29-warmstart-quality-gate-trial-plan.md",
+      "mode": "100644",
+      "size": 11435,
+      "gitBlobSha": "a0413e3eed3ca037631b8969296a3b54cdf22f45"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-01-ablation-and-benchmark-plan.md",
+      "mode": "100644",
+      "size": 6557,
+      "gitBlobSha": "e523234ab1e25a71dbfba849101784548fdcfac6"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-02-classical-baselines-plan.md",
+      "mode": "100644",
+      "size": 2020,
+      "gitBlobSha": "e02bef0d007cdab476651aedf544b983ff9d2c2f"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-10-16-electrothermal-identification-design.md",
+      "mode": "100644",
+      "size": 36729,
+      "gitBlobSha": "bb05a0471d1459c0ada7da12162cad2e3fe980be"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-10-21-sub2api-responses-transport-design.md",
+      "mode": "100644",
+      "size": 7736,
+      "gitBlobSha": "35e14c29d53e30cca2d9957d33adcd0e937bbc9b"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-10-22-lgbo-region-simplification-design.md",
+      "mode": "100644",
+      "size": 8938,
+      "gitBlobSha": "d1e72c51c95f3fa08e336c9d8c7ae73a78ee12e7"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-10-22-region-action-reply-design.md",
+      "mode": "100644",
+      "size": 4298,
+      "gitBlobSha": "67274391fab013814f6e1c07b89a66402ef692eb"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-10-23-lgbo-engineering-prompt-region-design.md",
+      "mode": "100644",
+      "size": 16964,
+      "gitBlobSha": "660bcc9086307f9657172cd6053506b3e9882b81"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-10-24-region-stream-transport-design.md",
+      "mode": "100644",
+      "size": 8264,
+      "gitBlobSha": "e59b03e6c180063f20952b7a0c7976c85aa8e35a"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-10-24-responses-reasoning-control-design.md",
+      "mode": "100644",
+      "size": 5598,
+      "gitBlobSha": "78c0996363f70fb5dd808cc16a26ab038d00a93c"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-10-26-three-arm-50round-design.md",
+      "mode": "100644",
+      "size": 7018,
+      "gitBlobSha": "4b0f1c20648f73a089694d9652b8cf127f3b9948"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-10-26-warmstart-preheader-eof-recovery-design.md",
+      "mode": "100644",
+      "size": 4740,
+      "gitBlobSha": "d6cced839711d25d392f3d3052d487427a158310"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-10-26-warmstart-request-bound-design.md",
+      "mode": "100644",
+      "size": 6173,
+      "gitBlobSha": "95ac72c9548e29b8d0c0d6bcb0eb34ef4defa3a6"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-10-27-warmstart-coverage-selection-design.md",
+      "mode": "100644",
+      "size": 6388,
+      "gitBlobSha": "d2c65478bb53b3d1aa193bb3365ac9a6cff046d1"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-10-29-warmstart-quality-gate-design.md",
+      "mode": "100644",
+      "size": 6226,
+      "gitBlobSha": "9962d3620d9a1389890aa28ba7fb6e1796c8967d"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-11-01-ablation-and-benchmark-design.md",
+      "mode": "100644",
+      "size": 16393,
+      "gitBlobSha": "abe813fc5cf1ebbd6688328203bde6476db4343c"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-11-02-classical-baselines-design.md",
+      "mode": "100644",
+      "size": 4811,
+      "gitBlobSha": "d4364f8aa5778de10e696ff5c991bc57be9a4223"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/README.md",
+      "mode": "100644",
+      "size": 3584,
+      "gitBlobSha": "48f60ab2be7adc38e35d8688faa48650db4913cc"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/legacy-manifest.json",
+      "mode": "100644",
+      "size": 181242,
+      "gitBlobSha": "31809ddc0fd21a03a47fa25f864d830f0c6b2526"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/manifest.json",
+      "mode": "100644",
+      "size": 2211,
+      "gitBlobSha": "62198de89180ac9c1acfb06072c6f98064d25a9d"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/pack.py",
+      "mode": "100644",
+      "size": 4913,
+      "gitBlobSha": "83567e62f0136489dcef0134eeae36131398dec4"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/pack_legacy.py",
+      "mode": "100644",
+      "size": 5046,
+      "gitBlobSha": "11ee53ab7209673203467160850545cd1da70687"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/recover_long_paths.py",
+      "mode": "100644",
+      "size": 2248,
+      "gitBlobSha": "29f5a128ac43bc0d5df64c33a8523aabc02ade0f"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/reports/README.md",
+      "mode": "100644",
+      "size": 717,
+      "gitBlobSha": "de75eb3384b8908be8dc60cb20accae78e6ac2e2"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/reports/classical-retained-three-seeds.md",
+      "mode": "100644",
+      "size": 1857,
+      "gitBlobSha": "f309a83e4c73b9d2b6603baf6692e30c1990eba8"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/reports/classical-retained-trajectories.csv",
+      "mode": "100644",
+      "size": 82741,
+      "gitBlobSha": "b0a417c78631541bed2561830299a2e9903b8242"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/reports/four-arm-five-seeds.md",
+      "mode": "100644",
+      "size": 7717,
+      "gitBlobSha": "8fab0eb7137191d3171be245d781a28a29a49528"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/reports/fresh-retained-trajectories.csv",
+      "mode": "100644",
+      "size": 33287,
+      "gitBlobSha": "bdedbb17d78aca3cd07fe8693e4f3798403dc77b"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/reports/fresh-retained-two-seeds.md",
+      "mode": "100644",
+      "size": 1577,
+      "gitBlobSha": "ebb410f5e9970132c642b87148e12ce6fab3caf9"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/reports/hv-reference-1-trajectories.csv",
+      "mode": "100644",
+      "size": 149957,
+      "gitBlobSha": "7a03b9e557cfad25ce37bc78e17b688a82281a23"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/reports/hv-reference-1.md",
+      "mode": "100644",
+      "size": 2405,
+      "gitBlobSha": "e8ab2e04a38f5e8b6dff5c6cd441748abeee6f2f"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/reports/hv-reference-sensitivity.md",
+      "mode": "100644",
+      "size": 2822,
+      "gitBlobSha": "7d086e9cd03efa97408a1bf187c5c75d52633365"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/verify_legacy.py",
+      "mode": "100644",
+      "size": 2336,
+      "gitBlobSha": "18355ad287c8dbb7a2cfa2e2c68eaa6dc9dc711b"
+    },
+    {
+      "path": "pyproject.toml",
+      "mode": "100644",
+      "size": 684,
+      "gitBlobSha": "8fd85e4248dd0cbedd2dcae09718a409f5d7b064"
+    },
+    {
+      "path": "requirements-py312.lock",
+      "mode": "100644",
+      "size": 220,
+      "gitBlobSha": "6c5297281a17b3506ac27b1694ceca6d3370ad30"
+    },
+    {
+      "path": "requirements-research.lock",
+      "mode": "100644",
+      "size": 815,
+      "gitBlobSha": "a5a84e967191e31d42a7fd23828cd7ab8315e0d2"
+    },
+    {
+      "path": "requirements-test.lock",
+      "mode": "100644",
+      "size": 178,
+      "gitBlobSha": "f9c4dff5dbdae9b86690f34688b275d7d0798cb4"
+    },
+    {
+      "path": "scripts/analyze_et_classical_validation.py",
+      "mode": "100644",
+      "size": 3666,
+      "gitBlobSha": "d4d1d877e853b6eba61478bb6d8a9a6768099455"
+    },
+    {
+      "path": "scripts/analyze_et_f1101_evidence.py",
+      "mode": "100644",
+      "size": 6285,
+      "gitBlobSha": "444155ba59e9cf6bf66dbacb834eca7d38c91742"
+    },
+    {
+      "path": "scripts/analyze_et_f1101_region_metrics.py",
+      "mode": "100644",
+      "size": 3157,
+      "gitBlobSha": "63b033086a51eec0e2adaf1805dc4b788c25b624"
+    },
+    {
+      "path": "scripts/analyze_et_factorial_validation.py",
+      "mode": "100644",
+      "size": 11416,
+      "gitBlobSha": "cff10b037ab91a1b22de1cb95783fb1c2a474534"
+    },
+    {
+      "path": "scripts/analyze_et_three_arm_validation.py",
+      "mode": "100644",
+      "size": 12705,
+      "gitBlobSha": "cbb28c6ccd6c82f3ff5d604bad4816b833d57849"
+    },
+    {
+      "path": "scripts/analyze_et_warmstart_quality_gate_trial.py",
+      "mode": "100644",
+      "size": 12971,
+      "gitBlobSha": "c24115abe1759dfe3e326d5c0a2badebcb2f5d80"
+    },
+    {
+      "path": "scripts/analyze_et_warmstart_selection_paired.py",
+      "mode": "100644",
+      "size": 8097,
+      "gitBlobSha": "e2d58a132e02c646b63df45be7a93d8a49a5b97f"
+    },
+    {
+      "path": "scripts/audit_cutoff_design.py",
+      "mode": "100644",
+      "size": 5854,
+      "gitBlobSha": "a880d8a570fc7fb724a524de9a3cb29efe013316"
+    },
+    {
+      "path": "scripts/audit_fault_recovery.py",
+      "mode": "100644",
+      "size": 3978,
+      "gitBlobSha": "d8fb1775d47f7f570f0b058c43f36b54506e6b93"
+    },
+    {
+      "path": "scripts/audit_feasible_screening.py",
+      "mode": "100644",
+      "size": 5124,
+      "gitBlobSha": "a95751c2cab996c325ee0902403228b136e24576"
+    },
+    {
+      "path": "scripts/bootstrap_zju_environment.py",
+      "mode": "100644",
+      "size": 3479,
+      "gitBlobSha": "9aa968c8c6ac5d7fdfbd74d0f317dd3937311a3e"
+    },
+    {
+      "path": "scripts/calibrate_fixed_electrolyte.py",
+      "mode": "100644",
+      "size": 6003,
+      "gitBlobSha": "b62f2084a655c706f2918cdda3aaddec222c1e47"
+    },
+    {
+      "path": "scripts/check_ablation_initial_feasibility.py",
+      "mode": "100644",
+      "size": 1781,
+      "gitBlobSha": "a064427a565497188fe2b883896f395f3507674c"
+    },
+    {
+      "path": "scripts/check_feasible_gp.py",
+      "mode": "100644",
+      "size": 2903,
+      "gitBlobSha": "1b8077732c27a73e4bbc868d01ea430d518f6fb4"
+    },
+    {
+      "path": "scripts/compare_full_ard_priors.py",
+      "mode": "100644",
+      "size": 17066,
+      "gitBlobSha": "398e20e42ed0ac4a7a8aee2f862307f629ebee10"
+    },
+    {
+      "path": "scripts/compare_gp_kernels.py",
+      "mode": "100644",
+      "size": 7313,
+      "gitBlobSha": "f89cb53fa58baec42a376f8455a820cd3a780ba3"
+    },
+    {
+      "path": "scripts/deploy_zju_ablation.py",
+      "mode": "100644",
+      "size": 4924,
+      "gitBlobSha": "c8911bcdc54fff28ef206b6335db5c1c28683e66"
+    },
+    {
+      "path": "scripts/diagnose_random_termination.py",
+      "mode": "100644",
+      "size": 9261,
+      "gitBlobSha": "19ea0d6ef341c0c9ae4a08e4697a6277e967ae17"
+    },
+    {
+      "path": "scripts/diagnose_zju_bootstrap.py",
+      "mode": "100644",
+      "size": 468,
+      "gitBlobSha": "f72a0c47286db5c47616cefc374a4d101b41bebf"
+    },
+    {
+      "path": "scripts/et_classical_policy.py",
+      "mode": "100644",
+      "size": 6551,
+      "gitBlobSha": "fa90879da882c6885eafa5ad3f76de38b9a8a7c9"
+    },
+    {
+      "path": "scripts/et_classical_worker.py",
+      "mode": "100644",
+      "size": 14429,
+      "gitBlobSha": "f12a2d1a119804ae84d3c87e336afb87ad325812"
+    },
+    {
+      "path": "scripts/et_factorial_budget.py",
+      "mode": "100644",
+      "size": 4789,
+      "gitBlobSha": "169269ed64c7b1d982898e79a4f634b61929f2e3"
+    },
+    {
+      "path": "scripts/et_factorial_worker.py",
+      "mode": "100644",
+      "size": 14047,
+      "gitBlobSha": "f0b98d501ba1779b9ddecae9ae44f1f282351210"
+    },
+    {
+      "path": "scripts/et_selection_trial_budget.py",
+      "mode": "100644",
+      "size": 8073,
+      "gitBlobSha": "91486061c00efe53ab14250b6f6c8c68c99641eb"
+    },
+    {
+      "path": "scripts/et_three_arm_validation_worker.py",
+      "mode": "100644",
+      "size": 27751,
+      "gitBlobSha": "a79f091a288f547e5bcaadbb619a6177bc9cbf7c"
+    },
+    {
+      "path": "scripts/et_warmstart_selection_paired_worker.py",
+      "mode": "100644",
+      "size": 8813,
+      "gitBlobSha": "01ad5e11c5789246982c19622ff09f6070b4b21b"
+    },
+    {
+      "path": "scripts/finalize_ablation_preparation.py",
+      "mode": "100644",
+      "size": 6793,
+      "gitBlobSha": "611aca3f857f1aa51e116d6ff9408c6e7eb94f61"
+    },
+    {
+      "path": "scripts/finalize_calibration_audit.py",
+      "mode": "100644",
+      "size": 6198,
+      "gitBlobSha": "048717464e3946d9b4a0a22321a09de597f4d901"
+    },
+    {
+      "path": "scripts/finalize_feasibility_repair.py",
+      "mode": "100644",
+      "size": 9960,
+      "gitBlobSha": "cd425a6ea5c0c97b86696357f8577d6190c54550"
+    },
+    {
+      "path": "scripts/inspect_wsl_zju.py",
+      "mode": "100644",
+      "size": 3271,
+      "gitBlobSha": "748a3ff5ccc2e26c40fc5d30481aeed3a9ece4b4"
+    },
+    {
+      "path": "scripts/launch_zju_ablation.py",
+      "mode": "100644",
+      "size": 3962,
+      "gitBlobSha": "b64e48808802fd67dc82e1d5e6958e3b7d787dcd"
+    },
+    {
+      "path": "scripts/lgbo_real_gain_worker.py",
+      "mode": "100644",
+      "size": 20890,
+      "gitBlobSha": "25c6ef769ba0601a203b52f99ade28037a82f2ac"
+    },
+    {
+      "path": "scripts/plot_electrolyte_calibration.py",
+      "mode": "100644",
+      "size": 6040,
+      "gitBlobSha": "4570e912f89ad1e5de556ffd8f1576d85541a344"
+    },
+    {
+      "path": "scripts/prepare_et_ablation_benchmarks.py",
+      "mode": "100644",
+      "size": 12456,
+      "gitBlobSha": "0d9f46664fab0c5243be7f70f91a79f53092509c"
+    },
+    {
+      "path": "scripts/prepare_reference_21700.py",
+      "mode": "100644",
+      "size": 6593,
+      "gitBlobSha": "68325437d85ac430e6f96bc12ca2e4645a2ec924"
+    },
+    {
+      "path": "scripts/probe_opencode.py",
+      "mode": "100644",
+      "size": 7169,
+      "gitBlobSha": "6b4702ab0787df90c7f6e37f7627f8b50716c984"
+    },
+    {
+      "path": "scripts/resource_snapshot.py",
+      "mode": "100644",
+      "size": 2034,
+      "gitBlobSha": "9b069b3086315a313001779e19c62d491e4749c6"
+    },
+    {
+      "path": "scripts/run_4gp_repair_pilot.py",
+      "mode": "100644",
+      "size": 199,
+      "gitBlobSha": "185af984ffe2d7086b2f8012a7545da551e78607"
+    },
+    {
+      "path": "scripts/run_ablation_suite.py",
+      "mode": "100644",
+      "size": 18713,
+      "gitBlobSha": "596df937794a3a9560105ab2608f3d77a7ee56b1"
+    },
+    {
+      "path": "scripts/run_agent_warmstart.py",
+      "mode": "100644",
+      "size": 267,
+      "gitBlobSha": "46a1ffb646a7347b5864cd3e45e578733d5a80cb"
+    },
+    {
+      "path": "scripts/run_bo_repair.py",
+      "mode": "100644",
+      "size": 16266,
+      "gitBlobSha": "dfe69bc38b983d2eb6eceb6e2487e13f05819e70"
+    },
+    {
+      "path": "scripts/run_electrothermal_smoke.py",
+      "mode": "100644",
+      "size": 1498,
+      "gitBlobSha": "d88dde24f58ece878ae8364b90e4a62b509a174a"
+    },
+    {
+      "path": "scripts/run_et_classical_validation.py",
+      "mode": "100644",
+      "size": 6993,
+      "gitBlobSha": "e216d3495a400a4268671280b03cd508833a9bee"
+    },
+    {
+      "path": "scripts/run_et_factorial_validation.py",
+      "mode": "100644",
+      "size": 11166,
+      "gitBlobSha": "c5d2fa96313764ae555989525d9355cebde97bd1"
+    },
+    {
+      "path": "scripts/run_et_three_arm_bound_validation.py",
+      "mode": "100644",
+      "size": 1376,
+      "gitBlobSha": "f865a3d9a5315ae6c6ae2dc9b92514cd6b0ac53c"
+    },
+    {
+      "path": "scripts/run_et_three_arm_eof_validation.py",
+      "mode": "100644",
+      "size": 1557,
+      "gitBlobSha": "91b01d5fd0903d8c06173b3dc3e2fa999bf527f0"
+    },
+    {
+      "path": "scripts/run_et_three_arm_validation.py",
+      "mode": "100644",
+      "size": 25338,
+      "gitBlobSha": "bff8199762695532f1fa0bec0c4b8910d489f624"
+    },
+    {
+      "path": "scripts/run_et_warmstart_quality_gate_trial.py",
+      "mode": "100644",
+      "size": 24090,
+      "gitBlobSha": "ad9ac1ad383fbca9193bad2f659dda743263c20b"
+    },
+    {
+      "path": "scripts/run_et_warmstart_selection_paired.py",
+      "mode": "100644",
+      "size": 29271,
+      "gitBlobSha": "574e1067db53c9dc134c74cb3d0aa8c80944924b"
+    },
+    {
+      "path": "scripts/run_fresh_comparison.py",
+      "mode": "100644",
+      "size": 8628,
+      "gitBlobSha": "3c7ac707e440dbc08bb1283a7a60696052b57c4c"
+    },
+    {
+      "path": "scripts/run_informed_pilot.py",
+      "mode": "100644",
+      "size": 8325,
+      "gitBlobSha": "5df53be86ff09edc86cc2cf994699ad2435b6d24"
+    },
+    {
+      "path": "scripts/run_lgbo_numerical_ablation.py",
+      "mode": "100644",
+      "size": 33117,
+      "gitBlobSha": "ef6c048561a7d8f78a0675fc6cc45ca28b03c410"
+    },
+    {
+      "path": "scripts/run_lgbo_real_gain.py",
+      "mode": "100644",
+      "size": 36386,
+      "gitBlobSha": "a00bca30dad8d37a774c59a3a55511d1dbd2c0e8"
+    },
+    {
+      "path": "scripts/run_live_synthetic.py",
+      "mode": "100644",
+      "size": 6323,
+      "gitBlobSha": "4f28657b53804898ba8be6cdf6ddd745a8a91943"
+    },
+    {
+      "path": "scripts/run_measured_pilot.py",
+      "mode": "100644",
+      "size": 4092,
+      "gitBlobSha": "19b077d491bd2cf03404da02c00ec333ddeae9a5"
+    },
+    {
+      "path": "scripts/run_parameter_profile.py",
+      "mode": "100644",
+      "size": 8558,
+      "gitBlobSha": "6b5676d0843f752b4de0ceda703aebd89a58719e"
+    },
+    {
+      "path": "scripts/run_prompt_warmstart.py",
+      "mode": "100644",
+      "size": 12359,
+      "gitBlobSha": "87e51777a1e9d6509cb1144a3ed00c79c1a397b5"
+    },
+    {
+      "path": "scripts/run_quality_warmstart_pilot.py",
+      "mode": "100644",
+      "size": 10769,
+      "gitBlobSha": "692b697438f35c9663b2c9e8c55d74d694cb224a"
+    },
+    {
+      "path": "scripts/run_reference_continuation.py",
+      "mode": "100644",
+      "size": 25890,
+      "gitBlobSha": "c00a1ed57f5ffb8bc1f4fce45a3a023c9fe41f7c"
+    },
+    {
+      "path": "scripts/run_region_stream_validation.py",
+      "mode": "100644",
+      "size": 28352,
+      "gitBlobSha": "131f01670717eeb46b275cca6e5241b889d2495d"
+    },
+    {
+      "path": "scripts/run_region_transport_validation.py",
+      "mode": "100644",
+      "size": 37988,
+      "gitBlobSha": "7269733d7f1db7f141e87f6dadb5418eb2b0cb47"
+    },
+    {
+      "path": "scripts/run_responses_reasoning_diagnostic.py",
+      "mode": "100644",
+      "size": 22083,
+      "gitBlobSha": "1bb998cf6683443c5b2aea9a015dedc28878066a"
+    },
+    {
+      "path": "scripts/run_two_arm_comparison.py",
+      "mode": "100644",
+      "size": 12345,
+      "gitBlobSha": "b57d49d1dea8f1f63fc2652d636458587d417e77"
+    },
+    {
+      "path": "scripts/run_warmstart_v31_trial.py",
+      "mode": "100644",
+      "size": 9622,
+      "gitBlobSha": "93839111b739242716b10e4580d7e98aba972a57"
+    },
+    {
+      "path": "scripts/validate_bo_repair.py",
+      "mode": "100644",
+      "size": 7170,
+      "gitBlobSha": "5caded9498db2ac6c6d1992732f805f406bbda27"
+    },
+    {
+      "path": "scripts/validate_high_rate_repair.py",
+      "mode": "100644",
+      "size": 13096,
+      "gitBlobSha": "455f4c11d3e87da0201e23e12d8c7062bdd661f5"
+    },
+    {
+      "path": "scripts/verify.ps1",
+      "mode": "100644",
+      "size": 5959,
+      "gitBlobSha": "370a625b712c1b5f24a6d6b3880562a1e5eb6043"
+    },
+    {
+      "path": "scripts/zju_exec.py",
+      "mode": "100644",
+      "size": 1569,
+      "gitBlobSha": "947f4b30d63dbb04d3c7c60f6a65686192a8535d"
+    },
+    {
+      "path": "src/llmbo_para/__init__.py",
+      "mode": "100644",
+      "size": 87,
+      "gitBlobSha": "5470db97c49c0fdb1c32336f3818a066c70c10f3"
+    },
+    {
+      "path": "src/llmbo_para/__main__.py",
+      "mode": "100644",
+      "size": 48,
+      "gitBlobSha": "eb53e2f31b2f703ad32ef64b8a41faa3e7d18e08"
+    },
+    {
+      "path": "src/llmbo_para/ablation.py",
+      "mode": "100644",
+      "size": 1911,
+      "gitBlobSha": "ddaec3b242d6afc6f974386b4c740cbcc8e4e976"
+    },
+    {
+      "path": "src/llmbo_para/acquisition.py",
+      "mode": "100644",
+      "size": 10667,
+      "gitBlobSha": "53983dcda8b32ce02cc91f6e02ac77ec76ef7981"
+    },
+    {
+      "path": "src/llmbo_para/audit.py",
+      "mode": "100644",
+      "size": 36074,
+      "gitBlobSha": "6a7b901597e50b7d4ee8e47ca64bce325c077c38"
+    },
+    {
+      "path": "src/llmbo_para/bo_repair.py",
+      "mode": "100644",
+      "size": 14057,
+      "gitBlobSha": "2d5250a6d23fe787e42209763f3a971cd21eb4ee"
+    },
+    {
+      "path": "src/llmbo_para/cli.py",
+      "mode": "100644",
+      "size": 8070,
+      "gitBlobSha": "0f92d355ff89693b991c0c1f58f8e992a9e835ab"
+    },
+    {
+      "path": "src/llmbo_para/config.py",
+      "mode": "100644",
+      "size": 23386,
+      "gitBlobSha": "3dea6ea3aa5118cdafd6d7b362415b56ff2317d5"
+    },
+    {
+      "path": "src/llmbo_para/data.py",
+      "mode": "100644",
+      "size": 8728,
+      "gitBlobSha": "0c9694fe857d99e76b59cd202a0dfe16eee3159e"
+    },
+    {
+      "path": "src/llmbo_para/electrothermal_audit.py",
+      "mode": "100644",
+      "size": 66590,
+      "gitBlobSha": "5344b1268e4a7eb455a53e739703d806b31a3e79"
+    },
+    {
+      "path": "src/llmbo_para/electrothermal_config.py",
+      "mode": "100644",
+      "size": 18123,
+      "gitBlobSha": "a3497cac8e28993cfffca251e07adc97524757f8"
+    },
+    {
+      "path": "src/llmbo_para/electrothermal_data.py",
+      "mode": "100644",
+      "size": 7784,
+      "gitBlobSha": "a3f718cc7e645a45262f243e106ff9e732d560f0"
+    },
+    {
+      "path": "src/llmbo_para/electrothermal_dynamic_evidence.py",
+      "mode": "100644",
+      "size": 4588,
+      "gitBlobSha": "ab004294dc3bbcdcf38bf331aaa827b506f3e092"
+    },
+    {
+      "path": "src/llmbo_para/electrothermal_evaluation.py",
+      "mode": "100644",
+      "size": 8705,
+      "gitBlobSha": "56a6b9d8a5b84aee1b08e55925c70b7ad9214cd3"
+    },
+    {
+      "path": "src/llmbo_para/electrothermal_execution.py",
+      "mode": "100644",
+      "size": 1359,
+      "gitBlobSha": "1c09d6542d779656be177d09a6cd7566130b9883"
+    },
+    {
+      "path": "src/llmbo_para/electrothermal_json.py",
+      "mode": "100644",
+      "size": 5856,
+      "gitBlobSha": "b31c36cd62cb0578460f6021ad249ca94cbc9b4c"
+    },
+    {
+      "path": "src/llmbo_para/electrothermal_lgbo.py",
+      "mode": "100644",
+      "size": 8397,
+      "gitBlobSha": "be4d087d8cec767381348b3c7babfd1f84665b71"
+    },
+    {
+      "path": "src/llmbo_para/electrothermal_lgbo_audit.py",
+      "mode": "100644",
+      "size": 13918,
+      "gitBlobSha": "11dca8990be55f33184af570b5cac8f02a774080"
+    },
+    {
+      "path": "src/llmbo_para/electrothermal_lgbo_wire.py",
+      "mode": "100644",
+      "size": 3118,
+      "gitBlobSha": "d8e34c73ece73718c72294b4f3cc4104dd402a2c"
+    },
+    {
+      "path": "src/llmbo_para/electrothermal_llm.py",
+      "mode": "100644",
+      "size": 32670,
+      "gitBlobSha": "dfe7ffe009401e279ad40e54d0bb501e58fa4148"
+    },
+    {
+      "path": "src/llmbo_para/electrothermal_parameters.py",
+      "mode": "100644",
+      "size": 4606,
+      "gitBlobSha": "21edb79e80aadb3b73d99d583c589e71b0e80750"
+    },
+    {
+      "path": "src/llmbo_para/electrothermal_payloads.py",
+      "mode": "100644",
+      "size": 15436,
+      "gitBlobSha": "e210d0455a28de4949635574d0929a742d1b36e7"
+    },
+    {
+      "path": "src/llmbo_para/electrothermal_provenance.py",
+      "mode": "100644",
+      "size": 12139,
+      "gitBlobSha": "aa7ff83f19808c8617a7ad2b7d1edd0c995ce851"
+    },
+    {
+      "path": "src/llmbo_para/electrothermal_region_advice.py",
+      "mode": "100644",
+      "size": 6106,
+      "gitBlobSha": "298e775cc400f3f1e42ee895b1f1f723abc8fc6e"
+    },
+    {
+      "path": "src/llmbo_para/electrothermal_region_catalog.py",
+      "mode": "100644",
+      "size": 8654,
+      "gitBlobSha": "1a987d8a2833646cf3fea0a9d90fccb6d70b07f2"
+    },
+    {
+      "path": "src/llmbo_para/electrothermal_region_context.py",
+      "mode": "100644",
+      "size": 1447,
+      "gitBlobSha": "f4863104315388fc52dd8b63192957a071e444a6"
+    },
+    {
+      "path": "src/llmbo_para/electrothermal_region_evidence.py",
+      "mode": "100644",
+      "size": 3906,
+      "gitBlobSha": "647e357de70b0c6d8d336c2b356ce099c8f2e273"
+    },
+    {
+      "path": "src/llmbo_para/electrothermal_region_selection.py",
+      "mode": "100644",
+      "size": 3009,
+      "gitBlobSha": "0875cd85cf4981f0fdf06546f048fdea51c4e880"
+    },
+    {
+      "path": "src/llmbo_para/electrothermal_region_wire.py",
+      "mode": "100644",
+      "size": 4736,
+      "gitBlobSha": "1f4fc03f08d08652aea3030062435a5c54ee6401"
+    },
+    {
+      "path": "src/llmbo_para/electrothermal_requests.py",
+      "mode": "100644",
+      "size": 22529,
+      "gitBlobSha": "c1a38507819b99eac316072621f351af28d21865"
+    },
+    {
+      "path": "src/llmbo_para/electrothermal_residuals.py",
+      "mode": "100644",
+      "size": 2042,
+      "gitBlobSha": "a837e8db774366eb3be0d28390f25e12b198488e"
+    },
+    {
+      "path": "src/llmbo_para/electrothermal_responses.py",
+      "mode": "100644",
+      "size": 11084,
+      "gitBlobSha": "03054dccb5c36df1d96834b5253a13926b6a5c6f"
+    },
+    {
+      "path": "src/llmbo_para/electrothermal_sse.py",
+      "mode": "100644",
+      "size": 7976,
+      "gitBlobSha": "d624c1a4138c8b13828c38dd5e28a2a59f4cbb7f"
+    },
+    {
+      "path": "src/llmbo_para/electrothermal_store.py",
+      "mode": "100644",
+      "size": 3206,
+      "gitBlobSha": "b4a6c293b59b8b16b7a3a54aee1ecce5c59eaa5e"
+    },
+    {
+      "path": "src/llmbo_para/electrothermal_synthetic.py",
+      "mode": "100644",
+      "size": 2511,
+      "gitBlobSha": "5a5290886558b0a33c474605f26b5a66b0c900f8"
+    },
+    {
+      "path": "src/llmbo_para/electrothermal_warmstart_wire.py",
+      "mode": "100644",
+      "size": 7376,
+      "gitBlobSha": "7a0b631354edca029a493de99b917376893845f6"
+    },
+    {
+      "path": "src/llmbo_para/electrothermal_workflow.py",
+      "mode": "100644",
+      "size": 14099,
+      "gitBlobSha": "50390a7bf12760249c7a039bf741c61ed56be703"
+    },
+    {
+      "path": "src/llmbo_para/evaluation.py",
+      "mode": "100644",
+      "size": 11829,
+      "gitBlobSha": "77ed25687f6cbe8f6de0afb29751f57ebeb247eb"
+    },
+    {
+      "path": "src/llmbo_para/feasibility.py",
+      "mode": "100644",
+      "size": 2524,
+      "gitBlobSha": "a4551b2b0bc652e900b41736d594afa299310a10"
+    },
+    {
+      "path": "src/llmbo_para/gp_prior.py",
+      "mode": "100644",
+      "size": 4515,
+      "gitBlobSha": "fe73e7b0fa66af1f08f8e453ed235d79bc0385f1"
+    },
+    {
+      "path": "src/llmbo_para/gp_prior_audit.py",
+      "mode": "100644",
+      "size": 5221,
+      "gitBlobSha": "3eeadbf2c7b83e98e735c1dfc3ad03612ded6846"
+    },
+    {
+      "path": "src/llmbo_para/gp_prior_guard.py",
+      "mode": "100644",
+      "size": 6616,
+      "gitBlobSha": "78987af7b87dd36e0d79afa462230e16d8836f35"
+    },
+    {
+      "path": "src/llmbo_para/http_diagnostics.py",
+      "mode": "100644",
+      "size": 4390,
+      "gitBlobSha": "3cb5966c518521b7906487578d11265862d1fcf4"
+    },
+    {
+      "path": "src/llmbo_para/informed.py",
+      "mode": "100644",
+      "size": 12802,
+      "gitBlobSha": "50ab32fe0353a2292ce136dabcc6a40043441f84"
+    },
+    {
+      "path": "src/llmbo_para/informed_audit.py",
+      "mode": "100644",
+      "size": 8142,
+      "gitBlobSha": "9d79591e2883b24c235e437db28174fd1b543a65"
+    },
+    {
+      "path": "src/llmbo_para/initialization.py",
+      "mode": "100644",
+      "size": 27069,
+      "gitBlobSha": "86212698147990a0c440203678465644e815619b"
+    },
+    {
+      "path": "src/llmbo_para/llm.py",
+      "mode": "100644",
+      "size": 33365,
+      "gitBlobSha": "4cd57b05f0689a2fb0c6c32474804521b6c6761c"
+    },
+    {
+      "path": "src/llmbo_para/llm_feedback.py",
+      "mode": "100644",
+      "size": 6536,
+      "gitBlobSha": "f572da0c815427284aff64437d0855f19bd3e039"
+    },
+    {
+      "path": "src/llmbo_para/llm_gp_prior.py",
+      "mode": "100644",
+      "size": 6511,
+      "gitBlobSha": "2e7db3de8086d7c928c471ff0aaa93ef24efde81"
+    },
+    {
+      "path": "src/llmbo_para/llm_replay.py",
+      "mode": "100644",
+      "size": 5691,
+      "gitBlobSha": "9b17490a688097aa0b055acbec9ec0a34272e8e3"
+    },
+    {
+      "path": "src/llmbo_para/metrics.py",
+      "mode": "100644",
+      "size": 3639,
+      "gitBlobSha": "2d29adc8968466c4702dd62da575c459e744f6ad"
+    },
+    {
+      "path": "src/llmbo_para/mo_optimizer.py",
+      "mode": "100644",
+      "size": 12637,
+      "gitBlobSha": "7baf08da2fcecac73e3493bf87993befcb736bbe"
+    },
+    {
+      "path": "src/llmbo_para/optimizer.py",
+      "mode": "100644",
+      "size": 36556,
+      "gitBlobSha": "60104857946aac629dc37fb1a77739c3ab5e5b88"
+    },
+    {
+      "path": "src/llmbo_para/parameters.py",
+      "mode": "100644",
+      "size": 5926,
+      "gitBlobSha": "ad3d354da009b73116434e7373999d97a99aa653"
+    },
+    {
+      "path": "src/llmbo_para/pareto.py",
+      "mode": "100644",
+      "size": 1397,
+      "gitBlobSha": "0bfe575ade8d20106cf362488c65b1af0d986cb8"
+    },
+    {
+      "path": "src/llmbo_para/progress.py",
+      "mode": "100644",
+      "size": 1818,
+      "gitBlobSha": "995d7dc272ec5cbe440872257329217661b5862a"
+    },
+    {
+      "path": "src/llmbo_para/prompt_initialization.py",
+      "mode": "100644",
+      "size": 4103,
+      "gitBlobSha": "dd537c834996c3028c38ef617711b24759452c84"
+    },
+    {
+      "path": "src/llmbo_para/prompts/lengthscale_prior.txt",
+      "mode": "100644",
+      "size": 2346,
+      "gitBlobSha": "d2280715057b75fb7c4b89b269a0f7551053e08a"
+    },
+    {
+      "path": "src/llmbo_para/prompts/parameter_groups.txt",
+      "mode": "100644",
+      "size": 3069,
+      "gitBlobSha": "0424f5ec5564f47316075641f119b0ccef664594"
+    },
+    {
+      "path": "src/llmbo_para/prompts/region_preference.txt",
+      "mode": "100644",
+      "size": 2482,
+      "gitBlobSha": "7570cf641801ef7624370dd6d0378d60e24774ff"
+    },
+    {
+      "path": "src/llmbo_para/prompts/region_preference_action_electrothermal.txt",
+      "mode": "100644",
+      "size": 2010,
+      "gitBlobSha": "27dadde4f31bfeef479aa49badab5ceb84604675"
+    },
+    {
+      "path": "src/llmbo_para/prompts/region_preference_candidate_aware_electrothermal.txt",
+      "mode": "100644",
+      "size": 1933,
+      "gitBlobSha": "0f77f4def90b3eb1dd11734c07fd578f9fd87a15"
+    },
+    {
+      "path": "src/llmbo_para/prompts/region_preference_catalog_electrothermal.txt",
+      "mode": "100644",
+      "size": 2051,
+      "gitBlobSha": "7ae463bfddd4cc6ac21c423f9f465d30038d17a4"
+    },
+    {
+      "path": "src/llmbo_para/prompts/region_preference_decision_electrothermal.txt",
+      "mode": "100644",
+      "size": 2177,
+      "gitBlobSha": "9b102cf158785d7e08efdc6740a767ea32f89be1"
+    },
+    {
+      "path": "src/llmbo_para/prompts/region_preference_dynamic_electrothermal.txt",
+      "mode": "100644",
+      "size": 2056,
+      "gitBlobSha": "8a65a96b3841be88065417133b0d368b93231a49"
+    },
+    {
+      "path": "src/llmbo_para/prompts/region_preference_electrothermal.txt",
+      "mode": "100644",
+      "size": 1938,
+      "gitBlobSha": "f57101f2781d38434b3b6a7456ac8d42d68564b4"
+    },
+    {
+      "path": "src/llmbo_para/prompts/region_preference_fair_electrothermal.txt",
+      "mode": "100644",
+      "size": 1986,
+      "gitBlobSha": "0b080256e8117c8fa5ca72d6d1ab2e4de27c96ae"
+    },
+    {
+      "path": "src/llmbo_para/prompts/region_preference_lgbo_electrothermal.txt",
+      "mode": "100644",
+      "size": 1922,
+      "gitBlobSha": "46ab9a56529e1b68f34ddae1eae39c0a5f9ce839"
+    },
+    {
+      "path": "src/llmbo_para/prompts/region_preference_lgbo_v2_electrothermal.txt",
+      "mode": "100644",
+      "size": 2091,
+      "gitBlobSha": "0f6ab3944c0167227ab7bc00721f88c5e6ce20c3"
+    },
+    {
+      "path": "src/llmbo_para/prompts/region_preference_residual_electrothermal.txt",
+      "mode": "100644",
+      "size": 2053,
+      "gitBlobSha": "3f4519634d8eebd037548a944a004c86788b5620"
+    },
+    {
+      "path": "src/llmbo_para/prompts/warm_start.txt",
+      "mode": "100644",
+      "size": 1981,
+      "gitBlobSha": "c5e6fa7d80851b1bf26a1f4a1e9a3dcd596f43a7"
+    },
+    {
+      "path": "src/llmbo_para/prompts/warm_start_candidates_electrothermal.txt",
+      "mode": "100644",
+      "size": 1961,
+      "gitBlobSha": "ca170d6b788532d509cc2926a50462cf939b0407"
+    },
+    {
+      "path": "src/llmbo_para/prompts/warm_start_electrothermal.txt",
+      "mode": "100644",
+      "size": 1917,
+      "gitBlobSha": "44b22b16e1e66f28e8e1cb71aa75c209254b3887"
+    },
+    {
+      "path": "src/llmbo_para/prompts/warm_start_quality.txt",
+      "mode": "100644",
+      "size": 2012,
+      "gitBlobSha": "25bddb50a1ddd6afcf5ac8db18d46c3588b07e1b"
+    },
+    {
+      "path": "src/llmbo_para/prompts/warm_start_select.txt",
+      "mode": "100644",
+      "size": 940,
+      "gitBlobSha": "18a1e0f202f97542bec0b3ae992983177d9b3ca4"
+    },
+    {
+      "path": "src/llmbo_para/prompts/warm_start_select_quality.txt",
+      "mode": "100644",
+      "size": 1116,
+      "gitBlobSha": "1fea6cc4103c3dad6c194425d8421e52e0cbb4d8"
+    },
+    {
+      "path": "src/llmbo_para/prompts/warm_start_select_staged.txt",
+      "mode": "100644",
+      "size": 1399,
+      "gitBlobSha": "cfce872b53829b7427755308e2207ceda6dd2b85"
+    },
+    {
+      "path": "src/llmbo_para/prompts/warm_start_staged.txt",
+      "mode": "100644",
+      "size": 2520,
+      "gitBlobSha": "aae32450d8c9dc910e4660b4a4eee79c3a49bd0a"
+    },
+    {
+      "path": "src/llmbo_para/providers.py",
+      "mode": "100644",
+      "size": 495,
+      "gitBlobSha": "99f2332e145f540ef042f4399ff8d702a85b3599"
+    },
+    {
+      "path": "src/llmbo_para/pybamm_adapter.py",
+      "mode": "100644",
+      "size": 16517,
+      "gitBlobSha": "11c74c721d06b243c6d2ee9f63059f3b564d2082"
+    },
+    {
+      "path": "src/llmbo_para/pybamm_compat.py",
+      "mode": "100644",
+      "size": 1423,
+      "gitBlobSha": "e7536ee493741bf401b7c248ffb1f267f2a6430e"
+    },
+    {
+      "path": "src/llmbo_para/quality_initialization.py",
+      "mode": "100644",
+      "size": 14658,
+      "gitBlobSha": "2e2aa1b2955e126ccf1c1200204f5754c754d430"
+    },
+    {
+      "path": "src/llmbo_para/recovery.py",
+      "mode": "100644",
+      "size": 2986,
+      "gitBlobSha": "065e785ea225173652fdc848ce361a20f0c169fb"
+    },
+    {
+      "path": "src/llmbo_para/reference_cell.py",
+      "mode": "100644",
+      "size": 791,
+      "gitBlobSha": "17c8a9af0124f3f1f63a50c71b031fab08420f64"
+    },
+    {
+      "path": "src/llmbo_para/rejection_initialization.py",
+      "mode": "100644",
+      "size": 16699,
+      "gitBlobSha": "8e7a006cedd628f69856d3b2d06274399780a903"
+    },
+    {
+      "path": "src/llmbo_para/runstore.py",
+      "mode": "100644",
+      "size": 7916,
+      "gitBlobSha": "3f32bab42df3b51de2d9a1ef1a00f911868ef305"
+    },
+    {
+      "path": "src/llmbo_para/scalarization.py",
+      "mode": "100644",
+      "size": 3423,
+      "gitBlobSha": "87d276405f0172b6ee40ec434ea6fd925d020657"
+    },
+    {
+      "path": "src/llmbo_para/screening_history.py",
+      "mode": "100644",
+      "size": 12635,
+      "gitBlobSha": "b53a2a8b402da380261f0c46e06a53f4078b46f1"
+    },
+    {
+      "path": "src/llmbo_para/sobol.py",
+      "mode": "100644",
+      "size": 3015,
+      "gitBlobSha": "98b4151a399b27470c21c73305770649f668f2cf"
+    },
+    {
+      "path": "src/llmbo_para/staged_initialization.py",
+      "mode": "100644",
+      "size": 3346,
+      "gitBlobSha": "02723aa5ccb405653709cc12a1dc41c7780d75ff"
+    },
+    {
+      "path": "src/llmbo_para/surrogate.py",
+      "mode": "100644",
+      "size": 11166,
+      "gitBlobSha": "bcbf532327dd92cc8aa8159259861cc0190c1fee"
+    },
+    {
+      "path": "src/llmbo_para/synthetic.py",
+      "mode": "100644",
+      "size": 3942,
+      "gitBlobSha": "04db9cec8c74146c48a6701a8f70319b52dba98f"
+    },
+    {
+      "path": "src/llmbo_para/workflow.py",
+      "mode": "100644",
+      "size": 26556,
+      "gitBlobSha": "a3c64e56c6e0aa0a7456b81545adf2dc6fb3a0a6"
+    },
+    {
+      "path": "tests/electrothermal_fixtures.py",
+      "mode": "100644",
+      "size": 2836,
+      "gitBlobSha": "f9af3a5191ec33ef16b77c447629f53671e09b5a"
+    },
+    {
+      "path": "tests/electrothermal_payload_fixtures.py",
+      "mode": "100644",
+      "size": 3174,
+      "gitBlobSha": "4702c01bbd4a1c6aaea77fded30da9c7590bce7b"
+    },
+    {
+      "path": "tests/electrothermal_process_fixtures.py",
+      "mode": "100644",
+      "size": 243,
+      "gitBlobSha": "87a9a52fb07dba2c670296cc96743f7a9b61418e"
+    },
+    {
+      "path": "tests/fixtures/electrothermal_payload_golden_20261023.json",
+      "mode": "100644",
+      "size": 2642,
+      "gitBlobSha": "991e6dc384ff9ed0c9f7276506d43be87115dfc3"
+    },
+    {
+      "path": "tests/lgbo_fixtures.py",
+      "mode": "100644",
+      "size": 2445,
+      "gitBlobSha": "39b3e6b0a89fb91e7fadc1540b1295626fff81ce"
+    },
+    {
+      "path": "tests/region_control_process_fixtures.py",
+      "mode": "100644",
+      "size": 1726,
+      "gitBlobSha": "8bf968740a779b45ccad9ea722e9ab8bc293ec38"
+    },
+    {
+      "path": "tests/region_request_process_fixtures.py",
+      "mode": "100644",
+      "size": 2846,
+      "gitBlobSha": "2f988ffdcd1707ea064909989e91a89d51b71d81"
+    },
+    {
+      "path": "tests/test_ablation.py",
+      "mode": "100644",
+      "size": 8183,
+      "gitBlobSha": "f24ba56de2c3e0572ac8d3fb31d7a62a68334c86"
+    },
+    {
+      "path": "tests/test_archived_group_replay.py",
+      "mode": "100644",
+      "size": 5481,
+      "gitBlobSha": "69633ce7fe00863cb2448b8c651f50a06c78f553"
+    },
+    {
+      "path": "tests/test_bo_repair.py",
+      "mode": "100644",
+      "size": 14123,
+      "gitBlobSha": "b0b6e42a9ad8d1425aa41c6c06f96664050bf913"
+    },
+    {
+      "path": "tests/test_bo_repair_runner.py",
+      "mode": "100644",
+      "size": 6369,
+      "gitBlobSha": "c6a377bf39eea14e620a6a3700a4a2291822ab54"
+    },
+    {
+      "path": "tests/test_chat_transport.py",
+      "mode": "100644",
+      "size": 16525,
+      "gitBlobSha": "83404613a7b54c6a2e35c0e93ead5d4542adf5ee"
+    },
+    {
+      "path": "tests/test_classical_supervisor.py",
+      "mode": "100644",
+      "size": 2685,
+      "gitBlobSha": "066cfba6914637edd769b79bc7f91098dbef2348"
+    },
+    {
+      "path": "tests/test_completion_model.py",
+      "mode": "100644",
+      "size": 3995,
+      "gitBlobSha": "a15016712357de792d675ec81280baed941929c1"
+    },
+    {
+      "path": "tests/test_core.py",
+      "mode": "100644",
+      "size": 9753,
+      "gitBlobSha": "03a38620143209aef30429e77604d4dec8d3d857"
+    },
+    {
+      "path": "tests/test_electrothermal_adapter.py",
+      "mode": "100644",
+      "size": 2124,
+      "gitBlobSha": "01d6758febaee5bc9ce390640fba0861068c1356"
+    },
+    {
+      "path": "tests/test_electrothermal_audit.py",
+      "mode": "100644",
+      "size": 8055,
+      "gitBlobSha": "8db193f208a6328347852fce7a19d0d3df3293e6"
+    },
+    {
+      "path": "tests/test_electrothermal_config.py",
+      "mode": "100644",
+      "size": 2696,
+      "gitBlobSha": "a5b32b78ed525485ddc1f14fabb62d0f80dee54e"
+    },
+    {
+      "path": "tests/test_electrothermal_data.py",
+      "mode": "100644",
+      "size": 3121,
+      "gitBlobSha": "48041377dd476640e64ac683dca3dab3027acdf2"
+    },
+    {
+      "path": "tests/test_electrothermal_evaluation.py",
+      "mode": "100644",
+      "size": 4760,
+      "gitBlobSha": "b054a2632a4918d3197cadbe2a4929b525a2f508"
+    },
+    {
+      "path": "tests/test_electrothermal_initialization.py",
+      "mode": "100644",
+      "size": 9120,
+      "gitBlobSha": "3b257754d8405e952d96764b21773183b4d1d513"
+    },
+    {
+      "path": "tests/test_electrothermal_json.py",
+      "mode": "100644",
+      "size": 5415,
+      "gitBlobSha": "fbec77b3e0ff1faf2a4b58c546d7a3a2728a0b14"
+    },
+    {
+      "path": "tests/test_electrothermal_lgbo.py",
+      "mode": "100644",
+      "size": 7517,
+      "gitBlobSha": "54abce862426bb1618cc36ec01e0ea91d61b811b"
+    },
+    {
+      "path": "tests/test_electrothermal_llm.py",
+      "mode": "100644",
+      "size": 13634,
+      "gitBlobSha": "65384db73d47dd04f792054af6184981188e83da"
+    },
+    {
+      "path": "tests/test_electrothermal_parameters.py",
+      "mode": "100644",
+      "size": 2178,
+      "gitBlobSha": "b2a86ceb7b2ea46c9a48c8d879d92c5a91860dd7"
+    },
+    {
+      "path": "tests/test_electrothermal_payload_refactor.py",
+      "mode": "100644",
+      "size": 4809,
+      "gitBlobSha": "a968bc20d2236c3ec6a53c6cbb33b37005c10fbd"
+    },
+    {
+      "path": "tests/test_electrothermal_provenance.py",
+      "mode": "100644",
+      "size": 4369,
+      "gitBlobSha": "efa9800f1fe0a37684b765c0791415f2999b1106"
+    },
+    {
+      "path": "tests/test_electrothermal_quality_gate.py",
+      "mode": "100644",
+      "size": 4200,
+      "gitBlobSha": "4993e9a4fdd172fc04721cab8dab37ab6ce48bdf"
+    },
+    {
+      "path": "tests/test_electrothermal_region.py",
+      "mode": "100644",
+      "size": 5062,
+      "gitBlobSha": "7cdd3b272d1b989b5553e0583d9ea579c1b41d12"
+    },
+    {
+      "path": "tests/test_electrothermal_responses.py",
+      "mode": "100644",
+      "size": 9884,
+      "gitBlobSha": "88bb92797c3569363d15f4c1781b7f2f52cca536"
+    },
+    {
+      "path": "tests/test_electrothermal_responses_audit.py",
+      "mode": "100644",
+      "size": 23173,
+      "gitBlobSha": "676c979d36aa3dd7a5a7d1a8c29989122d3e6dc5"
+    },
+    {
+      "path": "tests/test_electrothermal_responses_requests.py",
+      "mode": "100644",
+      "size": 15038,
+      "gitBlobSha": "73a8b044d7b6268fd89c1f22e443da94729f25ea"
+    },
+    {
+      "path": "tests/test_electrothermal_review_fixes.py",
+      "mode": "100644",
+      "size": 7088,
+      "gitBlobSha": "eb1bf492421f42c8126fafbe568183651f0abb42"
+    },
+    {
+      "path": "tests/test_electrothermal_smoke.py",
+      "mode": "100644",
+      "size": 1800,
+      "gitBlobSha": "a205ea5c4c1014cecaf8e25553bd6cd552675e81"
+    },
+    {
+      "path": "tests/test_electrothermal_store.py",
+      "mode": "100644",
+      "size": 1753,
+      "gitBlobSha": "78eafc6be2384561f2bdfe30bc01399764c283ac"
+    },
+    {
+      "path": "tests/test_electrothermal_warmstart_wire.py",
+      "mode": "100644",
+      "size": 32586,
+      "gitBlobSha": "f678f030370440182c0876654a07a8c7978412ef"
+    },
+    {
+      "path": "tests/test_electrothermal_workflow.py",
+      "mode": "100644",
+      "size": 2654,
+      "gitBlobSha": "c15124d9a4cef2cb498a87704f312aac6b3a442d"
+    },
+    {
+      "path": "tests/test_et_ablation_benchmark_design.py",
+      "mode": "100644",
+      "size": 4492,
+      "gitBlobSha": "a11635af6686169eb7a72300451004688ba5082b"
+    },
+    {
+      "path": "tests/test_et_classical_baselines.py",
+      "mode": "100644",
+      "size": 4914,
+      "gitBlobSha": "332063fdfae71d88f9ae14f36a989b689a018694"
+    },
+    {
+      "path": "tests/test_et_factorial_validation.py",
+      "mode": "100644",
+      "size": 7129,
+      "gitBlobSha": "cd3556c78e014cd82098dacf73a384a1ff2baf16"
+    },
+    {
+      "path": "tests/test_et_selection_trial_budget.py",
+      "mode": "100644",
+      "size": 2440,
+      "gitBlobSha": "96dcff202801434e995a444698b051bdd57fac95"
+    },
+    {
+      "path": "tests/test_et_three_arm_analysis.py",
+      "mode": "100644",
+      "size": 2354,
+      "gitBlobSha": "eab7fdf57e61626c9a8bc3b88b466e04633d4ea5"
+    },
+    {
+      "path": "tests/test_et_three_arm_validation.py",
+      "mode": "100644",
+      "size": 15605,
+      "gitBlobSha": "13aebcbd20aaa3a0ff1a7c2635d523379a6bb28a"
+    },
+    {
+      "path": "tests/test_et_three_arm_worker.py",
+      "mode": "100644",
+      "size": 2873,
+      "gitBlobSha": "ba5fe8e3d444534884b4cc2ea530caba67721531"
+    },
+    {
+      "path": "tests/test_et_warmstart_quality_gate_trial.py",
+      "mode": "100644",
+      "size": 16701,
+      "gitBlobSha": "54c0341d6c28765fc36b9e93f8b0e8081e1087d5"
+    },
+    {
+      "path": "tests/test_et_warmstart_selection_paired.py",
+      "mode": "100644",
+      "size": 21399,
+      "gitBlobSha": "30029117893df5258255f971b4028190cea09ad7"
+    },
+    {
+      "path": "tests/test_feasible_initialization.py",
+      "mode": "100644",
+      "size": 10563,
+      "gitBlobSha": "8fc93e7635315d28ca7fe2cd9cbcb736852ae6d8"
+    },
+    {
+      "path": "tests/test_framework.py",
+      "mode": "100644",
+      "size": 25921,
+      "gitBlobSha": "87ba50d857c20c17c4d8f948fc25d3bf6278eeb3"
+    },
+    {
+      "path": "tests/test_fresh_seed_comparison.py",
+      "mode": "100644",
+      "size": 1551,
+      "gitBlobSha": "e51ee7f4681fdb576532e4f48f51e48f2e5084be"
+    },
+    {
+      "path": "tests/test_gaussian_ei.py",
+      "mode": "100644",
+      "size": 976,
+      "gitBlobSha": "5187adaee2c0e0780fc2adf1a8e6fd64e6e1c01c"
+    },
+    {
+      "path": "tests/test_gp_lengthscale_prior.py",
+      "mode": "100644",
+      "size": 8629,
+      "gitBlobSha": "5d41943a242ce8313c00fa0e10d4be7b63c3d1d2"
+    },
+    {
+      "path": "tests/test_gp_prior_guard.py",
+      "mode": "100644",
+      "size": 6872,
+      "gitBlobSha": "1056ed0907c1f9c2b2445479d728126cbbac39a4"
+    },
+    {
+      "path": "tests/test_gp_prior_replay.py",
+      "mode": "100644",
+      "size": 2058,
+      "gitBlobSha": "6e4be2dc1279fd9b114da6d57bd1a00651b978fb"
+    },
+    {
+      "path": "tests/test_http_diagnostics.py",
+      "mode": "100644",
+      "size": 10831,
+      "gitBlobSha": "4bd21e49dda43307e879788361711824a6e7602e"
+    },
+    {
+      "path": "tests/test_informed.py",
+      "mode": "100644",
+      "size": 13638,
+      "gitBlobSha": "aa464fe1778fcb254fcf66a2116e0d3a3c35b1da"
+    },
+    {
+      "path": "tests/test_lgbo_acquisition_view.py",
+      "mode": "100644",
+      "size": 8674,
+      "gitBlobSha": "a4ce1e48a92938b504fddaab1f8a667a5c3ca268"
+    },
+    {
+      "path": "tests/test_lgbo_numerical_ablation.py",
+      "mode": "100644",
+      "size": 29698,
+      "gitBlobSha": "10c19c832fb6e04fb3bdd62552e748b1e3f967f5"
+    },
+    {
+      "path": "tests/test_lgbo_real_gain.py",
+      "mode": "100644",
+      "size": 21666,
+      "gitBlobSha": "2349359dd7322c9f990b061be0f0119fec4b98e6"
+    },
+    {
+      "path": "tests/test_lgbo_region_audit.py",
+      "mode": "100644",
+      "size": 10889,
+      "gitBlobSha": "e11c8b3892210477031134f84c396204e832e1b7"
+    },
+    {
+      "path": "tests/test_lgbo_region_wire.py",
+      "mode": "100644",
+      "size": 11725,
+      "gitBlobSha": "7295d97a40f1708d51d8efb841f6b8da6807c289"
+    },
+    {
+      "path": "tests/test_lgbo_region_workflow.py",
+      "mode": "100644",
+      "size": 6830,
+      "gitBlobSha": "fc27b56927fc5bb5dacdfc5a524ff26d4927420b"
+    },
+    {
+      "path": "tests/test_lgbo_v2_workflow_audit.py",
+      "mode": "100644",
+      "size": 12139,
+      "gitBlobSha": "80b99c76954f011d6ad21e8d0ee86e3ac7ea579a"
+    },
+    {
+      "path": "tests/test_lgbo_weighted_context.py",
+      "mode": "100644",
+      "size": 6772,
+      "gitBlobSha": "6a9e64c4e843a444b5b752e42cc300c0153e0847"
+    },
+    {
+      "path": "tests/test_llm_feedback_guard.py",
+      "mode": "100644",
+      "size": 12002,
+      "gitBlobSha": "bad2bdb2c6045d1d1f51a0cdcaf627e52248aa29"
+    },
+    {
+      "path": "tests/test_llm_gp_prior.py",
+      "mode": "100644",
+      "size": 3439,
+      "gitBlobSha": "18e48c2b44d605fd5fab0db39b9a313fc9aa42a6"
+    },
+    {
+      "path": "tests/test_mo_optimizer.py",
+      "mode": "100644",
+      "size": 2814,
+      "gitBlobSha": "d2c5d3fcb6ed12eedb05843875af160efc68fee2"
+    },
+    {
+      "path": "tests/test_network_diagnostic_audit.py",
+      "mode": "100644",
+      "size": 4602,
+      "gitBlobSha": "faff9c0fcde1cd0f8ea317b1eec354382a92ed68"
+    },
+    {
+      "path": "tests/test_pareto.py",
+      "mode": "100644",
+      "size": 724,
+      "gitBlobSha": "0e967893e915ca7c6c2f7ca90d24e56bc3f885c7"
+    },
+    {
+      "path": "tests/test_prompt_only_initialization.py",
+      "mode": "100644",
+      "size": 7007,
+      "gitBlobSha": "7640ca2c4fe89680c63e594350fcc5649f3353b4"
+    },
+    {
+      "path": "tests/test_prompt_v31.py",
+      "mode": "100644",
+      "size": 1871,
+      "gitBlobSha": "c9f7877a947a6c0b2c2ce5ca69551d4dcf3ed8f7"
+    },
+    {
+      "path": "tests/test_pybamm_compat.py",
+      "mode": "100644",
+      "size": 2076,
+      "gitBlobSha": "ecf27bb4933c1c2d5927e5d10a9c1e807bebcc58"
+    },
+    {
+      "path": "tests/test_quality_initialization.py",
+      "mode": "100644",
+      "size": 9478,
+      "gitBlobSha": "a979e0673ca990a56cc6aaee1513bab9906a7a5b"
+    },
+    {
+      "path": "tests/test_region_action_audit.py",
+      "mode": "100644",
+      "size": 12908,
+      "gitBlobSha": "f75186450b51eb1c5ed58317d1774ce20ea83a00"
+    },
+    {
+      "path": "tests/test_region_action_wire.py",
+      "mode": "100644",
+      "size": 9597,
+      "gitBlobSha": "807a0938a224c7533b35d53777b73c1769a4b3f8"
+    },
+    {
+      "path": "tests/test_region_candidate_advice.py",
+      "mode": "100644",
+      "size": 17937,
+      "gitBlobSha": "87b070285e3da01e96b0f210548acacb4e7d8a68"
+    },
+    {
+      "path": "tests/test_region_candidate_advice_hardening.py",
+      "mode": "100644",
+      "size": 4808,
+      "gitBlobSha": "898d2c0b3f4022df026adedbdd15f6e3d91357ce"
+    },
+    {
+      "path": "tests/test_region_catalog.py",
+      "mode": "100644",
+      "size": 33900,
+      "gitBlobSha": "17d22008d07240397014bb62b984959d8865520b"
+    },
+    {
+      "path": "tests/test_region_competition.py",
+      "mode": "100644",
+      "size": 13073,
+      "gitBlobSha": "a7db0aba4089259119356ff3d75c1ddd3da2ac38"
+    },
+    {
+      "path": "tests/test_region_decision_evidence.py",
+      "mode": "100644",
+      "size": 18956,
+      "gitBlobSha": "d68154a90792babfbbf2e0c660cd0444dcfe831f"
+    },
+    {
+      "path": "tests/test_region_dynamic_evidence.py",
+      "mode": "100644",
+      "size": 15046,
+      "gitBlobSha": "e9aaeb3499eea56c225eba550523e5965a5a5ffe"
+    },
+    {
+      "path": "tests/test_region_failure_audit.py",
+      "mode": "100644",
+      "size": 7345,
+      "gitBlobSha": "2379a49a6e63d172817a1c19c75809bbb736e965"
+    },
+    {
+      "path": "tests/test_region_fairness.py",
+      "mode": "100644",
+      "size": 9170,
+      "gitBlobSha": "b51583fee1ac412d5003a5aaa1d84f2292ab28c3"
+    },
+    {
+      "path": "tests/test_region_json_wire.py",
+      "mode": "100644",
+      "size": 3306,
+      "gitBlobSha": "9131389e990e5b7d20e6de8c886d2aa014cee1dc"
+    },
+    {
+      "path": "tests/test_region_numeric_repairs.py",
+      "mode": "100644",
+      "size": 2119,
+      "gitBlobSha": "fd99ce42da222a4acf06bc5a09cb9e6b9d2916c4"
+    },
+    {
+      "path": "tests/test_region_payload_repairs.py",
+      "mode": "100644",
+      "size": 6902,
+      "gitBlobSha": "577125c1433025c04403e0219326cc3e846b2fd8"
+    },
+    {
+      "path": "tests/test_region_request_deadlines.py",
+      "mode": "100644",
+      "size": 2609,
+      "gitBlobSha": "ec67a90f96af6c633f0326b9ee5891a7837d769f"
+    },
+    {
+      "path": "tests/test_region_request_policy.py",
+      "mode": "100644",
+      "size": 6147,
+      "gitBlobSha": "b1ff6877bbdcf72d0fb4a08fb8e60ac64b952c01"
+    },
+    {
+      "path": "tests/test_region_request_worker.py",
+      "mode": "100644",
+      "size": 10765,
+      "gitBlobSha": "cc3a1c33626827116e3f26615928de57bdaa917d"
+    },
+    {
+      "path": "tests/test_region_signed_residuals.py",
+      "mode": "100644",
+      "size": 9088,
+      "gitBlobSha": "ea71da3babec971ac912dc7bdc9431d74dff3361"
+    },
+    {
+      "path": "tests/test_region_stream_validation.py",
+      "mode": "100644",
+      "size": 16975,
+      "gitBlobSha": "95fc935b4f1a0e72804d0fa78827019d5149ffa0"
+    },
+    {
+      "path": "tests/test_region_thinking_controls.py",
+      "mode": "100644",
+      "size": 11151,
+      "gitBlobSha": "0d7291db7837a946cd1a49474fc03a27484ac7c1"
+    },
+    {
+      "path": "tests/test_region_transport_repairs.py",
+      "mode": "100644",
+      "size": 10718,
+      "gitBlobSha": "cc561b3ab6ebed9ac888040bfa0064eff14fd81f"
+    },
+    {
+      "path": "tests/test_region_transport_validation.py",
+      "mode": "100644",
+      "size": 25296,
+      "gitBlobSha": "26e2c441a4f34f131fd99372d9d5ced0d26586b2"
+    },
+    {
+      "path": "tests/test_rejection_initialization.py",
+      "mode": "100644",
+      "size": 11807,
+      "gitBlobSha": "d32796047b825714d774865f9b5981e8b9a5da44"
+    },
+    {
+      "path": "tests/test_responses_reasoning_audit.py",
+      "mode": "100644",
+      "size": 5752,
+      "gitBlobSha": "18140e4d157d1fe0473887a0c75431962741aa2f"
+    },
+    {
+      "path": "tests/test_responses_reasoning_control.py",
+      "mode": "100644",
+      "size": 9053,
+      "gitBlobSha": "d7e927de40d225e02c7d2495c420fd5118e65d86"
+    },
+    {
+      "path": "tests/test_responses_reasoning_diagnostic.py",
+      "mode": "100644",
+      "size": 22589,
+      "gitBlobSha": "22ebe85a444099742df897900cd7a27df7ec647d"
+    },
+    {
+      "path": "tests/test_responses_sse.py",
+      "mode": "100644",
+      "size": 11722,
+      "gitBlobSha": "9b37afc1ed1fe195157915b4dbb4425b009b5512"
+    },
+    {
+      "path": "tests/test_responses_stream_audit.py",
+      "mode": "100644",
+      "size": 7543,
+      "gitBlobSha": "85b8cb07f032447d16f057d190d214b9f6e260d1"
+    },
+    {
+      "path": "tests/test_responses_stream_controls.py",
+      "mode": "100644",
+      "size": 9549,
+      "gitBlobSha": "9d3fb83dcf0e2290ca9332d2c1946ef4a1f6aaf7"
+    },
+    {
+      "path": "tests/test_scalarization.py",
+      "mode": "100644",
+      "size": 1919,
+      "gitBlobSha": "31110499757a8f8d5f2362d4b01edf93a6ae2f74"
+    },
+    {
+      "path": "tests/test_screening_history.py",
+      "mode": "100644",
+      "size": 10313,
+      "gitBlobSha": "5a30753726410c74ac87f14a140dcf3ae4637e71"
+    },
+    {
+      "path": "tests/test_single_objective.py",
+      "mode": "100644",
+      "size": 4072,
+      "gitBlobSha": "2c26a43f810942dbcf696d42d08a611643ed9932"
+    },
+    {
+      "path": "tests/test_staged_quality_initialization.py",
+      "mode": "100644",
+      "size": 4741,
+      "gitBlobSha": "8ef058e89cc1c6951621dc9fcd864b07822e0279"
+    },
+    {
+      "path": "tests/test_warmstart_adoption.py",
+      "mode": "100644",
+      "size": 3940,
+      "gitBlobSha": "ea9a2df956a516f4e1789327b32aa36f533ec166"
+    },
+    {
+      "path": "tests/test_warmstart_trial_cache_audit.py",
+      "mode": "100644",
+      "size": 2567,
+      "gitBlobSha": "faf3daeb7f37e5867c2e473a13e85e1e711f3baf"
+    },
+    {
+      "path": "tests/test_warmstart_trial_failfast.py",
+      "mode": "100644",
+      "size": 15732,
+      "gitBlobSha": "50b22db7b378bb0eb03ea82cefb647a37ab72eb7"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/classical-retained.tar.zst.part001",
+      "mode": "100644",
+      "size": 13668773,
+      "gitBlobSha": "5d4d47fb52d8c628d4950d306b1618f1141768a1"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/factorial.tar.zst.part001",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "a6d8998dd4da9d1f15855fce7b2134da39b269f6"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/factorial.tar.zst.part002",
+      "mode": "100644",
+      "size": 43001169,
+      "gitBlobSha": "c243e687cd68ea468594b3fd393ce53de92d740f"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/fresh-retained.tar.zst.part001",
+      "mode": "100644",
+      "size": 36403934,
+      "gitBlobSha": "213cb8ad153518255ce64f4900f38ca55b0c1e87"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/hv-and-evidence.tar.zst.part001",
+      "mode": "100644",
+      "size": 33179,
+      "gitBlobSha": "b88682dbfd0b9283aeb5e522ffd3695ef9eea001"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-research-records-filtered.tar.zst.part001",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "9a9cc3ada4d024f5b663921b79dc48c6fe5aac54"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-research-records-filtered.tar.zst.part002",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "050a15760245393f8b42a936573491266f2e84ad"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-research-records-filtered.tar.zst.part003",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "7689597b33f7e8e28d842e0e8382d88dd383d7ad"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-research-records-filtered.tar.zst.part004",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "4d1ea365b8584bcbcc69bd79ea841c7447eefab5"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-research-records-filtered.tar.zst.part005",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "a97a94702bac28bcbaed0c7281fc0d72e1921bbe"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-research-records-filtered.tar.zst.part006",
+      "mode": "100644",
+      "size": 49727724,
+      "gitBlobSha": "08dcc83c1a4851277d9d4e193a3a96b44d4a0254"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part001",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "dccfa8dcfd34b7af4e903a18c709403193c1a8d8"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part002",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "0ce6b51b1e6a89af97c3f726a4f0805fc1495c7d"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part003",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "af2be40b361c388e6d0c34abdc0de827fc809b93"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part004",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "38fc5171998e19a06890c7cca880898986ed0e27"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part005",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "553f534542dde788a4e865e8e31ceda5945f36ea"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part006",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "6f06d5e670cbb909cbaeec4637029e1ea1fc6178"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part007",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "0c7407381c7ca52e5080eafcccb319eff1c4c156"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part008",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "f5b18f976f1cfc50ed41d2dc4a1985902ea1b83c"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part009",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "832e518bfd5a63319e5ab4fa308033093b00d02f"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part010",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "ea7665da1bf04aae66ff6998896805703eeeaedc"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part011",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "27d854bb0bd5b676a75c47e0fc440a3a43754b42"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part012",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "c1c131e85ccec1256229adfd783481a6165fd63a"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part013",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "f5a6598aaf98864fcc295a40d803a81df661a0d3"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part014",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "817c06814d6d8877083a5e702cc88af292c4c4ec"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part015",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "9fd1ce8676265e8afcc12aeb8dbd31bf5e32d30f"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part016",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "67a51e41639c57fe68a787b8b10d6e742f50372a"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part017",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "9405695070f772899c7d128d6e0934ce4da2ea4c"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part018",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "c15586493d3eb5d76dcad621c4381a225d5d7e80"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part019",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "ef15792c2dc45ee31788476d3d1975dd4bb5818c"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part020",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "dc8ea57b0b71c8dae9028843d7af1b3b8ef98053"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part021",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "9cf35b0b5ab50199b0df092ef9277ded6acaa803"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part022",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "eb1aab6cb244d27fe9aa0824d622c7d392cfd337"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part023",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "84459d181e76170d5849775b970ecdd3457fb417"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part024",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "1235d96e659b0d447d66680761b03a511aa56698"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part025",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "6e1bf8312d51a70d66e2f2d57162bbaeb443357f"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part026",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "0d930fb4b73209ecb3bf9eaea25e42b9c04ae1fe"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part027",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "ad2619ecc552cf3538242c7457c27a398a5c2a07"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part028",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "4e72f2248ec3915dafef49fafc0060716314f029"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part029",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "474d3f8484b4188451edf66bd8fc9e3dbed01f47"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part030",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "4842f6f034f763e37b2865d843363c93cd018e7d"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part031",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "3661111f8f871f186fdd93079ae7f6700ddfd929"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part032",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "dec64d9da77dd2e287fa49734e07d1e42fb89a3a"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part033",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "77d673981734ea227231186d6571d30564ccef58"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part034",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "3c481e1747dc7511ae197d933b1aabe1416d86b3"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part035",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "3553681ceee423a9827fcffae1e05b5e06415d4d"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part036",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "b5cad3b0e64faa542613856117500671294c643a"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part037",
+      "mode": "100644",
+      "size": 50331648,
+      "gitBlobSha": "045828093531abc92047ffe51090f2297dc64b22"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/other-runs.tar.zst.part038",
+      "mode": "100644",
+      "size": 16625353,
+      "gitBlobSha": "92e397cf18fd58430e0830cae03e87ddd8524211"
+    },
+    {
+      "path": "experiment-archives/2026-11-11/recovered-long-paths.tar.zst.part001",
+      "mode": "100644",
+      "size": 945525,
+      "gitBlobSha": "6e6594ff1a9d1d0d66bfe0682ea8671e49428405"
+    }
+  ]
+}

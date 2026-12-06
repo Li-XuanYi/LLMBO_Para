@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "window_s": 60,
+      "shared_initialization_and_first_context_passed": true,
+      "weights_identical": true
+    },
+    {
+      "window_s": 300,
+      "shared_initialization_and_first_context_passed": true,
+      "weights_identical": true
+    },
+    {
+      "window_s": 600,
+      "shared_initialization_and_first_context_passed": true,
+      "weights_identical": true
+    }
+  ],
+  "max_independent_HV_error": 4.440892098500626e-16,
+  "max_independent_RMSE_error": 8.881784197001252e-16,
+  "actual_optimization_counts": {
+    "DFN": 1392,
+    "API": 45
+  },
+  "analysis_API_DFN_calls": 0
+}

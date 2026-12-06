@@ -1,0 +1,137 @@
+{
+  "generated_utc": "2026-12-03T09:14:45.432670+00:00",
+  "source": "D:\\A\u79d1\u7814\u76f8\u5173\\\u53c2\u6570\u8bc6\u522b\\experiments\\03_llm_comparison\\analysis\\formal-v1-final-20261122\\per_seed_metrics.csv",
+  "source_sha256": "997ff2e30a2bbcedd8c2f3b03f2b085ae89ae995e58058afdb9be0dacb05d25a",
+  "arm": "A11",
+  "display_order": [
+    "kimi-k3.1-pro",
+    "gemini-4-hydrogen",
+    "grok-4.7",
+    "deepseek-v4-pro",
+    "gpt-6.1-sol",
+    "deepseek-v4.1-flash"
+  ],
+  "metrics": [
+    {
+      "field": "initial_HV",
+      "higher_is_better": true
+    },
+    {
+      "field": "HV_AUC_rounds_0_10",
+      "higher_is_better": true
+    },
+    {
+      "field": "HV_at_198_DFN_calls",
+      "higher_is_better": true
+    },
+    {
+      "field": "IGD_plus",
+      "higher_is_better": false
+    },
+    {
+      "field": "representative_voltage_RMSE_mV",
+      "higher_is_better": false
+    },
+    {
+      "field": "representative_temperature_RMSE_K",
+      "higher_is_better": false
+    }
+  ],
+  "normalization": "fixed to the original eight-model panel and seed subset; reverse errors",
+  "normalization_reference_models": [
+    "kimi-k3.1-pro",
+    "gemini-4-hydrogen",
+    "grok-4.7",
+    "deepseek-v4-pro",
+    "gpt-6.1-sol",
+    "deepseek-v4.1-flash",
+    "claude-opus-5-5",
+    "glm-5.3-flash"
+  ],
+  "displayed_models": [
+    "kimi-k3.1-pro",
+    "gemini-4-hydrogen",
+    "grok-4.7",
+    "deepseek-v4-pro",
+    "gpt-6.1-sol",
+    "deepseek-v4.1-flash"
+  ],
+  "composite_score": false,
+  "model_colors": {
+    "kimi-k3.1-pro": "#7C922E",
+    "gemini-4-hydrogen": "#8A62BA",
+    "grok-4.7": "#33373C",
+    "deepseek-v4-pro": "#3456C0",
+    "gpt-6.1-sol": "#16997F",
+    "deepseek-v4.1-flash": "#6D9BDE"
+  },
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.3",
+  "subsets": {
+    "set_B_446704_211290_713332": {
+      "seeds": [
+        446704,
+        211290,
+        713332
+      ],
+      "n_rows": 18,
+      "mixed_provider_models": [
+        "gpt-6.1-sol"
+      ],
+      "average_profile": [
+        0.5872722631666212,
+        0.4613094693125828,
+        0.582383464691099,
+        0.7449842462383227,
+        0.7810644127631826,
+        0.6326081112242484
+      ],
+      "layout_qc": {
+        "heatmap": {
+          "text_items": 51,
+          "outside_canvas": [],
+          "text_overlaps": []
+        },
+        "radar": {
+          "text_items": 44,
+          "outside_canvas": [],
+          "text_overlaps": []
+        }
+      },
+      "normalization_reference_rows": 24,
+      "best_by_metric": {
+        "initial_HV": [
+          "grok-4.7"
+        ],
+        "HV_AUC_rounds_0_10": [
+          "gemini-4-hydrogen"
+        ],
+        "HV_at_198_DFN_calls": [
+          "kimi-k3.1-pro"
+        ],
+        "IGD_plus": [
+          "kimi-k3.1-pro"
+        ],
+        "representative_voltage_RMSE_mV": [
+          "kimi-k3.1-pro"
+        ],
+        "representative_temperature_RMSE_K": [
+          "kimi-k3.1-pro"
+        ]
+      }
+    }
+  },
+  "files": {
+    "set_B_446704_211290_713332\\A11_heatmap.pdf": "4178b757e585cb6c68c9e57fa08ea8b500b70fd4e4bb255062ba0096d797552d",
+    "set_B_446704_211290_713332\\A11_heatmap.png": "127145073523e2f71aaf01bab3d84166db7c89882419a91ca10aca9d6e0a172f",
+    "set_B_446704_211290_713332\\A11_heatmap.svg": "5907aaac84e3e4c25b53170155b819de0dac1c28a89b826d6460903be2dcad73",
+    "set_B_446704_211290_713332\\A11_heatmap_preview.png": "e4931e65abc61c0fc79285a90e514eadde9f95a3590e3d62066811e7961f39c8",
+    "set_B_446704_211290_713332\\A11_radar.pdf": "1d7f80bec22d0a2b868b78143fd9f8cdbad049692e0a392861e4a83fab80d07e",
+    "set_B_446704_211290_713332\\A11_radar.png": "7c504691dde62e64438fd9a84ed54193ce438eac864712ad92cbfecd4514b896",
+    "set_B_446704_211290_713332\\A11_radar.svg": "070aa4214f3e78112caf8a11eaa453982a9533fbb0ad0940ee47c495c4b20731",
+    "set_B_446704_211290_713332\\A11_radar_preview.png": "2d265149aefe11c34f5e77acfe6d06fb14a645a02856fcc51bbebab8ec13d438",
+    "set_B_446704_211290_713332\\figure_captions.txt": "e86c28f27d80bfca7aa4089e771af75bf79937d241820fc7ec771e13b518d0e8",
+    "set_B_446704_211290_713332\\metric_summary.csv": "7b4d884b99db93f34a494000e4251d5f1abc033a4eed93c728168c8b189b4baa",
+    "set_B_446704_211290_713332\\source_rows_A11.csv": "8e9c4c7033db6c9107ebe9ed2db909ee025033dbf562e7bc284b4ea621e54987"
+  }
+}

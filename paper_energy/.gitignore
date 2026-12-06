@@ -1,0 +1,10 @@
+tmp/
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg

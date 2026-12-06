@@ -1,0 +1,38 @@
+[
+  {
+    "file": "scripts/et_factorial_worker.py",
+    "frozen_sha256": "9530854d12b253f598fce201e11bb7943a1a6bfb3eab9a1e87d5983e160a209c",
+    "snapshot_sha256": "9530854d12b253f598fce201e11bb7943a1a6bfb3eab9a1e87d5983e160a209c",
+    "identical": true
+  },
+  {
+    "file": "src/llmbo_para/electrothermal_lgbo.py",
+    "frozen_sha256": "76c3d82e700e88407facf37083080f262558229694c452759b017059d8a0315b",
+    "snapshot_sha256": "c3533bdf995c09102ab9a1df44a93e82cea11d01f6f0fadd6b553fecb798d817",
+    "identical": false
+  },
+  {
+    "file": "src/llmbo_para/electrothermal_llm.py",
+    "frozen_sha256": "ff0b24e70841bce854502cdffa682afcd63824a48cc4764133a8ceefad052a44",
+    "snapshot_sha256": "af506f431e0bcfd935eab41f7c0271134b12808aa2c9ac0b4b926f4946898b41",
+    "identical": false
+  },
+  {
+    "file": "src/llmbo_para/scalarization.py",
+    "frozen_sha256": "a625691306bdd787e3b57ab02e92e8eec71b5e796f8c79cb355fe9ccc7cd4da0",
+    "snapshot_sha256": "91450900ad859bc8bba2e3b1864e3df6f539630488822e085e2dc3339261c05e",
+    "identical": false
+  },
+  {
+    "file": "src/llmbo_para/mo_optimizer.py",
+    "frozen_sha256": "5bed7e477b16b45404210f3f76c02b1f8aec83665e42689aa5b3b4b46ea7f1f2",
+    "snapshot_sha256": "52dcaff0293d4ea7bcf6b73b4912181b7b52cf1167199548551df9b41185752b",
+    "identical": false
+  },
+  {
+    "file": "src/llmbo_para/prompts/region_preference_lgbo_v2_electrothermal.txt",
+    "frozen_sha256": "1ac26c3de5301821e89ef463e03f52f30fa05cf662a98d6a4349020a9c841e74",
+    "snapshot_sha256": "1ac26c3de5301821e89ef463e03f52f30fa05cf662a98d6a4349020a9c841e74",
+    "identical": true
+  }
+]

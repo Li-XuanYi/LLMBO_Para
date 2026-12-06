@@ -1,0 +1,117 @@
+\documentclass[final,5p,twocolumn]{elsarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs,tabularx,array}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{stfloats}
+\usepackage[checkfloat,nospread]{flushend}
+\usepackage{hyperref}
+
+\journal{Energy}
+\hypersetup{hidelinks,pdftitle={LLM-informed multiobjective Bayesian optimization for electrochemical-thermal parameter identification of lithium-ion batteries}}
+\newcommand{\refnote}[1]{\cite{#1}}
+\newcommand{\Rfit}{\mathcal R}
+\newcommand{\Dhist}{\mathcal D}
+\newcommand{\Pset}{\mathcal P}
+\newcommand{\E}{\mathbb E}
+\setlist{nosep,leftmargin=*,topsep=4pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+\setcounter{dbltopnumber}{2}
+\setcounter{dblbotnumber}{2}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\jot}{2pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 2pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 2pt}%
+}
+\raggedbottom
+\widowpenalty=3000
+\clubpenalty=3000
+\displaywidowpenalty=3000
+\SetAlFnt{\small}
+\SetAlCapFnt{\small\bfseries}
+\SetAlCapNameFnt{\small\bfseries}
+\SetAlgoCaptionSeparator{.}
+\SetAlgoSkip{smallskip}
+\setlength{\algomargin}{1.2em}
+\SetKwInput{KwIn}{Input}
+\SetKwInput{KwOut}{Output}
+\DontPrintSemicolon
+
+% Keep the Elsevier front matter compact, without abstract separator rules.
+\makeatletter
+\long\def\MaketitleBox{%
+  \resetTitleCounters
+  \begingroup
+  \def\baselinestretch{1}%
+  {\centering\fontsize{16}{18.5}\selectfont\bfseries\@title\par}%
+  \vskip8pt
+  {\centering\normalsize\elsauthors\par}%
+  \ifx\elsaddress\@empty\else
+    \vskip4pt{\centering\footnotesize\itshape\elsaddress\par}%
+  \fi
+  \vskip8pt
+  \endgroup
+}
+\renewenvironment{abstract}{%
+  \global\setbox\absbox=\vbox\bgroup
+  \hsize=\textwidth\advance\hsize by -\columnsep\divide\hsize by 2
+  \normalsize\normalfont
+  \noindent\textbf{Abstract}\par\nobreak\vskip3pt
+  \noindent\ignorespaces
+}{\par\egroup}
+\renewenvironment{keyword}{%
+  \global\setbox\keybox=\vbox\bgroup
+  \hsize=\textwidth\advance\hsize by -\columnsep\divide\hsize by 2
+  \normalsize\normalfont\def\baselinestretch{1}%
+  \parskip\z@\noindent\textbf{Keywords: }\raggedright
+  \def\sep{\unskip;\space}\ignorespaces
+}{\par\egroup}
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {11pt plus 2pt minus 2pt}{5pt plus 1pt minus 1pt}%
+  {\normalfont\normalsize\bfseries\boldmath}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {9pt plus 2pt minus 2pt}{4pt plus 1pt minus 1pt}%
+  {\normalfont\normalsize\itshape}}
+\makeatother
+
+\begin{document}
+\begin{frontmatter}
+\title{LLM-informed multiobjective Bayesian optimization for electrochemical-thermal parameter identification of lithium-ion batteries}
+\author{Tao Kuang}
+\author{Xuanyi Li}
+\author{Bingchuan Wang}
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+\begin{keyword}
+Lithium-ion battery \sep Parameter identification \sep Electrochemical-thermal model \sep Multiobjective Bayesian optimization \sep Large language model
+\end{keyword}
+\end{frontmatter}
+\unvbox\absbox\par\vskip3pt
+\unvbox\keybox\par\vskip6pt
+\input{sections/01_introduction}
+\input{sections/02_model_problem}
+\input{sections/03_proposed_method}
+\input{sections/04_experiments}
+\input{sections/05_conclusion}
+\bibliographystyle{elsarticle-num}
+\bibliography{references/references}
+\clearpage
+\input{sections/appendix_a}
+\end{document}
