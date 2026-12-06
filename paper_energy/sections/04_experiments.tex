@@ -34,27 +34,26 @@ Performance is assessed using HV and the voltage and temperature RMSEs defined i
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=0.98\textwidth]{figures/selected_results/exp2/optimizer_comparison.pdf}
-\caption{Optimizer comparison: (a) final-HV distributions across 12 paired runs; (b) mean cumulative HV with $\pm$SEM bands across four runs.}\label{fig:optimizer_results}
+\caption{Optimizer comparison: (a) final-HV distributions across 12 paired runs; (b) mean cumulative HV with $\pm$SEM bands across 12 runs.}\label{fig:optimizer_results}
 \end{figure*}
 
 Five baselines are selected to examine different ways of allocating expensive simulations. Conventional BO uses the same decomposition-based backbone without LLM assistance, isolating the effect of language-informed search. qLogEHVI directly targets expected improvement in dominated hypervolume,\refnote{EHVI2020} using a logarithmic formulation for numerical stability.\refnote{R22} JES-LB selects evaluations through a lower-bound approximation to information gain about the Pareto set and front.\refnote{R23} STAGE-BO samples posterior Pareto fronts, targets gaps in the observed front, and solves adaptive $\varepsilon$-constraint subproblems using constrained EI.\refnote{R24} MOBO-OSD constructs orthogonal search directions and selects batches from different estimated Pareto regions.\refnote{R25} These baselines test whether LLM guidance adds value beyond scalarization alone and how it compares with explicit front improvement, uncertainty reduction, and structured front exploration.
 
 All six methods use identical observations, bounds, physical feasibility checks, and simulation budgets over the same 12 runs. The four external MOBO baselines retain all 16 numerical initialization observations for surrogate training; the BO backbone uses the selected eight. qLogEHVI uses $q=1$ and 128 Monte Carlo samples. JES-LB uses ten posterior samples with six Pareto points each and 2048 search points; both acquisitions use eight optimization restarts and 128 raw starts. STAGE-BO uses a population of 300 over 50 generations for posterior-front search. MOBO-OSD uses batches of four and 20 search directions, truncating the last batch to the remaining budget.
 
-Across the four displayed trajectories, LLMBO-MO enters sequential search with a mean HV of 0.9643, compared with 0.8761 for the shared numerical initialization (Fig.~\ref{fig:optimizer_results}b). The gap narrows as the other optimizers use the evaluation budget: at 78 DFN solves, STAGE-BO reaches 0.9544 and LLMBO-MO 0.9689; at the budget endpoint, their mean HVs are 0.9807 and 0.9876, respectively. These trajectories show the early contribution of the LLM-informed initial design and subsequent front improvement. In the three-run summary in Table~\ref{tab:optimizer_comparison}, LLMBO-MO has the highest mean HV (0.9877) and lowest temperature RMSE (0.00631~K); MOBO-OSD has the lowest voltage RMSE (1.436~mV). Relative to BO in this table, LLMBO-MO raises mean HV from 0.9538 to 0.9877 and reduces voltage and temperature RMSE by 33.6\% and 86.0\%, respectively.
+Across the 12 trajectories, LLMBO-MO enters sequential search with a mean HV of 0.9643, compared with 0.8761 for the shared numerical initialization (Fig.~\ref{fig:optimizer_results}b). The gap narrows as the other optimizers use the evaluation budget: at 78 DFN solves, STAGE-BO reaches 0.9544 and LLMBO-MO 0.9689; at the budget endpoint, their mean HVs are 0.9807 and 0.9876, respectively. These trajectories show the early contribution of the LLM-informed initial design and subsequent front improvement. In the 12-run summary in Table~\ref{tab:optimizer_comparison}, LLMBO-MO has the highest mean HV (0.9877) and lowest temperature RMSE (0.00631~K); MOBO-OSD has the lowest voltage RMSE (1.436~mV). Relative to BO in this table, LLMBO-MO raises mean HV from 0.9538 to 0.9877 and reduces voltage and temperature RMSE by 33.6\% and 86.0\%, respectively.
 
-The response errors distinguish front quality from the location of the balanced solution. In the three-run summary, MOBO-OSD attains the lowest voltage RMSE, whereas LLMBO-MO attains the lowest temperature RMSE. This separation is consistent with the coupled model: voltage fitting constrains active-material availability and transport, while temperature fitting also depends on heat generation, thermal storage, and cooling. The methods can therefore locate different compromises even when their HV values are close. The 12-run distributions in Fig.~\ref{fig:optimizer_results}a also show appreciable run-to-run variation. The component ablation below examines how initialization and subsequent guidance contribute to performance relative to the shared BO backbone.
+The response errors distinguish front quality from the location of the balanced solution. In the 12-run summary, MOBO-OSD attains the lowest voltage RMSE, whereas LLMBO-MO attains the lowest temperature RMSE. This separation is consistent with the coupled model: voltage fitting constrains active-material availability and transport, while temperature fitting also depends on heat generation, thermal storage, and cooling. The methods can therefore locate different compromises even when their HV values are close. The 12-run distributions in Fig.~\ref{fig:optimizer_results}a also show appreciable run-to-run variation. The component ablation below examines how initialization and subsequent guidance contribute to performance relative to the shared BO backbone.
 
 \begin{table}[tbp]
 \centering
-\caption{Optimizer performance over three runs (mean $\pm$ sample SD). Best means are bold.}\label{tab:optimizer_comparison}
+\caption{Optimizer performance over 12 paired runs (mean $\pm$ sample SD). Best means are bold.}\label{tab:optimizer_comparison}
 \scriptsize
 \setlength{\tabcolsep}{2.8pt}
 \input{sections/generated/optimizer_summary.tex}
 \end{table}
 
 
-\FloatBarrier
 \subsection{Ablation study}\label{sec:ablation}
 
 \begin{figure*}[!t]
@@ -82,24 +81,18 @@ Adding regional guidance to the warm-start variant improves all six means: HV in
 \input{sections/generated/ablation_summary.tex}
 \end{table}
 
-\begin{table}[!b]
+\begin{table}[tbp]
 \centering
 \setlength{\abovecaptionskip}{2pt}
 \setlength{\belowcaptionskip}{0pt}
 \caption{Additional ablation metrics over the same 12 paired runs (mean $\pm$ sample SD). Best means are bold.}\label{tab:ablation_additional}
 \scriptsize
 \setlength{\tabcolsep}{2.8pt}
-\renewcommand{\arraystretch}{0.85}
+\renewcommand{\arraystretch}{0.88}
 \input{sections/generated/ablation_additional_summary.tex}
 \end{table}
 
-
-\FloatBarrier
 \subsection{Comparison of different LLMs}\label{sec:llm_comparison}
-
-\makeatletter
-\setlength{\@fptop}{0pt}
-\makeatother
 
 \begin{figure*}[!t]
 \centering
@@ -107,7 +100,7 @@ Adding regional guidance to the warm-start variant improves all six means: HV in
 \caption{Five-axis performance profiles for six LLM backends. Larger values indicate better performance; errors are reversed. The dashed line is the fixed eight-backend mean.}\label{fig:llm_radar}
 \end{figure*}
 
-Six LLM backends are evaluated within the complete LLMBO-MO framework, keeping the identification task, BO settings, prompts, and simulation budget unchanged. The same three paired runs are used for each backend. Figure~\ref{fig:llm_heatmap} reports final HV and response errors, and Fig.~\ref{fig:llm_radar} compares their normalized search and fitting profiles.
+Six LLM backends are evaluated within the complete LLMBO-MO framework, keeping the identification task, BO settings, prompts, and simulation budget unchanged. The same 12 paired runs are used for each backend. Figure~\ref{fig:llm_heatmap} reports final HV and response errors, and Fig.~\ref{fig:llm_radar} compares their normalized search and fitting profiles.
 
 Kimi K3.1 Pro achieves the highest final HV (0.9772) and the lowest voltage and temperature RMSEs (2.425~mV and 0.01608~K). DeepSeek V4.1 Flash reaches the second-highest final HV, 0.9754, despite a lower initial HV than the other displayed backends. Its mean HV increases by 0.0874 after initialization, compared with 0.0371 for Grok 4.7, which starts from the highest initial HV but ends at 0.9692. A strong starting pool therefore does not determine the final ranking. The sequential search can recover from a weaker initial front, depending on the recommendations and their interaction with the evolving GP posterior.
 
@@ -116,14 +109,14 @@ Backend differences also affect the balance between electrical and thermal accur
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=0.90\columnwidth]{figures/selected_results/exp3/A11_route_comparison_heatmap.pdf}
-\caption{Final HV and response RMSE for six LLM backends, averaged over three paired runs. Colors use the fixed eight-backend normalization; labels give unnormalized values.}\label{fig:llm_heatmap}
+\caption{Final HV and response RMSE for six LLM backends, averaged over 12 paired runs. Colors use the fixed eight-backend normalization; labels give unnormalized values.}\label{fig:llm_heatmap}
 \end{figure}
 
 All backends make 51 logical calls per run: one initialization call and 50 regional calls. Table~\ref{tab:llm_cost} reports accumulated request time per logical call, including retries. Gemini averages 13.5~s per call, compared with 30.3~s for Kimi and 118.2~s for Grok. Grok's higher request overhead is not accompanied by better HV or fitting accuracy. Kimi provides the best final fitting results among the displayed backends, whereas Gemini offers shorter request times with higher residual errors. DeepSeek V4 Pro combines near-Kimi voltage accuracy with 17.5~s per call, but its thermal error is larger. Backend selection for this task therefore depends on the required electrical--thermal fitting balance and request-time allowance under the measured service conditions.
 
 \begin{table}[tbp]
 \centering
-\caption{LLM request overhead over the same three paired runs. Each run has 51 logical calls; HTTP attempts include retries.}\label{tab:llm_cost}
+\caption{LLM request overhead over the same 12 paired runs. Each run has 51 logical calls; HTTP attempts include retries.}\label{tab:llm_cost}
 \small
 \setlength{\tabcolsep}{3pt}
 \input{sections/generated/llm_cost_summary.tex}

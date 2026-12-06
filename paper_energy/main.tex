@@ -24,25 +24,36 @@
 \newcommand{\Dhist}{\mathcal D}
 \newcommand{\Pset}{\mathcal P}
 \newcommand{\E}{\mathbb E}
-\setlist{nosep,leftmargin=*,topsep=4pt}
+\setlist{nosep,leftmargin=*,topsep=4pt plus 2pt,itemsep=0pt plus 1.5pt,partopsep=0pt plus 1pt}
 \setlength{\emergencystretch}{1.5em}
-\setlength{\floatsep}{8pt plus 2pt minus 2pt}
-\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
-\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\parskip}{0pt plus 1.2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
 \setcounter{dbltopnumber}{2}
 \setcounter{dblbotnumber}{2}
-\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.78}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\dblfloatpagefraction}{0.78}
 \setlength{\jot}{2pt}
 \AtBeginDocument{%
-  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
-  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
-  \setlength{\abovedisplayshortskip}{3pt plus 2pt}%
-  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayskip}{6pt plus 3pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 3pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 2pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
 }
-\raggedbottom
-\widowpenalty=3000
-\clubpenalty=3000
-\displaywidowpenalty=3000
+\flushbottom
+\widowpenalty=1500
+\clubpenalty=1500
+\displaywidowpenalty=1500
 \SetAlFnt{\small}
 \SetAlCapFnt{\small\bfseries}
 \SetAlCapNameFnt{\small\bfseries}
@@ -83,10 +94,10 @@
   \def\sep{\unskip;\space}\ignorespaces
 }{\par\egroup}
 \renewcommand\section{\@startsection{section}{1}{\z@}%
-  {11pt plus 2pt minus 2pt}{5pt plus 1pt minus 1pt}%
+  {11pt plus 4pt minus 2pt}{5pt plus 2pt minus 1pt}%
   {\normalfont\normalsize\bfseries\boldmath}}
 \renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
-  {9pt plus 2pt minus 2pt}{4pt plus 1pt minus 1pt}%
+  {9pt plus 3pt minus 2pt}{4pt plus 1.5pt minus 1pt}%
   {\normalfont\normalsize\itshape}}
 \makeatother
 
