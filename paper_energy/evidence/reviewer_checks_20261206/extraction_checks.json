@@ -1,0 +1,441 @@
+{
+  "reference_provenance_consistent": true,
+  "selected_vectors": 72,
+  "per_parameter_errors": 432,
+  "window_trace_samples": 14424,
+  "archived_window_rmse_checks": 72,
+  "archived_representative_checks": [
+    {
+      "method": "BO",
+      "seed": 192583,
+      "representative_id": "mo-046cd88d16d2438b9b3cffb90f0e302a",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "BO",
+      "seed": 446704,
+      "representative_id": "mo-5093343668ff263bfe17e0e6888ad6de",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "BO",
+      "seed": 993676,
+      "representative_id": "mo-0817cffb688ba0b9ba80b5db7a2a0054",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "BO",
+      "seed": 713332,
+      "representative_id": "mo-716825683cae104226bce15e40c8eee7",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "BO",
+      "seed": 211290,
+      "representative_id": "mo-183d8d09269d30c535ca3e64249f1d77",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "BO",
+      "seed": 644353,
+      "representative_id": "mo-c4711e46c20e7a9f99a5363a413dee1b",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "BO",
+      "seed": 853734,
+      "representative_id": "mo-0da28759d7e1b9d7d83f1fc87ad7945f",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "BO",
+      "seed": 845958,
+      "representative_id": "mo-b7cd023e12b3cab282046bf3d6a92c19",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "BO",
+      "seed": 245821,
+      "representative_id": "mo-dcbea1b8b8dbfa107824f39f379d3eaf",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "BO",
+      "seed": 328096,
+      "representative_id": "mo-1ff724b57508db7002a64c71a46d63b8",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "BO",
+      "seed": 711237,
+      "representative_id": "mo-f8a0e7909fd49d4e825e70e136f21a74",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "BO",
+      "seed": 673607,
+      "representative_id": "mo-0817cffb688ba0b9ba80b5db7a2a0054",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "LLMBO-MO",
+      "seed": 192583,
+      "representative_id": "mo-f0a86360d105074ac8e4eca656fedb85",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "LLMBO-MO",
+      "seed": 446704,
+      "representative_id": "mo-e58abeb7611dcf54d3941a98420dca61",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "LLMBO-MO",
+      "seed": 993676,
+      "representative_id": "eval-000013-a64f308737bc",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "LLMBO-MO",
+      "seed": 713332,
+      "representative_id": "mo-12fbc504e3149928bc7e0813bc2a30d5",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "LLMBO-MO",
+      "seed": 211290,
+      "representative_id": "mo-45374c71c9a133ece9f5b09490d31a03",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "LLMBO-MO",
+      "seed": 644353,
+      "representative_id": "mo-900dee4966843de16ddeac639c86fbcd",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "LLMBO-MO",
+      "seed": 853734,
+      "representative_id": "mo-ef784056e11d21d36f764af240d3a287",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "LLMBO-MO",
+      "seed": 845958,
+      "representative_id": "mo-c66007f68d7ce056e7da31db5d7e54f2",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "LLMBO-MO",
+      "seed": 245821,
+      "representative_id": "mo-7e30adee644454f7b6e2bd3937487847",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "LLMBO-MO",
+      "seed": 328096,
+      "representative_id": "mo-dac4ec5a62e772680fc274fb53089be9",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "LLMBO-MO",
+      "seed": 711237,
+      "representative_id": "mo-29434d369123f8ccf66039ec285680fc",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "LLMBO-MO",
+      "seed": 673607,
+      "representative_id": "mo-92a107886af7916eae20eb024f54b373",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "qLogEHVI",
+      "seed": 192583,
+      "representative_id": "eval-000001-fa2c0538b8b0",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "qLogEHVI",
+      "seed": 446704,
+      "representative_id": "eval-000001-4dd6f2d88dd6",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "qLogEHVI",
+      "seed": 993676,
+      "representative_id": "eval-000001-4c9c35a44387",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "qLogEHVI",
+      "seed": 713332,
+      "representative_id": "eval-000001-a26c8ab5e1bf",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "qLogEHVI",
+      "seed": 211290,
+      "representative_id": "eval-000001-88b58ab6ef37",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "qLogEHVI",
+      "seed": 644353,
+      "representative_id": "eval-000001-2aaf4e591b1c",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "qLogEHVI",
+      "seed": 853734,
+      "representative_id": "eval-000001-570c41d3dfb4",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "qLogEHVI",
+      "seed": 845958,
+      "representative_id": "eval-000001-f04572fb9895",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "qLogEHVI",
+      "seed": 245821,
+      "representative_id": "eval-000001-5a8431e564d4",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "qLogEHVI",
+      "seed": 328096,
+      "representative_id": "eval-000001-e50b700cc942",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "qLogEHVI",
+      "seed": 711237,
+      "representative_id": "eval-000001-8d07f86ddb1b",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "qLogEHVI",
+      "seed": 673607,
+      "representative_id": "eval-000001-271e06deb605",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "JES-LB",
+      "seed": 192583,
+      "representative_id": "eval-000001-0e89d3102bcb",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "JES-LB",
+      "seed": 446704,
+      "representative_id": "eval-000001-9aaf91fe3a01",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "JES-LB",
+      "seed": 993676,
+      "representative_id": "eval-000001-6774f09ab631",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "JES-LB",
+      "seed": 713332,
+      "representative_id": "eval-000001-ea5c6aeb8dc4",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "JES-LB",
+      "seed": 211290,
+      "representative_id": "eval-000001-6ac0b55aa9e7",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "JES-LB",
+      "seed": 644353,
+      "representative_id": "eval-000001-fe1bc9cc367d",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "JES-LB",
+      "seed": 853734,
+      "representative_id": "eval-000001-f33e96b5d4c1",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "JES-LB",
+      "seed": 845958,
+      "representative_id": "eval-000001-6c137693460f",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "JES-LB",
+      "seed": 245821,
+      "representative_id": "eval-000001-1ba092c34751",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "JES-LB",
+      "seed": 328096,
+      "representative_id": "eval-000001-a93466878186",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "JES-LB",
+      "seed": 711237,
+      "representative_id": "eval-000001-0a9742b9179f",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "JES-LB",
+      "seed": 673607,
+      "representative_id": "eval-000001-d2c649918543",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "STAGE-BO",
+      "seed": 192583,
+      "representative_id": "eval-000001-ca9a552c9b35",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "STAGE-BO",
+      "seed": 446704,
+      "representative_id": "eval-000001-9a0dfe456071",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "STAGE-BO",
+      "seed": 993676,
+      "representative_id": "eval-000001-2b7a6b0156ec",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "STAGE-BO",
+      "seed": 713332,
+      "representative_id": "eval-000001-29fc944b7607",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "STAGE-BO",
+      "seed": 211290,
+      "representative_id": "eval-000001-6c1caaf7d917",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "STAGE-BO",
+      "seed": 644353,
+      "representative_id": "eval-000001-1a24baeb0eeb",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "STAGE-BO",
+      "seed": 853734,
+      "representative_id": "eval-000001-5a3e833b0df9",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "STAGE-BO",
+      "seed": 845958,
+      "representative_id": "eval-000001-118afa786244",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "STAGE-BO",
+      "seed": 245821,
+      "representative_id": "eval-000001-dd767117a1e9",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "STAGE-BO",
+      "seed": 328096,
+      "representative_id": "eval-000001-05971f665bdc",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "STAGE-BO",
+      "seed": 711237,
+      "representative_id": "eval-000001-ec59f4758c35",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "STAGE-BO",
+      "seed": 673607,
+      "representative_id": "eval-000001-dd2a873bb470",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "MOBO-OSD",
+      "seed": 192583,
+      "representative_id": "eval-000001-a25dd9ac902c",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "MOBO-OSD",
+      "seed": 446704,
+      "representative_id": "eval-000001-e939f3f4cff9",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "MOBO-OSD",
+      "seed": 993676,
+      "representative_id": "eval-000001-8289ea16c2fe",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "MOBO-OSD",
+      "seed": 713332,
+      "representative_id": "eval-000001-fd3adbc47a9b",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "MOBO-OSD",
+      "seed": 211290,
+      "representative_id": "eval-000001-573d5a4f0936",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "MOBO-OSD",
+      "seed": 644353,
+      "representative_id": "eval-000001-6b92751bb493",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "MOBO-OSD",
+      "seed": 853734,
+      "representative_id": "eval-000001-c013ddf45ff7",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "MOBO-OSD",
+      "seed": 845958,
+      "representative_id": "eval-000001-d61bc87fa580",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "MOBO-OSD",
+      "seed": 245821,
+      "representative_id": "eval-000001-812a3a966288",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "MOBO-OSD",
+      "seed": 328096,
+      "representative_id": "eval-000001-995320de0f87",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "MOBO-OSD",
+      "seed": 711237,
+      "representative_id": "eval-000001-f395020cb020",
+      "matches_archived_response_metrics": true
+    },
+    {
+      "method": "MOBO-OSD",
+      "seed": 673607,
+      "representative_id": "eval-000001-f7ab8b5a25fc",
+      "matches_archived_response_metrics": true
+    }
+  ]
+}
