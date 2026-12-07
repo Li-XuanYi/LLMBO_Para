@@ -1,10 +1,8 @@
 \appendix
-\section{LLM prompt templates and runtime interfaces}\label{app:prompts}
+\section{LLM prompt templates}\label{app:prompts}
 \raggedright
 
-LLMBO-MO uses separate requests for initial candidate generation and sequential regional guidance. Each request combines a fixed prompt with runtime context and an explicit response contract. The host validates the reply before using it in optimization. The two static prompts below are reproduced verbatim from the source files pinned by the experimental protocol; parameter values, observations, and objective weights are supplied separately.
-
-In JSON mode, the transport appends the instruction \texttt{Return exactly one JSON object matching the supplied response contract.} to each static prompt.
+LLMBO-MO uses separate prompts for initial candidate generation and sequential regional guidance. The two static prompts below are reproduced verbatim from the frozen experimental source. Parameter bounds, operating conditions, objective weights, and evaluation history are supplied separately as dynamic context.
 
 \lstset{basicstyle=\ttfamily\fontsize{6.2}{7.2}\selectfont,breaklines=true,
   breakatwhitespace=false,columns=fullflexible,keepspaces=true,
@@ -13,47 +11,18 @@ In JSON mode, the transport appends the instruction \texttt{Return exactly one J
 
 \subsection{LLM prompt for initial candidate generation}\label{app:warmstart-prompt}
 
-The initialization worker uses the candidate-only interface. Its static prompt is:
+The static prompt for initial candidate generation is:
 \lstinputlisting{evidence/method_snapshot/frozen_f1101/src/llmbo_para/prompts/warm_start_candidates_electrothermal.txt}
 
-The accompanying \texttt{parameters} array specifies the six names, units, bounds, and transforms in Table~\ref{tab:identification_bounds}. Its order is \texttt{eps\_s\_n}, \texttt{eps\_s\_p}, \texttt{D\_s\_n\_ref}, \texttt{D\_s\_p\_ref}, \texttt{C\_th}, and \texttt{G\_th}. The first two coordinates are linear and the remaining four use base-10 logarithms. The \texttt{fit\_rates} field supplies the discharge conditions; \texttt{fixed}, \texttt{property\_law}, and \texttt{conditions\_by\_rate} specify fixed properties, temperature dependence, and initial and boundary conditions. The objectives are rate-averaged voltage RMSE in volts and temperature RMSE in kelvin. A failed simulation provides diagnostic information without creating an objective pair.
+The dynamic context supplies the six parameter definitions, units, bounds, and transforms in Table~\ref{tab:identification_bounds}, together with the discharge rates, fixed model properties, temperature-dependent constitutive laws, and initial and boundary conditions. Evaluated candidates provide rate-averaged voltage and temperature RMSEs and available simulation diagnostics.
 
 \subsection{LLM prompt for weight-conditioned regional guidance}\label{app:regional-prompt}
 
 The sequential search uses the following static regional prompt:
 \lstinputlisting{evidence/method_snapshot/frozen_f1101/src/llmbo_para/prompts/region_preference_lgbo_v2_electrothermal.txt}
 
-The runtime \texttt{context} supplies the current two-component \texttt{weights}, \texttt{objective\_scales} $[0.1,1]$, \texttt{ideal} $[0,0]$, and \texttt{rho\_aug} $0.05$. Thus, the prompt's $q_j=w_j(F_j/s_j-z_j)$ gives precisely Eq.~\eqref{eq:scalarization} because $z_j=0$. Here $z_j$ denotes an objective-space ideal-point component; normalized parameter coordinates are defined separately by Eq.~\eqref{eq:transform}. The regional output describes a rectangle in that transformed parameter space. Equations~\eqref{eq:tilt_density}--\eqref{eq:guided_selection} determine its effect on acquisition; the LLM returns neither fitting targets nor posterior moments.
+The dynamic context contains the current objective weights, the fixed objective scales and zero ideal point used in Eq.~\eqref{eq:scalarization}, evaluated parameter vectors and objective pairs, Pareto information, and voltage and temperature residual summaries at their observation times. Residuals are defined as prediction minus observation. The LLM describes a region in the normalized parameter coordinates of Eq.~\eqref{eq:transform} and supplies its confidence; the effect on candidate selection follows Eqs.~\eqref{eq:tilt_density}--\eqref{eq:guided_selection}.
 
-\subsection{Runtime context and response contracts}\label{app:interfaces}
+\subsection{Candidate screening and simulation accounting}\label{app:execution}
 
-Both requests use \texttt{schema\_version} $2$ and \texttt{parameter\_profile} \texttt{electrothermal\_4e2t}. The \texttt{parameters} array has six objects, each with a string \texttt{name}, string \texttt{unit}, numeric \texttt{lower} and \texttt{upper}, and string \texttt{transform}. The shared fields also include \texttt{fit\_rates} (three strings), \texttt{objective\_order} $[\texttt{F\_U\_V},\texttt{F\_T\_K}]$, \texttt{objective\_scales} (two numbers), \texttt{simulation\_kind}, \texttt{model\_provider}, and \texttt{case\_summaries}. Each rate's summary contains current and ambient-temperature ranges, initial temperature, target-response ranges, sample counts, time spans, units, and a cooling-group identifier.
-
-The \texttt{history} array stores \texttt{evaluation\_id}, a six-number physical \texttt{parameters} vector, \texttt{objectives}, \texttt{complete\_pair\_valid}, and per-rate \texttt{rates}. A valid objective pair has two finite numbers; the rate records contain \texttt{voltage\_valid}, \texttt{temperature\_valid}, \texttt{rmse\_v}, \texttt{rmse\_k}, and a \texttt{failure} diagnostic. Invalid or missing channel errors remain unavailable. The separate \texttt{pareto} array lists the evaluation identifiers and objective pairs of the current non-dominated records.
-
-For initialization, the history contains up to eight Pareto records and the eight most recent evaluations, deduplicated by identifier. \texttt{requested\_candidate\_count} is an integer giving the remaining complete evaluations required for the pool. The worker adds \texttt{sampling\_request}, with integer \texttt{remaining\_unique\_candidates} and Boolean \texttt{require\_novel\_parameters}. The actual response schema is reproduced below. Every listed field is required; additional properties are forbidden at each object level.
-\lstinputlisting{evidence/appendix_interfaces/warmstart_response_schema.json}
-
-The candidate-only response contains no model-returned \texttt{request\_id} or signatures. The host binds it to the immutable request using the run identifier, request ordinal, and SHA-256 digests of the payload, task identity, decoded response, and archived HTTP envelope. It then screens individual parameter vectors for finite values, bounds, fixed-porosity constraints, and duplication. A syntactically valid reply therefore does not bypass physical screening or simulation.
-
-For regional guidance, the history instead combines the four best records under the current scalarization, the best record for each objective, and the three latest evaluations, with duplicate identifiers removed. Each row adds \texttt{normalized\_parameters} (six numbers), \texttt{current\_scalar\_g}, \texttt{weighted\_objective\_evidence}, and \texttt{dynamic\_residuals}. The weighted evidence contains two \texttt{weighted\_components}, their \texttt{max\_component}, the exactly tied \texttt{active\_objectives}, and \texttt{augmented\_scalar}. The \texttt{context} also records target standardization statistics, the incumbent identifier and value, history count and digest, and the four current scalar leaders. \texttt{coordinate\_mapping} specifies the six-parameter order and the linear and logarithmic transformations.
-
-The \texttt{dynamic\_history\_evidence} field defines residuals as prediction minus observation. For each response and rate, \texttt{dynamic\_residuals} records validity, units, simulation start time, the initial residual, the number and mean of all postinitial residuals, and up to eight samples at their actual observation times. When more than eight postinitial samples are available, the displayed indices are $\lfloor j(n-1)/7\rfloor$, $j=0,\ldots,7$; the mean still uses all $n$ samples. Unknown start times and invalid responses retain an explicit status and unavailable summaries.
-
-The regional wire request includes a \texttt{request\_id}: a 64-character hexadecimal SHA-256 digest of the immutable internal request and wire-version identifier, excluding the archival task name. The host removes internal signatures from the wire payload and requires the model to echo this digest exactly. In the schema below, \texttt{<current-request-sha256>} stands for that request-specific constant. All other schema fields are reproduced from the implemented contract.
-\lstinputlisting{evidence/appendix_interfaces/regional_response_schema.json}
-
-Both bound arrays contain exactly six finite JSON numbers in $[0,1]$, following the parameter order above. The host additionally requires \texttt{lb[d]} $<$ \texttt{ub[d]} in every dimension, and a finite numeric \texttt{confidence} in $[0,1]$; Boolean values are rejected. Abstention is represented exactly as follows, with the current digest substituted:
-\begin{lstlisting}
-{"request_id":"<current-request-sha256>",
- "region":{"kind":"none"}}
-\end{lstlisting}
-The decoder rejects unexpected fields, except for the exact inert provider marker \texttt{"type":"json\_object"}, which is tolerated outside the region object. A mismatched digest invalidates the entire regional reply.
-
-\subsection{Prompt execution and fallback mechanism}\label{app:execution}
-
-Initialization permits at most three logical LLM requests and processes at most 48 proposed candidates to obtain 16 complete candidate evaluations. Processing stops when the pool is complete; Sobol candidates fill any shortfall. The host's 64-attempt guard limits unsuccessful pool construction, while the execution budget separately limits actual simulation expenditure. Every attempted solve is archived and charged. The quality-gated maximin rule then selects eight observations for GP initialization, as described in Section~\ref{sec:warmstart}.
-
-Regional guidance is requested once per sequential round after fixing the weights, GP, and candidate pool. The host samples 32 Sobol anchors within an accepted rectangle, removes physically infeasible anchors, and uses uniform weights over those retained. Invalid or stale replies, abstention, zero confidence, an empty feasible anchor set, or regional posterior variance at or below $10^{-12}$ yield ordinary EI. Otherwise, the covariance-based mean adjustment is bounded by $c_t\sigma_t$ and leaves observations, regression targets, and posterior variance unchanged. Each round constructs its preference from the current posterior.
-
-Transport failures are handled separately from regional abstention. In the backend comparison, the campaign wrapper permits up to five retries after the initial HTTP attempt for timeouts, transport errors, HTTP 408/429, and server errors. Backoff intervals are 3, 8, 15, 25, and 40~s, subject to the request deadline and recorded retry headers. All physical attempts are charged; a terminal failure supplies no usable guidance. The original frozen scientific worker itself performs no automatic transport retry. These transport controls leave the prompt text, output contracts, and numerical optimization rule unchanged.
+Initialization screens at most 48 LLM-proposed parameter vectors to construct a pool of 16 complete candidate evaluations; 48 is the proposal cap, not the number of simulated candidates. Proposals rejected for invalid values, physical infeasibility, or duplication consume no DFN solves. Each complete evaluation covers all three discharge rates, corresponding to 48 rate-level solves for the 16-candidate pool. The 50 sequential evaluations have a nominal allocation of 150 additional solves, giving the 198-solve budget in Section~\ref{sec:setup}; every attempted solve, including a failed rate-level solve, is charged to this budget. All 16 initialization evaluations remain in the simulation archive and budget accounting, while eight are selected for initial GP training by the quality-gated maximin rule in Section~\ref{sec:warmstart}.

@@ -2,7 +2,9 @@
 
 \subsection{Experimental setup}\label{sec:setup}
 
-Synthetic voltage and temperature observations are generated without added noise using the coupled DFN--thermal model in Section~\ref{sec:model} and the Chen2020 base parameterization.\refnote{R3} For a nominal capacity of 5~Ah, the 0.5C, 1C, and 2C discharge rates correspond to 2.5, 5, and 10~A. Both responses are sampled every 10~s over a 60-s window, with initial and ambient temperatures of 300.15 and 298.15~K. The model is solved with IDAKLU using eight mesh points in each spatial domain and relative and absolute tolerances of $10^{-6}$. Preliminary tests comparing 60-, 300-, and 600-s windows yielded higher normalized HV and lower within-window fitting errors with 60~s, motivating its use here. Three discharge rates are fitted jointly to constrain one parameter vector under different current demands. The six reference parameters and identification bounds are listed in Table~\ref{tab:identification_bounds}.
+Synthetic voltage and temperature observations are generated without added noise using the coupled DFN--thermal model in Section~\ref{sec:model} and the Chen2020 base parameterization.\refnote{R3} For a nominal capacity of 5~Ah, the 0.5C, 1C, and 2C discharge rates correspond to 2.5, 5, and 10~A. Both responses are sampled every 10~s over a 60-s window, with initial and ambient temperatures of 300.15 and 298.15~K. The model is solved with IDAKLU using eight mesh points in each spatial domain and relative and absolute tolerances of $10^{-6}$. Three discharge rates are fitted jointly to constrain one parameter vector under different current demands. Table~\ref{tab:identification_bounds} lists the six reference values used to generate these observations and their identification bounds.
+
+The common 60-s window defines a short-duration calibration task that limits integration cost and provides identical observation conditions for comparing optimizers under a matched simulation budget. Additional local-Jacobian and Morris-type sensitivity tests show that the temperature response is sensitive to both $C_{\mathrm{th}}$ and $G_{\mathrm{th}}$ within this window. The initial cell-to-ambient temperature difference makes cooling contribute to the early response. Sensitivity to both thermal parameters increases over 300- and 600-s windows, with a larger increase for $G_{\mathrm{th}}$ as more of the cooling dynamics are observed. The effect of window length on parameter recovery remains a topic for further investigation.
 
 \begin{table}[tbp]
 \centering
@@ -25,7 +27,7 @@ $G_{\mathrm{th}}$ (W K$^{-1}$) & $0.10$ & $[0.02,0.30]$ & $\log_{10}$\\
 
 Each run has a nominal budget of 198 rate-level DFN solves: 16 initialization candidates and 50 subsequent candidates, each evaluated at three rates. All screening and sequential solves count toward this budget, including those for initialization points not retained for GP training. The optimizer comparison and ablation use the same 12 paired runs. Within each run, methods requiring numerical initialization reuse the same evaluated pool; ablation variants with LLM initialization share an LLM-generated pool. Each method is charged the full initialization cost. The BO variants also share the scalarization schedule, GP implementation, and candidate-generation rule. Their global Sobol sequence is deterministic, while the run seed controls initialization, weight ordering, and local perturbations.
 
-The BO backbone uses an ARD Mat\'ern-$5/2$ GP and the three objective-weight pairs $(0.8,0.2)$, $(0.2,0.8)$, and $(0.5,0.5)$ in randomly permuted blocks. Each round considers 512 global points and up to eight local points within a normalized radius of 0.2. The objective scales and augmentation coefficient are those in Eq.~\eqref{eq:scalarization}. The initial GP uses eight quality-gated, spatially diverse points selected from the 16 evaluations. DeepSeek V4.1 Flash supplies LLM suggestions in the optimizer comparison and ablation; the backend alone is varied in Section~\ref{sec:llm_comparison}. Initialization allows up to three LLM requests, followed by one regional request per round, with a 180-s request timeout and 32 regional anchors.
+The BO backbone uses an ARD Mat\'ern-$5/2$ GP and the three objective-weight pairs $(0.8,0.2)$, $(0.2,0.8)$, and $(0.5,0.5)$ in randomly permuted blocks. Each round considers 512 global points and up to eight local points within a normalized radius of 0.2. The objective scales and augmentation coefficient are those in Eq.~\eqref{eq:scalarization}. The initial GP uses eight quality-gated, spatially diverse points selected from the 16 evaluations. DeepSeek V4.1 Flash supplies LLM suggestions in the optimizer comparison and ablation; the backend alone is varied in Section~\ref{sec:llm_comparison}. Initialization allows up to three LLM requests, followed by one regional request per round with 32 regional anchors.
 
 Performance is assessed using HV and the voltage and temperature RMSEs defined in Section~\ref{sec:objectives}. HV is the area dominated by the evaluated non-dominated solutions\refnote{HV2007} after scaling the errors by 0.1~V and 1~K, using reference point $(1,1)$; higher values indicate better joint error reduction and front coverage. The ablation also reports IGD+, the mean positive-part Euclidean distance from an empirical reference set to the evaluated front,\refnote{IGDPlus2015} using the same objective scales and the fixed pooled reference set from the original analysis. For response fitting, one representative solution is selected from each run by minimizing Eq.~\eqref{eq:scalarization} with fixed balanced weights $(0.5,0.5)$. Its rate-averaged voltage and temperature RMSEs are reported in mV and K; MAE uses the same samples and rate averaging. Tables give means and sample standard deviations, while convergence bands show the standard error of the mean.
 
@@ -52,6 +54,23 @@ The response errors distinguish front quality from the location of the balanced 
 \setlength{\tabcolsep}{2.8pt}
 \input{sections/generated/optimizer_summary.tex}
 \end{table}
+
+\begin{table*}[!t]
+\centering
+\caption{Parameter recovery errors for the balanced representatives over 12 runs (mean $\pm$ sample SD). Lower values are better; best means are bold.}\label{tab:parameter_recovery}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{sections/generated/parameter_recovery_summary.tex}
+\end{table*}
+
+\Needspace{12\baselineskip}
+Parameter recovery is evaluated using the same balanced representative from each run and the data-generating reference vector in Table~\ref{tab:identification_bounds}. For $\varepsilon_{s,n}$, $\varepsilon_{s,p}$, $C_{\mathrm{th}}$, and $G_{\mathrm{th}}$, the absolute relative error is $E_{\mathrm{rel},i}=100\lvert\hat\theta_i/\theta_i^{\mathrm{ref}}-1\rvert$, expressed as a percentage. For the two diffusivities, whose search ranges span several orders of magnitude, the absolute logarithmic error is
+\[
+E_{\log,i}=\left|\log_{10}\!\left(\frac{\hat\theta_i}{\theta_i^{\mathrm{ref}}}\right)\right|.
+\]
+This error is expressed in decades and assigns the same value to overestimation and underestimation by the same multiplicative factor, consistent with the logarithmic search coordinates. Table~\ref{tab:parameter_recovery} reports the mean and sample SD of the per-run errors.
+
+LLMBO-MO reduces all six mean recovery errors relative to BO, including heat-capacity and conductance errors from 6.85\% to 3.24\% and from 24.49\% to 12.79\%, respectively. It has the lowest mean logarithmic error for negative-electrode diffusivity (0.595 decades), while JES-LB obtains a slightly lower positive-electrode value (0.352 versus 0.358). STAGE-BO yields the lowest volume-fraction and heat-capacity errors, and JES-LB the lowest conductance error. The remaining diffusivity errors across all six methods show that accurate short-window voltage--temperature fitting can coexist with appreciable deviations from the generating parameters.
 
 
 \subsection{Ablation study}\label{sec:ablation}
