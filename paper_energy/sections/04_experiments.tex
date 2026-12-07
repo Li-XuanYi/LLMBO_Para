@@ -2,9 +2,7 @@
 
 \subsection{Experimental setup}\label{sec:setup}
 
-Synthetic voltage and temperature observations are generated without added noise using the coupled DFN--thermal model in Section~\ref{sec:model} and the Chen2020 base parameterization.\refnote{R3} For a nominal capacity of 5~Ah, the 0.5C, 1C, and 2C discharge rates correspond to 2.5, 5, and 10~A. Both responses are sampled every 10~s over a 60-s window, with initial and ambient temperatures of 300.15 and 298.15~K. The model is solved with IDAKLU using eight mesh points in each spatial domain and relative and absolute tolerances of $10^{-6}$. Three discharge rates are fitted jointly to constrain one parameter vector under different current demands. Table~\ref{tab:identification_bounds} lists the six reference values used to generate these observations and their identification bounds.
-
-The common 60-s window defines a short-duration calibration task that limits integration cost and provides identical observation conditions for comparing optimizers under a matched simulation budget. Additional local-Jacobian and Morris-type sensitivity tests show that the temperature response is sensitive to both $C_{\mathrm{th}}$ and $G_{\mathrm{th}}$ within this window. The initial cell-to-ambient temperature difference makes cooling contribute to the early response. Sensitivity to both thermal parameters increases over 300- and 600-s windows, with a larger increase for $G_{\mathrm{th}}$ as more of the cooling dynamics are observed. The effect of window length on parameter recovery remains a topic for further investigation.
+Synthetic voltage and temperature observations are generated without added noise using the coupled DFN--thermal model in Section~\ref{sec:model} and the Chen2020 base parameterization.\refnote{R3} For a nominal capacity of 5~Ah, the 0.5C, 1C, and 2C discharge rates correspond to 2.5, 5, and 10~A. Both responses are sampled every 10~s, with initial and ambient temperatures of 300.15 and 298.15~K. The 60-s observation window is adopted for all methods to limit computational cost while ensuring consistent observation conditions under the same simulation budget. The model is solved with IDAKLU using eight mesh points in each spatial domain and relative and absolute tolerances of $10^{-6}$. Three discharge rates are fitted jointly to constrain one parameter vector under different current demands. Table~\ref{tab:identification_bounds} lists the six reference values used to generate these observations and their identification bounds.
 
 \begin{table}[tbp]
 \centering
@@ -55,22 +53,22 @@ The response errors distinguish front quality from the location of the balanced 
 \input{sections/generated/optimizer_summary.tex}
 \end{table}
 
-\begin{table*}[!t]
+\begin{table}[tbp]
 \centering
-\caption{Parameter recovery errors for the balanced representatives over 12 runs (mean $\pm$ sample SD). Lower values are better; best means are bold.}\label{tab:parameter_recovery}
+\caption{Parameter recovery errors of LLMBO-MO over 12 runs (mean $\pm$ sample SD).}\label{tab:parameter_recovery}
 \small
 \setlength{\tabcolsep}{4pt}
 \input{sections/generated/parameter_recovery_summary.tex}
-\end{table*}
+\end{table}
 
 \Needspace{12\baselineskip}
-Parameter recovery is evaluated using the same balanced representative from each run and the data-generating reference vector in Table~\ref{tab:identification_bounds}. For $\varepsilon_{s,n}$, $\varepsilon_{s,p}$, $C_{\mathrm{th}}$, and $G_{\mathrm{th}}$, the absolute relative error is $E_{\mathrm{rel},i}=100\lvert\hat\theta_i/\theta_i^{\mathrm{ref}}-1\rvert$, expressed as a percentage. For the two diffusivities, whose search ranges span several orders of magnitude, the absolute logarithmic error is
+To assess physical parameter recovery, the LLMBO-MO solution selected with balanced weights $(0.5,0.5)$ in each run is compared with the reference vector used to generate the synthetic observations (Table~\ref{tab:identification_bounds}). For $\varepsilon_{s,n}$, $\varepsilon_{s,p}$, $C_{\mathrm{th}}$, and $G_{\mathrm{th}}$, the absolute relative error is $E_{\mathrm{rel},i}=100\lvert\hat\theta_i/\theta_i^{\mathrm{ref}}-1\rvert$, expressed as a percentage. For the two diffusivities, whose search ranges span several orders of magnitude, the absolute logarithmic error is
 \[
 E_{\log,i}=\left|\log_{10}\!\left(\frac{\hat\theta_i}{\theta_i^{\mathrm{ref}}}\right)\right|.
 \]
-This error is expressed in decades and assigns the same value to overestimation and underestimation by the same multiplicative factor, consistent with the logarithmic search coordinates. Table~\ref{tab:parameter_recovery} reports the mean and sample SD of the per-run errors.
+This error is expressed in decades and assigns the same value to overestimation and underestimation by the same multiplicative factor, consistent with the logarithmic search coordinates. Table~\ref{tab:parameter_recovery} reports the mean and sample SD of the per-run errors over 12 independent runs.
 
-LLMBO-MO reduces all six mean recovery errors relative to BO, including heat-capacity and conductance errors from 6.85\% to 3.24\% and from 24.49\% to 12.79\%, respectively. It has the lowest mean logarithmic error for negative-electrode diffusivity (0.595 decades), while JES-LB obtains a slightly lower positive-electrode value (0.352 versus 0.358). STAGE-BO yields the lowest volume-fraction and heat-capacity errors, and JES-LB the lowest conductance error. The remaining diffusivity errors across all six methods show that accurate short-window voltage--temperature fitting can coexist with appreciable deviations from the generating parameters.
+Heat capacity has the lowest mean relative error, 3.24\%, with an SD of 2.31\%, whereas conductance shows greater run-to-run variation ($12.79\pm14.69$\%). The negative-electrode volume fraction is recovered more closely and with lower dispersion than its positive-electrode counterpart. Both diffusivities retain appreciable logarithmic errors and variability, particularly the negative-electrode diffusivity ($0.595\pm0.528$ decades). Accurate joint voltage--temperature fitting over the 60-s window therefore coexists with parameter-dependent deviations from the generating values.
 
 
 \subsection{Ablation study}\label{sec:ablation}
