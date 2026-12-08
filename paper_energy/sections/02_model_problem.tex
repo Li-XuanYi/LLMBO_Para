@@ -6,22 +6,23 @@ The forward model combines a DFN electrochemical model with a lumped thermal mod
 
 The DFN model describes transport and electrochemical reactions across the negative electrode, separator, and positive electrode.\refnote{R2,R17} It resolves transport along the cell thickness and lithium diffusion within representative spherical particles in each electrode. Let $x$ denote the through-thickness coordinate, $\xi$ the radial coordinate within a particle, and $k\in\{n,p\}$ the negative or positive electrode. For a particle of radius $R_k$, solid-phase lithium transport over $0<\xi<R_k$ is governed by
 \begin{equation}\label{eq:diffusion}
-\begin{array}{@{}l@{}}
-\displaystyle\frac{\partial c_{s,k}}{\partial t}
- =\frac{1}{\xi^2}\frac{\partial}{\partial\xi}
+\begin{aligned}
+\frac{\partial c_{s,k}}{\partial t}
+ &=\frac{1}{\xi^2}\frac{\partial}{\partial\xi}
  \left[\xi^2D_{s,k}(T)\frac{\partial c_{s,k}}{\partial\xi}\right],\\
-\displaystyle\left.\frac{\partial c_{s,k}}{\partial\xi}\right|_{\xi=0}=0,\\
-\displaystyle-D_{s,k}(T)\left.\frac{\partial c_{s,k}}{\partial\xi}\right|_{\xi=R_k}=\frac{j_k}{F}.
-\end{array}
+\left.\frac{\partial c_{s,k}}{\partial\xi}\right|_{\xi=0}
+ &=0,\qquad
+-D_{s,k}(T)\left.\frac{\partial c_{s,k}}{\partial\xi}\right|_{\xi=R_k}=\frac{j_k}{F}.
+\end{aligned}
 \end{equation}
 Here, $c_{s,k}(x,\xi,t)$ is the solid-phase lithium concentration, $D_{s,k}$ is the solid diffusivity, and $F$ is the Faraday constant. The interfacial current density $j_k(x,t)$ is defined per unit active surface area and is positive for lithium extraction from the solid. The boundary conditions impose symmetry at the particle center and relate the surface lithium flux to the interfacial reaction rate.
 
 For symmetric charge transfer, the interfacial current follows the Butler--Volmer relation:\refnote{R2,R17}
 \begin{equation}\label{eq:bv}
-\begin{alignedat}{2}
-&j_k &=&2j_{0,k}\sinh\!\left(\frac{F\eta_k}{2R_{\mathrm g}T}\right),\\
-&\eta_k &=&\phi_{s,k}-\phi_{e,k}-U_k^{\mathrm{eq}}.
-\end{alignedat}
+\begin{aligned}
+j_k &= 2j_{0,k}\sinh\!\left(\frac{F\eta_k}{2R_{\mathrm g}T}\right),\\
+\eta_k &= \phi_{s,k}-\phi_{e,k}-U_k^{\mathrm{eq}}.
+\end{aligned}
 \end{equation}
 where $j_{0,k}$ is the exchange current density, $\eta_k$ is the reaction overpotential, $R_{\mathrm g}$ is the universal gas constant, and $T$ is the cell temperature in kelvin. The solid and electrolyte potentials are denoted by $\phi_{s,k}$ and $\phi_{e,k}$, respectively. The equilibrium electrode potential $U_k^{\mathrm{eq}}$ is evaluated using the surface lithium concentration $c_{s,k}^{\mathrm{surf}}=c_{s,k}(x,R_k,t)$ relative to the maximum concentration $c_{s,k}^{\max}$. The exchange current density depends on the local electrolyte and solid surface concentrations and the prescribed temperature-dependent reaction kinetics.
 
@@ -100,21 +101,21 @@ Each candidate $\boldsymbol\theta$ is shared across all discharge conditions. A 
 
 For each discharge condition, let $e_{U,r,i}(\boldsymbol\theta)=\widehat U_r(t_{r,i}^{U};\boldsymbol\theta)-U_r^{\mathrm{obs}}(t_{r,i}^{U})$ and $e_{T,r,j}(\boldsymbol\theta)=\widehat T_r(t_{r,j}^{T};\boldsymbol\theta)-T_r^{\mathrm{obs}}(t_{r,j}^{T})$ denote the voltage and temperature residuals. The discrepancies are quantified by the root-mean-square errors (RMSEs):
 \begin{equation}\label{eq:rmse}
-\begin{alignedat}{2}
-&E_{U,r}(\boldsymbol\theta) &=&\sqrt{\frac{1}{N_{U,r}}\sum_{i=1}^{N_{U,r}}
+\begin{aligned}
+E_{U,r}(\boldsymbol\theta) &= \sqrt{\frac{1}{N_{U,r}}\sum_{i=1}^{N_{U,r}}
  e_{U,r,i}^{2}(\boldsymbol\theta)},\\
-&E_{T,r}(\boldsymbol\theta) &=&\sqrt{\frac{1}{N_{T,r}}\sum_{j=1}^{N_{T,r}}
+E_{T,r}(\boldsymbol\theta) &= \sqrt{\frac{1}{N_{T,r}}\sum_{j=1}^{N_{T,r}}
  e_{T,r,j}^{2}(\boldsymbol\theta)}.
-\end{alignedat}
+\end{aligned}
 \end{equation}
 The observation grids and evaluation windows are fixed before optimization. Model predictions are evaluated at the corresponding observation times within the simulated interval. A complete objective pair is recorded only when all required voltage and temperature samples are covered and the residuals are finite. Simulations that fail or terminate before covering the prescribed windows are recorded as unsuccessful evaluations; their missing errors are not replaced by artificial objective values.
 
 The voltage and temperature errors are averaged separately over the discharge conditions:
 \begin{equation}\label{eq:rate_average}
-\begin{alignedat}{2}
-&F_U(\boldsymbol\theta) &=&\frac{1}{|\Rfit|}\sum_{r\in\Rfit}E_{U,r}(\boldsymbol\theta),\\
-&F_T(\boldsymbol\theta) &=&\frac{1}{|\Rfit|}\sum_{r\in\Rfit}E_{T,r}(\boldsymbol\theta).
-\end{alignedat}
+\begin{aligned}
+F_U(\boldsymbol\theta) &= \frac{1}{|\Rfit|}\sum_{r\in\Rfit}E_{U,r}(\boldsymbol\theta),\\
+F_T(\boldsymbol\theta) &= \frac{1}{|\Rfit|}\sum_{r\in\Rfit}E_{T,r}(\boldsymbol\theta).
+\end{aligned}
 \end{equation}
 This aggregation assigns equal weight to each discharge condition, irrespective of its number of samples. The units of $F_U$ and $F_T$ are volts and kelvin, respectively. The temperature objective measures prediction error relative to the observed temperature trajectory. Although evaluated separately, the two objectives remain coupled through the shared parameters and electrochemical-thermal dynamics.
 

@@ -16,30 +16,26 @@ The numerical history at round $t$ is denoted by
 $\Dhist_t=\{(\boldsymbol z_i,\boldsymbol F_i)\}_{i=1}^{n_t}$.
 To explore the relative voltage and temperature fitting priorities, the observed pairs are mapped to an augmented Tchebycheff objective, following the scalarization-based approach used in ParEGO:\refnote{R20}
 \begin{equation}\label{eq:scalarization}
-\begin{aligned}
-g_t(\boldsymbol F)&=\max_{j\in\{U,T\}}\left(w_{t,j}\frac{F_j}{s_j}\right)\\
-&\qquad+\rho\sum_{j\in\{U,T\}}w_{t,j}\frac{F_j}{s_j},
-\end{aligned}
+g_t(\boldsymbol F)=\max_{j\in\{U,T\}}\!\left(w_{t,j}\frac{F_j}{s_j}\right)+\rho\sum_{j\in\{U,T\}}w_{t,j}\frac{F_j}{s_j},
 \end{equation}
 where $w_{t,U},w_{t,T}\geq0$, $w_{t,U}+w_{t,T}=1$, and $\rho>0$ is a small augmentation coefficient. The zero fitting-error vector is the fixed ideal point. The scales $s_U$ and $s_T$ make the terms dimensionless and remain fixed throughout the search. Here, $s_U=0.1\,\mathrm V$, $s_T=1\,\mathrm K$, and $\rho=0.05$. The maximum term emphasizes the current weighted error bottleneck, while the augmentation accounts for both errors. A fixed set of voltage-focused, temperature-focused, and balanced weights is visited in a seeded, randomly permuted block schedule. Changing the weights changes the search priority while preserving the observed objective pairs.
 
 Every historical pair is re-scalarized under the current weights. The resulting targets are standardized before GP fitting:
 \begin{equation}\label{eq:standardization}
-\begin{alignedat}{2}
-&y_{t,i} &=&\frac{g_t(\boldsymbol F_i)-\bar g_t}{b_t},\\
-&\bar g_t &=&\frac{1}{n_t}\sum_{i=1}^{n_t}g_t(\boldsymbol F_i),
-\end{alignedat}
+\begin{aligned}
+y_{t,i} &= \frac{g_t(\boldsymbol F_i)-\bar g_t}{b_t},\\
+\bar g_t &= \frac{1}{n_t}\sum_{i=1}^{n_t}g_t(\boldsymbol F_i),
+\end{aligned}
 \end{equation}
 where $b_t$ is the population standard deviation of the current scalar targets, replaced by one only when it is numerically negligible. One GP is fitted to these targets in the full six-dimensional transformed space. The surrogate uses an automatic relevance determination Mat\'{e}rn-$5/2$ covariance, allowing the learned characteristic length scale to differ among parameters.\refnote{GPML} Denote its posterior mean and covariance by $\mu_t(\boldsymbol z)$ and $K_t(\boldsymbol z,\boldsymbol z')$, with $\sigma_t^2(\boldsymbol z)=K_t(\boldsymbol z,\boldsymbol z)$. Neither an LLM-generated objective value nor an LLM-generated observation is added to this regression problem.
 
 For minimization, the expected improvement over the best standardized observed value $y_t^{\star}=\min_i y_{t,i}$ is\refnote{R10}
 \begin{equation}\label{eq:ei}
-\begin{alignedat}{2}
-&\mathrm{EI}_t(\boldsymbol z) &=&\Delta_t(\boldsymbol z)\Phi(\gamma_t(\boldsymbol z))\\
-&&&\quad+\sigma_t(\boldsymbol z)\phi(\gamma_t(\boldsymbol z)),\\
-&\gamma_t(\boldsymbol z) &=&\frac{\Delta_t(\boldsymbol z)}{\sigma_t(\boldsymbol z)},\\
-&\Delta_t(\boldsymbol z) &=&y_t^{\star}-\mu_t(\boldsymbol z).
-\end{alignedat}
+\begin{aligned}
+\mathrm{EI}_t(\boldsymbol z) &= \Delta_t(\boldsymbol z)\Phi(\gamma_t(\boldsymbol z))+\sigma_t(\boldsymbol z)\phi(\gamma_t(\boldsymbol z)),\\
+\gamma_t(\boldsymbol z) &= \frac{\Delta_t(\boldsymbol z)}{\sigma_t(\boldsymbol z)},\qquad
+\Delta_t(\boldsymbol z) = y_t^{\star}-\mu_t(\boldsymbol z).
+\end{aligned}
 \end{equation}
 where $\Phi$ and $\phi$ are the standard normal distribution and density functions. The zero-variance case is evaluated by its deterministic limit. EI balances a low predicted fitting error with uncertainty about unevaluated parameters. It is calculated on a candidate pool that combines feasible global Sobol points\refnote{Sobol1967} with local perturbations around the current scalar incumbent. Previously evaluated physical vectors are excluded. The global component allows the search to leave the incumbent neighborhood, while the local component supports refinement of promising fits.
 
@@ -49,14 +45,13 @@ An informative initial design should contain plausible fitting solutions while r
 
 The selection combines a problem-specific fitting-quality gate with the maximin space-filling criterion.\refnote{Maximin1990} Let $\boldsymbol z=\mathcal T(\boldsymbol\theta)\in[0,1]^6$, where
 \begin{equation}\label{eq:transform}
-\begin{alignedat}{2}
-&z_d &=&\frac{h_d(\theta_d)-h_d(\theta_d^{\mathrm{lb}})}
-{h_d(\theta_d^{\mathrm{ub}})-h_d(\theta_d^{\mathrm{lb}})},\\
-&h_d(u) &=&\begin{cases}
+\begin{aligned}
+z_d &= \frac{h_d(\theta_d)-h_d(\theta_d^{\mathrm{lb}})}{h_d(\theta_d^{\mathrm{ub}})-h_d(\theta_d^{\mathrm{lb}})},\\
+h_d(u) &= \begin{cases}
 u,&d=1,2,\\
 \log_{10}u,&d=3,\ldots,6.
 \end{cases}
-\end{alignedat}
+\end{aligned}
 \end{equation}
 Linear coordinates are used for active-material fractions and logarithmic coordinates for diffusivities and thermal parameters, so that distance reflects relative changes across parameters with different scales.
 
@@ -64,11 +59,11 @@ For the evaluated pool $\mathcal C$, non-dominated sorting assigns each point a 
 
 Starting from $\mathcal S=\mathcal S_0$, the next point is selected as
 \begin{equation}\label{eq:maximin}
-\begin{alignedat}{2}
-&i^{\star} &=&\operatorname*{arg\,max}_{i\in\mathcal C_{\mathrm{elig}}(\mathcal S)} d_i(\mathcal S),\\
-&\mathcal C_{\mathrm{elig}}(\mathcal S) &=&\{i\in\mathcal C\setminus\mathcal S:q_i\leq q_{\mathrm{gate}}\},\\
-&d_i(\mathcal S) &=&\min_{j\in\mathcal S}\frac{\|\boldsymbol z_i-\boldsymbol z_j\|_2}{\sqrt 6}.
-\end{alignedat}
+\begin{aligned}
+i^{\star} &= \operatorname*{arg\,max}_{i\in\mathcal C_{\mathrm{elig}}(\mathcal S)} d_i(\mathcal S),\\
+\mathcal C_{\mathrm{elig}}(\mathcal S) &= \{i\in\mathcal C\setminus\mathcal S:q_i\leq q_{\mathrm{gate}}\},\\
+d_i(\mathcal S) &= \min_{j\in\mathcal S}\frac{\|\boldsymbol z_i-\boldsymbol z_j\|_2}{\sqrt 6}.
+\end{aligned}
 \end{equation}
 The selected point is added to $\mathcal S$ and the selection is repeated until $|\mathcal S|=K$. Ties are resolved by smaller $q_i$, lower Pareto rank, normalized coordinates, and evaluation ID, in that order. The quality gate restricts the space-filling step to candidates no worse than the baseline design, while maximin selection spreads the initial GP observations across the parameter space.
 Each paired arm evaluates 16 candidates and applies the same quality-gated space-filling rule to select the prescribed $K=8$ spatially diverse GP inputs, matching LLM and numerical screening costs. All 16 evaluations remain in the archive and budget accounting; only the selected eight initialize the surrogate.
@@ -84,21 +79,21 @@ The regional suggestion is connected to BO through a Gaussian exponential tilt, 
 \end{equation}
 This preference favors a lower average latent objective at the anchors without introducing synthetic measurements. Because the exponent is linear in Gaussian function values, the tilted distribution remains Gaussian. Its moments are
 \begin{equation}\label{eq:tilt_moments}
-\begin{alignedat}{2}
-&v_t &=&\boldsymbol\alpha_t^{\top}K_t(A_t,A_t)\boldsymbol\alpha_t,\\
-&\lambda_t &=&\frac{c_t}{\sqrt{v_t}},\\
-&\widetilde\mu_t(\boldsymbol z) &=&\mu_t(\boldsymbol z)-\lambda_tK_t(\boldsymbol z,A_t)\boldsymbol\alpha_t,\\
-&\widetilde K_t(\boldsymbol z,\boldsymbol z') &=&K_t(\boldsymbol z,\boldsymbol z').
-\end{alignedat}
+\begin{aligned}
+v_t &= \boldsymbol\alpha_t^{\top}K_t(A_t,A_t)\boldsymbol\alpha_t,\\
+\lambda_t &= \frac{c_t}{\sqrt{v_t}},\\
+\widetilde\mu_t(\boldsymbol z) &= \mu_t(\boldsymbol z)-\lambda_tK_t(\boldsymbol z,A_t)\boldsymbol\alpha_t,\\
+\widetilde K_t(\boldsymbol z,\boldsymbol z') &= K_t(\boldsymbol z,\boldsymbol z').
+\end{aligned}
 \end{equation}
 The posterior covariance therefore determines how a regional preference propagates to other candidates. Positive covariance lowers the acquisition mean; negative covariance raises it. Retaining this sign respects the dependence learned from the simulations. The rectangle does not impose a hard restriction on where the next evaluation can occur.
 
 The acquisition-specific mean adjustment is bounded by local posterior uncertainty. Positive semidefiniteness of the covariance yields
 \begin{equation}\label{eq:tilt_bound}
-\begin{alignedat}{2}
-&\left|K_t(\boldsymbol z,A_t)\boldsymbol\alpha_t\right| &\leq&\sigma_t(\boldsymbol z)\sqrt{v_t},\\
-&\left|\widetilde\mu_t(\boldsymbol z)-\mu_t(\boldsymbol z)\right| &\leq&c_t\sigma_t(\boldsymbol z).
-\end{alignedat}
+\begin{aligned}
+\left|K_t(\boldsymbol z,A_t)\boldsymbol\alpha_t\right| &\leq \sigma_t(\boldsymbol z)\sqrt{v_t},\\
+\left|\widetilde\mu_t(\boldsymbol z)-\mu_t(\boldsymbol z)\right| &\leq c_t\sigma_t(\boldsymbol z).
+\end{aligned}
 \end{equation}
 Thus, the mean adjustment is bounded by $c_t\sigma_t(\boldsymbol z)\leq\sigma_t(\boldsymbol z)$, limiting the guidance to the scale of the local posterior uncertainty.
 
