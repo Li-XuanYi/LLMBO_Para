@@ -1,0 +1,105 @@
+\section*{Nomenclature}
+\begingroup
+\small\raggedright
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\newcommand{\nomentry}[2]{\par\hangindent=0.255\linewidth\hangafter=1\noindent\makebox[0.255\linewidth][l]{#1}#2\par}
+\newcommand{\nomgroup}[1]{\par\smallskip\noindent\textit{#1}\par\nopagebreak[4]}
+Quantities without units are dimensionless or denote indices, sets or operators. Entries of the physical parameter vector have the units in Table~\ref{tab:parameters}.
+\nomgroup{Symbols}
+\nomentry{$a_k$}{Active surface area per volume ($\mathrm{m^{-1}}$)}
+\nomentry{$A_{\mathrm{cool}}$}{Cooling area ($\mathrm{m^2}$)}
+\nomentry{$A_t,\boldsymbol a_m$}{Feasible anchor set and its $m$th point}
+\nomentry{$B$}{Budget in single-rate DFN simulations}
+\nomentry{$\mathcal B_t$}{Recommended region in normalized coordinates}
+\nomentry{$b_t$}{Standard deviation of the scalarized values}
+\nomentry{$c_{s,k}$}{Solid lithium concentration ($\mathrm{mol\,m^{-3}}$)}
+\nomentry{$c_t$}{Confidence assigned to a region}
+\nomentry{$C_{\mathrm{th}}$}{Cell heat capacity ($\mathrm{J\,K^{-1}}$)}
+\nomentry{$\mathcal C,\mathcal C_{\mathrm{elig}}$}{Evaluated and eligible initial candidates}
+\nomentry{$d_i$}{Minimum scaled distance to the selected set}
+\nomentry{$D_{s,k}$}{Solid diffusivity ($\mathrm{m^2\,s^{-1}}$)}
+\nomentry{$\Dhist_t$}{GP training set at iteration $t$}
+\nomentry{$e_{U,r,i},e_{T,r,j}$}{Voltage (V) and temperature (K) residuals}
+\nomentry{$E_{D,k}$}{Diffusion activation energy ($\mathrm{J\,mol^{-1}}$)}
+\nomentry{$E_{U,r},E_{T,r}$}{Voltage (V) and temperature (K) RMSE at rate $r$}
+\nomentry{$E_{\mathrm{rel},i},E_{\log,i}$}{Absolute relative (\%) and log errors (decades)}
+\nomentry{$F$}{Faraday constant ($\mathrm{C\,mol^{-1}}$)}
+\nomentry{$\boldsymbol F,\boldsymbol F_i$}{Objective pair and its $i$th simulated value}
+\nomentry{$F_U,F_T$}{Rate-averaged voltage (V) and temperature (K) RMSE}
+\nomentry{$f_t$}{Latent standardized scalar objective}
+\nomentry{$g_t,\bar g_t$}{Scalarization and its sample mean}
+\nomentry{$G_{\mathrm{th}}$}{Cell-to-ambient conductance ($\mathrm{W\,K^{-1}}$)}
+\nomentry{$h_d(u)$}{Transformation of coordinate $d$ at value $u$}
+\nomentry{$\mathcal H$}{Archive of all simulation attempts}
+\nomentry{$I_r$}{Applied current at rate $r$ (A)}
+\nomentry{$j_k,j_{0,k}$}{Interfacial and exchange current densities ($\mathrm{A\,m^{-2}}$)}
+\nomentry{$K,K_t$}{Initial training size and GP posterior covariance}
+\nomentry{$L$}{Distance between current collectors (m)}
+\nomentry{$\boldsymbol\ell_t,\boldsymbol u_t$}{Lower and upper corners of the proposed region}
+\nomentry{$M_t,n_t$}{Number of feasible anchors and training points}
+\nomentry{$N_{U,r},N_{T,r}$}{Voltage and temperature sample counts}
+\nomentry{$p_t,\widetilde p_t$}{Posterior and tilted densities of $f_t$}
+\nomentry{$\Pset$}{Current set of nondominated parameter vectors}
+\nomentry{$\dot Q_{\mathrm{gen}}$}{Total cell heat generation rate (W)}
+\nomentry{$q_i,q_{\mathrm{gate}}$}{Equal-weight score and selection threshold}
+\nomentry{$r,\Rfit$}{Discharge rate (C) and set of fitting rates}
+\nomentry{$r_i$}{Pareto rank of candidate $i$}
+\nomentry{$R_k,R_{\mathrm g}$}{Particle radius (m) and gas constant ($\mathrm{J\,mol^{-1}\,K^{-1}}$)}
+\nomentry{$s_U,s_T$}{Objective scales for voltage (V) and temperature (K)}
+\nomentry{$\mathcal S^{(1)}$}{Reference selection for the score threshold}
+\nomentry{$\mathcal S_0,\mathcal S$}{Retained rank-zero set and evolving selection}
+\nomentry{$t$}{Physical time (s) or optimization iteration}
+\nomentry{$t^U_{r,i},t^T_{r,j}$}{Voltage and temperature sampling times (s)}
+\nomentry{$T,T_0,T_{\mathrm{amb}}$}{Cell, initial and ambient temperatures (K)}
+\nomentry{$T_{\mathrm{ref}}$}{Reference temperature for diffusion (K)}
+\nomentry{$\mathcal T$}{Map from physical to normalized coordinates}
+\nomentry{$U,U_k^{\mathrm{eq}}$}{Terminal voltage and equilibrium electrode potential (V)}
+\nomentry{$V_{\mathrm{cell}}$}{Cell volume ($\mathrm{m^3}$)}
+\nomentry{$v_t$}{Posterior variance of the mean at the anchors}
+\nomentry{$\boldsymbol w_t,w_{t,j}$}{Objective weights and weight of objective $j$}
+\nomentry{$x$}{Through-thickness coordinate (m)}
+\nomentry{$y_{t,i},y_t^\star$}{Standardized target and current minimum}
+\nomentry{$\boldsymbol z,z_d,\mathcal Z_t$}{Normalized vector, coordinate and candidate pool}
+\nomgroup{Greek symbols}
+\nomentry{$\boldsymbol\alpha_t$}{Weights in the anchor average}
+\nomentry{$\gamma_t,\Delta_t$}{Scaled and unscaled improvement margins}
+\nomentry{$\varepsilon_{s,k},\varepsilon_{e,k}$}{Active-material and electrolyte volume fractions}
+\nomentry{$\eta_k$}{Reaction overpotential (V)}
+\nomentry{$\boldsymbol\theta,\theta_d$}{Parameter vector and its $d$th component}
+\nomentry{$\Theta,\Theta_{\mathrm{eval}}$}{Admissible and evaluable parameter domains}
+\nomentry{$\lambda_t$}{Strength of the exponential tilt}
+\nomentry{$\mu_t,\widetilde\mu_t$}{Posterior mean and mean used for guided EI}
+\nomentry{$\xi$}{Radial coordinate in a particle (m)}
+\nomentry{$\rho$}{Tchebycheff augmentation coefficient}
+\nomentry{$\sigma_t,\sigma_t^2$}{Posterior standard deviation and variance}
+\nomentry{$\tau_{\mathrm{th}}$}{Thermal relaxation time (s)}
+\nomentry{$\phi_{s,k},\phi_{e,k}$}{Solid and electrolyte potentials (V)}
+\nomentry{$\phi,\Phi$}{Standard normal density and cumulative distribution}
+\nomgroup{Subscripts and superscripts}
+\nomentry{$k,n,p$}{Electrode index, negative and positive electrodes}
+\nomentry{$s,e,\mathrm{th}$}{Solid, electrolyte and thermal quantities}
+\nomentry{$i,j,d,m$}{Sample or candidate, sample or objective, parameter and anchor indices}
+\nomentry{$U,T,r$}{Voltage, temperature and discharge rate}
+\nomentry{$\mathrm{ref},\mathrm{obs},\mathrm{eq}$}{Reference, observed and equilibrium values}
+\nomentry{$\mathrm{surf},\max$}{Particle surface and maximum concentration}
+\nomentry{$\mathrm{lb},\mathrm{ub},\mathrm{bal}$}{Lower bound, upper bound and balanced weights}
+\nomentry{$a,b,\star,\top$}{Candidate labels, optimum and transpose}
+\nomentry{$\widehat{(\cdot)},\widetilde{(\cdot)}$}{Prediction or estimate and tilted quantity}
+\nomgroup{Abbreviations}
+\nomentry{API}{Application programming interface}
+\nomentry{BO, MOBO}{Bayesian optimization and its multiobjective form}
+\nomentry{DFN}{Doyle--Fuller--Newman}
+\nomentry{EI, GP}{Expected improvement and Gaussian process}
+\nomentry{HV}{Hypervolume}
+\nomentry{IGD+}{Modified inverted generational distance}
+\nomentry{JES-LB}{Joint entropy search with a lower bound}
+\nomentry{LLM}{Large language model}
+\nomentry{LLMBO-MO}{LLM-guided multiobjective Bayesian optimization}
+\nomentry{MAE, RMSE}{Mean absolute error and root-mean-square error}
+\nomentry{MOBO-OSD}{Batch MOBO via orthogonal search directions}
+\nomentry{PyBaMM}{Python Battery Mathematical Modelling}
+\nomentry{qLogEHVI}{Logarithmic expected hypervolume improvement}
+\nomentry{SD}{Standard deviation}
+\nomentry{STAGE-BO}{Sequential targeting adaptive gap-filling $\varepsilon$-constraint BO}
+\endgroup

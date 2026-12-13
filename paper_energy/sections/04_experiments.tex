@@ -1,8 +1,14 @@
+\begin{figure*}[!b]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/optimizer_comparison.pdf}
+\caption{Hypervolume across 12 paired runs for each optimizer. (a) Final HV after 198 single-rate simulations. Dots show individual runs, boxes span the interquartile range and diamonds denote means. (b) Mean cumulative HV from the end of initialization. Shaded bands indicate one standard error on either side of the mean.}\label{fig:optimizer_results}
+\end{figure*}
+
 \section{Experiments and results}\label{sec:experiments}
 
 \subsection{Experimental setup}\label{sec:setup}
 
-Synthetic voltage and temperature observations are generated without added noise using the coupled DFN--thermal model in Section~\ref{sec:model} and the Chen2020 base parameterization.\refnote{R3} For a nominal capacity of 5~Ah, the 0.5C, 1C, and 2C discharge rates correspond to 2.5, 5, and 10~A. Both responses are sampled every 10~s, with initial and ambient temperatures of 300.15 and 298.15~K. The 60-s observation window is adopted for all methods to limit computational cost while ensuring consistent observation conditions under the same simulation budget. The model is solved with IDAKLU using eight mesh points in each spatial domain and relative and absolute tolerances of $10^{-6}$. Three discharge rates are fitted jointly to constrain one parameter vector under different current demands. Table~\ref{tab:identification_bounds} lists the six reference values used to generate these observations and their identification bounds.
+A coupled DFN model generated noise-free voltage and temperature observations for a 5~Ah lithium-ion cell. The model used the Chen2020 parameter set~\refnote{R3} with the six reference values in Table~\ref{tab:identification_bounds}. Constant-current discharges at 0.5C, 1C and 2C drew 2.5, 5 and 10~A, respectively. The initial cell temperature was 300.15~K and the ambient temperature was 298.15~K. Observations at 10~s intervals from 0 to 60~s covered 0.83\%, 1.67\% and 3.33\% of nominal capacity at the three rates. The model used eight grid points per spatial domain and absolute and relative solver tolerances of $10^{-6}$. The same equations and numerical settings were used for identification and prediction.
 
 \begin{table}[tbp]
 \centering
@@ -15,125 +21,117 @@ Parameter & Reference & Bounds & Transform\\
 \midrule
 $\varepsilon_{s,n}$ & $0.50$ & $[0.30,0.70]$ & Linear\\
 $\varepsilon_{s,p}$ & $0.50$ & $[0.30,0.65]$ & Linear\\
-$D_{s,n}^{\mathrm{ref}}$ (m$^2$ s$^{-1}$) & $10^{-13}$ & $[10^{-15},10^{-12}]$ & $\log_{10}$\\
-$D_{s,p}^{\mathrm{ref}}$ (m$^2$ s$^{-1}$) & $2\times10^{-13}$ & $[10^{-15},10^{-12}]$ & $\log_{10}$\\
-$C_{\mathrm{th}}$ (J K$^{-1}$) & $40$ & $[20,80]$ & $\log_{10}$\\
-$G_{\mathrm{th}}$ (W K$^{-1}$) & $0.10$ & $[0.02,0.30]$ & $\log_{10}$\\
+$D_{s,n}^{\mathrm{ref}}$ ($\mathrm{m^2\,s^{-1}}$) & $10^{-13}$ & $[10^{-15},10^{-12}]$ & $\log_{10}$\\
+$D_{s,p}^{\mathrm{ref}}$ ($\mathrm{m^2\,s^{-1}}$) & $2\times10^{-13}$ & $[10^{-15},10^{-12}]$ & $\log_{10}$\\
+$C_{\mathrm{th}}$ ($\mathrm{J\,K^{-1}}$) & $40$ & $[20,80]$ & $\log_{10}$\\
+$G_{\mathrm{th}}$ ($\mathrm{W\,K^{-1}}$) & $0.10$ & $[0.02,0.30]$ & $\log_{10}$\\
 \bottomrule
 \end{tabular*}
 \end{table}
 
-WarmStart may propose up to 48 parameter vectors; 48 is a proposal cap, not a simulation count. Sixteen candidates are evaluated at all three discharge rates, and eight quality-gated, spatially diverse points initialize the GP. All 16 initialization evaluations remain in the archive and budget accounting. The 50 subsequent candidates are also evaluated at all three rates, giving a nominal total of 198 rate-level DFN solves; all attempted screening and sequential solves count toward this budget. The optimizer comparison, ablation, and LLM backend comparison use the same 12 paired runs. Within each run, methods requiring numerical initialization reuse the same evaluated pool; ablation variants with LLM initialization share an LLM-generated pool. Each method is charged the full initialization cost. The BO variants also share the scalarization schedule, GP implementation, and candidate-generation rule. Their global Sobol sequence is deterministic, while the run seed controls initialization, weight ordering, and local perturbations.
+Each run allowed 198 single-rate DFN simulations. Evaluating 16 initial parameter sets at all three rates consumed 48 simulations, leaving 50 further parameter sets. For the LLM-guided initialization, up to 48 proposals were screened to obtain the 16 sets for simulation. The decomposition-based methods selected eight initial training points. Each iteration considered 512 global candidates and up to eight local candidates within a normalized radius of 0.2. The voltage and temperature weights cycled through $(0.8,0.2)$, $(0.2,0.8)$ and $(0.5,0.5)$ in randomly ordered blocks. The main comparison and the ablation study used 12 paired runs on the same synthetic cell. The specified language model was DeepSeek V4.1 Flash.
 
-The BO backbone uses an ARD Mat\'ern-$5/2$ GP and the three objective-weight pairs $(0.8,0.2)$, $(0.2,0.8)$, and $(0.5,0.5)$ in randomly permuted blocks. Each round considers 512 global points and up to eight local points within a normalized radius of 0.2. The objective scales and augmentation coefficient are those in Eq.~\eqref{eq:scalarization}. The initial GP uses eight quality-gated, spatially diverse points selected from the 16 evaluations. DeepSeek V4.1 Flash supplies LLM suggestions in the optimizer comparison and ablation; the backend alone is varied in Section~\ref{sec:llm_comparison}. WarmStart permits up to three requests to form the candidate pool; the logged backend-comparison runs used one initialization request and one regional-guidance request in each of the 50 iterations, with 32 regional anchors.
+Hypervolume (HV) measures the area dominated by the evaluated nondominated solutions~\refnote{HV2007}. The two axes are $F_U/s_U$ and $F_T/s_T$, with reference point $(1,1)$. Final HV measures the coverage available after 198 simulations. Budget-averaged HV integrates the cumulative HV over the entire budget, including initialization, and divides the result by 198. An improvement contributes more to this average when it occurs earlier. Early-10 HV is the time average of the same step function over simulations 48--78, covering the first ten parameter sets after initialization.
 
-Performance is assessed using HV and the voltage and temperature RMSEs defined in Section~\ref{sec:objectives}. HV is the area dominated by the evaluated non-dominated solutions\refnote{HV2007} after scaling the errors by 0.1~V and 1~K, using reference point $(1,1)$; higher values indicate better joint error reduction and front coverage. The ablation also reports IGD+, the mean positive-part Euclidean distance from an empirical reference set to the evaluated front,\refnote{IGDPlus2015} using the same objective scales and the fixed pooled reference set from the original analysis. For response fitting, one representative solution is selected from each run by minimizing Eq.~\eqref{eq:scalarization} with fixed balanced weights $(0.5,0.5)$. Its rate-averaged voltage and temperature RMSEs are reported in mV and K; MAE uses the same samples and rate averaging. Tables give means and sample standard deviations, while convergence bands show the standard error of the mean.
+For parameter recovery and prediction, each run contributed the evaluated solution that minimized Eq.~\eqref{eq:scalarization} with equal weights. Selection used only the two fitting errors. Both RMSE and mean absolute error (MAE) were calculated separately at each rate and averaged across rates before averaging across runs. The ablation study also used IGD+, the mean positive-part distance from a common empirical reference front to the evaluated front~\refnote{IGDPlus2015}. The reference front was fixed across all variants using the original set of 30 runs per variant. Comparisons used the same 12 paired runs as the main experiment.
 
-\subsection{Comparison with multiobjective optimizers}\label{sec:optimizer_comparison}
-
-\begin{figure*}[!t]
+\begin{table*}[!t]
 \centering
-\includegraphics[width=0.98\textwidth]{figures/selected_results/exp2/optimizer_comparison.pdf}
-\caption{Optimizer comparison: (a) final-HV distributions across 12 paired runs; (b) mean cumulative HV with $\pm$SEM bands across 12 runs.}\label{fig:optimizer_results}
-\end{figure*}
-
-Five baselines are selected to examine different ways of allocating expensive simulations. Conventional BO uses the same decomposition-based backbone without LLM assistance, isolating the effect of language-informed search. qLogEHVI directly targets expected improvement in dominated hypervolume,\refnote{EHVI2020} using a logarithmic formulation for numerical stability.\refnote{R22} JES-LB selects evaluations through a lower-bound approximation to information gain about the Pareto set and front.\refnote{R23} STAGE-BO samples posterior Pareto fronts, targets gaps in the observed front, and solves adaptive $\varepsilon$-constraint subproblems using constrained EI.\refnote{R24} MOBO-OSD constructs orthogonal search directions and selects batches from different estimated Pareto regions.\refnote{R25} These baselines test whether LLM guidance adds value beyond scalarization alone and how it compares with explicit front improvement, uncertainty reduction, and structured front exploration.
-
-All six methods use identical observations, bounds, physical feasibility checks, and simulation budgets over the same 12 runs. The four external MOBO baselines retain all 16 numerical initialization observations for surrogate training; the BO backbone uses the selected eight. qLogEHVI uses $q=1$ and 128 Monte Carlo samples. JES-LB uses ten posterior samples with six Pareto points each and 2048 search points; both acquisitions use eight optimization restarts and 128 raw starts. STAGE-BO uses a population of 300 over 50 generations for posterior-front search. MOBO-OSD uses batches of four and 20 search directions, truncating the last batch to the remaining budget.
-
-Across the 12 trajectories, LLMBO-MO enters sequential search with a mean HV of 0.9643, compared with 0.8761 for the shared numerical initialization (Fig.~\ref{fig:optimizer_results}b). The gap narrows as the other optimizers use the evaluation budget: at 78 DFN solves, STAGE-BO reaches 0.9544 and LLMBO-MO 0.9689; at the budget endpoint, their mean HVs are 0.9804 and 0.9877, respectively. These trajectories show the early contribution of the LLM-informed initial design and subsequent front improvement. In the 12-run summary in Table~\ref{tab:optimizer_comparison}, LLMBO-MO has the highest mean HV (0.9877) and lowest temperature RMSE (0.00631~K); MOBO-OSD has the lowest voltage RMSE (1.436~mV). Relative to BO in this table, LLMBO-MO raises mean HV from 0.9613 to 0.9877 and reduces voltage and temperature RMSE by 39.7\% and 84.4\%, respectively.
-
-The response errors distinguish front quality from the location of the balanced solution. In the 12-run summary, MOBO-OSD attains the lowest voltage RMSE, whereas LLMBO-MO attains the lowest temperature RMSE. This separation is consistent with the coupled model: voltage fitting constrains active-material availability and transport, while temperature fitting also depends on heat generation, thermal storage, and cooling. The methods can therefore locate different compromises even when their HV values are close. The 12-run distributions in Fig.~\ref{fig:optimizer_results}a also show appreciable run-to-run variation. The component ablation below examines how initialization and subsequent guidance contribute to performance relative to the shared BO backbone.
-
-\begin{table}[tbp]
-\centering
-\caption{Optimizer performance over 12 paired runs (mean $\pm$ sample SD). Best means are bold.}\label{tab:optimizer_comparison}
-\scriptsize
-\setlength{\tabcolsep}{2.8pt}
+\caption{Hypervolume and equal-weight fitting errors across 12 paired runs (mean $\pm$ sample SD). Bold indicates the best mean in each column. Early-10 HV covers simulations 48--78 and budget-averaged HV includes initialization.}\label{tab:optimizer_comparison}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
 \input{sections/generated/optimizer_summary.tex}
-\end{table}
+\end{table*}
 
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=0.92\textwidth]{figures/selected_results/exp1/ablation_six_metrics.pdf}
-\caption{Six ablation metrics across 12 paired runs: (a) HV, (b) voltage RMSE, (c) temperature RMSE, (d) IGD+, (e) voltage MAE, and (f) temperature MAE. Dots denote runs, boxes show interquartile ranges, whiskers extend to 1.5 IQR, and diamonds mark means; (a-c) also show half-violin distributions.}\label{fig:ablation_results}
-\end{figure*}
+\subsection{Search efficiency, parameter recovery and prediction}\label{sec:optimizer_comparison}
+
+\paragraph{Search efficiency under a fixed budget}
+Unguided BO used the same numerical search as \mbox{LLMBO-MO}, with Sobol initialization and ordinary EI. Four other multiobjective methods each trained on all 16 initial numerical evaluations. qLogEHVI used a logarithmic form of expected hypervolume improvement with a batch size of one and 128 Monte Carlo samples~\refnote{EHVI2020,R22}. JES-LB used ten posterior samples with six Pareto points each and 2048 search points~\refnote{R23}. Both methods used eight acquisition restarts and 128 raw starting points. STAGE-BO targeted gaps in the estimated front using a population of 300 over 50 generations~\refnote{R24}. MOBO-OSD used 20 orthogonal search directions and batches of four, with the last batch limited by the remaining budget~\refnote{R25}.
+
+LLMBO-MO found low-error solutions early in the search (Fig.~\ref{fig:optimizer_results}b). After 48 simulations, its mean HV was 0.9127, compared with 0.8740 for the common numerical initialization. By simulation 78, four other optimizers had caught up with LLMBO-MO. Averaged over this early interval, however, LLMBO-MO retained the highest HV (0.9280), followed by qLogEHVI (0.9220) and STAGE-BO (0.9197). BO averaged 0.8850 over the same interval.
+
+Over the full budget, LLMBO-MO achieved the highest mean HV of the six optimizers (0.9243 versus 0.8809 for BO) and exceeded BO in all 12 pairs (Table~\ref{tab:optimizer_comparison}). The advantage over BO narrowed as more simulations became available. Mean final HV reached 0.9787 for LLMBO-MO and 0.9613 for BO, with LLMBO-MO ahead in 11 pairs. STAGE-BO attained the highest mean final HV of 0.9815 (Fig.~\ref{fig:optimizer_results}a).
+
+For the equal-weight solutions in Table~\ref{tab:optimizer_comparison}, mean voltage RMSE decreased from 4.381~mV for BO to 2.592~mV for LLMBO-MO, a reduction of 40.8\%. The corresponding temperature RMSE fell by 43.5\%, from 0.04050 to 0.02290~K. The lowest endpoint errors occurred with different optimizers. MOBO-OSD gave the lowest mean voltage RMSE (1.811~mV), whereas STAGE-BO gave the lowest mean temperature RMSE (0.01621~K).
+
+\paragraph{Parameter recovery and physical time scales}
+For the active-material fractions, heat capacity and conductance, the absolute relative error was $E_{\mathrm{rel},i}=100\lvert\hat\theta_i/\theta_i^{\mathrm{ref}}-1\rvert$ in percent. For diffusivities, $E_{\log,i}=\lvert\log_{10}(\hat\theta_i/\theta_i^{\mathrm{ref}})\rvert$ in decades assigns equal errors to overestimation and underestimation by the same factor. The equal-weight solutions of LLMBO-MO gave smaller mean errors than BO for all six parameters (Table~\ref{tab:parameter_recovery}). The mean absolute relative error for heat capacity fell from 6.85\% to 3.24\%, a reduction of 52.7\%. For thermal conductance it fell from 24.49\% to 12.79\%, a reduction of 47.8\%.
 
 \begin{table}[tbp]
 \centering
-\caption{Parameter recovery errors of LLMBO-MO over 12 runs (mean $\pm$ sample SD).}\label{tab:parameter_recovery}
-\small
-\setlength{\tabcolsep}{4pt}
+\caption{Parameter recovery across 12 runs (mean $\pm$ sample SD). Errors are absolute relative errors for the two volume fractions and thermal parameters, and absolute logarithmic errors for diffusivities.}\label{tab:parameter_recovery}
+\footnotesize
+\setlength{\tabcolsep}{2.8pt}
 \input{sections/generated/parameter_recovery_summary.tex}
 \end{table}
 
-To assess physical parameter recovery, the LLMBO-MO solution selected with balanced weights $(0.5,0.5)$ in each run is compared with the reference vector used to generate the synthetic observations (Table~\ref{tab:identification_bounds}). For $\varepsilon_{s,n}$, $\varepsilon_{s,p}$, $C_{\mathrm{th}}$, and $G_{\mathrm{th}}$, the absolute relative error is $E_{\mathrm{rel},i}=100\lvert\hat\theta_i/\theta_i^{\mathrm{ref}}-1\rvert$, expressed as a percentage. For the two diffusivities, whose search ranges span several orders of magnitude, the absolute logarithmic error is
-\[
-E_{\log,i}=\left|\log_{10}\!\left(\frac{\hat\theta_i}{\theta_i^{\mathrm{ref}}}\right)\right|.
-\]
-This error is expressed in decades and assigns the same value to overestimation and underestimation by the same multiplicative factor, consistent with the logarithmic search coordinates. Table~\ref{tab:parameter_recovery} reports the mean and sample SD of the per-run errors over 12 independent runs.
+The reference temperature rose by 3.355~K at 2C but by only 0.110~K at 0.5C during the 60~s fitting interval. At 2C, the large net heat input makes the initial temperature rise sensitive to heat capacity. At 0.5C, the initial heat loss of 0.20~W was nearly three times the mean net heat storage rate of 0.073~W, calculated as $C_{\mathrm{th}}[T(60\,\mathrm{s})-T_0]/(60\,\mathrm{s})$. A small rise in temperature can therefore carry appreciable information about cooling even within $0.15\tau_{\mathrm{th}}$.
 
-Heat capacity has the lowest mean relative error, 3.24\%, with an SD of 2.31\%, whereas conductance shows greater run-to-run variation ($12.79\pm14.69$\%). The negative-electrode volume fraction is recovered more closely and with lower dispersion than its positive-electrode counterpart. Both diffusivities retain appreciable logarithmic errors and variability, particularly the negative-electrode diffusivity ($0.595\pm0.528$ decades). Accurate joint voltage--temperature fitting over the 60-s window therefore coexists with parameter-dependent deviations from the generating values.
+To quantify this change in sensitivity, each thermal parameter was varied by $\pm1\%$ about its reference value while the others remained fixed. Dividing the difference between the two temperature trajectories by 0.02 approximates the derivative with respect to the natural logarithm of that parameter. At 2C the root-mean-square sensitivities over the fitting window were 1.873~K for heat capacity and 0.284~K for conductance. At 0.5C the ordering reversed, with sensitivities of 0.062 and 0.173~K, respectively. These local responses explain why combining discharge rates helps distinguish thermal inertia from cooling, although they cannot establish unique recovery of all six parameters.
 
+The characteristic diffusion times $R_k^2/D_{s,k}^{\mathrm{ref}}$ were about 343~s in the negative electrode and 136~s in the positive electrode. The 60~s record captured only the early part of each transient. The longer diffusion time in the negative electrode is consistent with its larger mean absolute logarithmic error of 0.595 decades, compared with 0.358 decades in the positive electrode. Thus a close fit of both responses can coexist with considerable uncertainty in the diffusivities.
 
-\subsection{Ablation study}\label{sec:ablation}
+\paragraph{Prediction at a held-out rate and beyond 60~s}
+Two tests separated interpolation across discharge rates from extrapolation in time. Each test retained the equal-weight parameter vector without refitting. At 1.5C, a rate between the fitted 1C and 2C conditions, mean voltage RMSE over the first 60~s fell from 4.886~mV for BO to 2.870~mV for LLMBO-MO. Mean temperature RMSE fell from 0.03456 to 0.01990~K. These reductions of 41.3\% and 42.4\% were comparable to those at the fitted rates.
 
-The 12 paired runs compare BO, WarmStart + BO, BO + Region, and the complete LLMBO-MO framework. The variants sharing numerical or LLM initialization differ only in sequential regional guidance; all other BO settings and simulation allowances are retained. Figure~\ref{fig:ablation_results} and Tables~\ref{tab:ablation} and~\ref{tab:ablation_additional} report six complementary measures of front quality and response fitting.
+The longer test followed each discharge from the initial state to 600~s at the three fitting rates. Only the 54 observations per rate in $60<t\leq600$~s contributed to the prediction errors. Both BO and LLMBO-MO completed the full interval in all 12 pairs. Mean voltage RMSE fell from 18.48 to 15.65~mV. Mean temperature RMSE fell from 0.820 to 0.377~K, a 54.0\% reduction, with a smaller error in nine of the 12 pairs.
 
-Warm start improves all six mean metrics relative to BO. Mean HV increases from 0.9613 to 0.9763 and IGD+ falls from 0.0380 to 0.0186; voltage RMSE and MAE decrease by 36.2\% and 32.4\%, while temperature RMSE and MAE decrease by 45.6\% and 45.5\%. The LLM-proposed combinations, physical screening, fit-quality gate, and maximin selection provide the GP with plausible, response-relevant observations that remain distributed across the parameter space. Their benefit is therefore visible in both response errors and front approximation, rather than being confined to one objective.
-
-With numerical initialization unchanged, regional guidance reduces voltage RMSE from 4.381 to 2.348~mV and voltage MAE from 3.679 to 1.987~mV. The corresponding temperature errors decrease more modestly, while HV rises to 0.9703 and IGD+ falls to 0.0247. This pattern indicates that regional guidance can redirect the scalarized GP toward better voltage fits, but by itself yields less improvement in thermal fitting and Pareto approximation than the complete framework. The posterior-covariance adjustment transfers the LLM's weight-conditioned regional preference to correlated candidates; without the LLM-informed initial design, however, this preference starts from a less informative set of observations.
-
-Adding regional guidance to the warm-start variant improves all six means: HV increases from 0.9763 to 0.9814, IGD+ decreases by 39.5\%, voltage RMSE and MAE decrease by 11.6\% and 10.7\%, and both temperature errors decrease by about 38.7\%. The full framework attains the best HV, IGD+, and thermal errors, whereas BO + Region retains the lowest voltage RMSE and MAE. The results distinguish the roles of the two components: warm start supplies a stronger joint-fit design, and regional guidance refines the search as objective weights change. Their combination improves front quality and thermal fitting without making the voltage-only optimum the sole target.
-
-\begin{table}[tbp]
-\centering
-\setlength{\abovecaptionskip}{2pt}
-\setlength{\belowcaptionskip}{0pt}
-\caption{Component ablation over 12 paired runs (mean $\pm$ sample SD). Best means are bold.}\label{tab:ablation}
-\scriptsize
-\setlength{\tabcolsep}{2.8pt}
-\renewcommand{\arraystretch}{0.88}
-\input{sections/generated/ablation_summary.tex}
-\end{table}
-
-\begin{table}[tbp]
-\centering
-\setlength{\abovecaptionskip}{2pt}
-\setlength{\belowcaptionskip}{0pt}
-\caption{Additional ablation metrics over the same 12 paired runs (mean $\pm$ sample SD). Best means are bold.}\label{tab:ablation_additional}
-\scriptsize
-\setlength{\tabcolsep}{2.8pt}
-\renewcommand{\arraystretch}{0.88}
-\input{sections/generated/ablation_additional_summary.tex}
-\end{table}
+To illustrate how the predictions diverged as discharge continued to $1.5\tau_{\mathrm{th}}$, a representative pair was selected by minimizing the Euclidean distance between its two rate-averaged temperature RMSEs over $60<t\leq600$~s and the corresponding means for BO and LLMBO-MO. At 2C, both predictions closely followed the reference during fitting. By 600~s, BO overpredicted temperature by 2.62~K and LLMBO-MO by 0.74~K. The lower average prediction error is consistent with closer recovery of heat capacity and conductance, although differences in the electrochemical parameters also affect heat generation.
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.82\textwidth]{figures/selected_results/exp3/A11_radar.pdf}
-\caption{Five-axis performance profiles for six LLM backends. Larger values indicate better performance; errors are reversed. The dashed line is the six-backend mean.}\label{fig:llm_radar}
+\includegraphics[width=0.92\textwidth]{figures/ablation_six_metrics.pdf}
+\caption{Effect of initialization and regional guidance across 12 paired runs. Panels (a)--(c) show final HV and the voltage and temperature RMSEs. Panels (d)--(f) show IGD+ and the corresponding mean absolute errors. Dots denote individual runs and diamonds indicate means. Fitting errors refer to the equal-weight solution from each run.}\label{fig:ablation_results}
 \end{figure*}
 
-\subsection{Comparison of different LLMs}\label{sec:llm_comparison}
+\subsection{Contributions of initialization and regional guidance}\label{sec:ablation}
 
-Six LLM backends are evaluated within the complete LLMBO-MO framework, keeping the identification task, BO settings, prompts, and simulation budget unchanged. The same 12 paired runs are used for each backend. Figure~\ref{fig:llm_heatmap} reports final HV and response errors, and Fig.~\ref{fig:llm_radar} compares their normalized search and fitting profiles.
-
-Kimi K3.1 Pro achieves the highest final HV (0.9772) and the lowest voltage and temperature RMSEs (2.425~mV and 0.01608~K). DeepSeek V4.1 Flash reaches the second-highest final HV, 0.9754, despite a lower initial HV than the other backends. Its mean HV increases by 0.0874 after initialization, compared with 0.0371 for Grok 4.7, which starts from the highest initial HV but ends at 0.9692. A strong starting pool therefore does not determine the final ranking. The sequential search can recover from a weaker initial front, depending on the recommendations and their interaction with the evolving GP posterior.
-
-Backend differences also affect the balance between electrical and thermal accuracy. DeepSeek V4 Pro obtains a voltage RMSE of 2.476~mV, close to Kimi, but a higher temperature RMSE of 0.02390~K; Gemini and Grok produce larger mean errors in both responses.
-
-\begin{figure}[tbp]
-\centering
-\includegraphics[width=0.86\columnwidth]{figures/selected_results/exp3/A11_route_comparison_heatmap.pdf}
-\caption{Final HV and response RMSE for six LLM backends, averaged over 12 paired runs. Colors use the six-backend normalization; labels give unnormalized values.}\label{fig:llm_heatmap}
-\end{figure}
-
-Across the 12 paired runs, each backend made 51 logical calls per run: one initialization request and 50 regional-guidance requests. Table~\ref{tab:llm_cost} reports the mean elapsed request time per logical call. Gemini averages 13.5~s per call, compared with 30.3~s for Kimi and 118.2~s for Grok. Grok's higher request overhead is not accompanied by better HV or fitting accuracy. Kimi provides the best final fitting results among the six backends, whereas Gemini offers shorter request times with higher residual errors. DeepSeek V4 Pro combines near-Kimi voltage accuracy with 17.5~s per call, but its thermal error is larger. Backend selection for this task therefore depends on the required electrical--thermal fitting balance and request-time allowance under the measured service conditions.
+The four variants combined numerical or LLM-guided initialization with ordinary or regionally guided EI. Variants with the same initialization shared their first 16 evaluated parameter sets. The physically screened warm start increased mean initial HV by 0.0388. Much of the gain in budget-averaged HV was already present with the warm start alone (0.9235 versus 0.8809 for BO and 0.9243 for the full framework).
 
 \begin{table}[tbp]
 \centering
-\caption{Mean LLM request time per logical call over the same 12 paired runs.}\label{tab:llm_cost}
+\caption{Final HV and IGD+ across 12 paired runs (mean $\pm$ sample SD). Bold indicates the best mean for each metric.}\label{tab:ablation}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\input{sections/generated/ablation_summary.tex}
+\end{table}
+
+\begin{table*}[!t]
+\centering
+\caption{Fitting errors at equal weights (mean $\pm$ sample SD over 12 runs). Bold denotes the lowest mean per column.}\label{tab:ablation_additional}
 \small
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{3.0pt}
+\input{sections/generated/ablation_additional_summary.tex}
+\end{table*}
+
+The effect of regional guidance on final HV and voltage RMSE was strongest with numerical initialization (Fig.~\ref{fig:ablation_results}a,b). Mean final HV increased from 0.9613 to 0.9723 and mean voltage RMSE fell from 4.381 to 2.424~mV (Tables~\ref{tab:ablation} and~\ref{tab:ablation_additional}). With a warm start, mean final HV increased from 0.9771 to 0.9787. The full method achieved higher final HV in six of these 12 pairs.
+
+Regional guidance extended the search toward lower voltage errors. Across all parameter sets evaluated within each variant, the lowest voltage RMSE fell from 0.803~mV with WarmStart + BO to 0.528~mV with LLMBO-MO. This extension toward the low-voltage-error end was also evident within runs. The minimum voltage RMSE decreased in nine of the 12 pairs and its mean fell from 1.182 to 0.901~mV.
+
+Figure~\ref{fig:ablation_results}b,c and Table~\ref{tab:ablation_additional} report errors for the equal-weight solution selected separately in each run. Adding regional guidance to the warm start changed mean voltage RMSE only slightly (2.601 to 2.592~mV), while mean temperature RMSE increased from 0.01678 to 0.02290~K. WarmStart + BO also yielded the lowest mean IGD+ (0.0140 versus 0.0179 for LLMBO-MO, Fig.~\ref{fig:ablation_results}d). Extending a front near one extreme can increase dominated area while leaving other regions farther from the reference front. The preferred variant therefore depends on whether low voltage error or temperature accuracy at equal weights is the priority.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/A11_radar.pdf}
+\caption{Performance profiles of six language models, each averaged over three runs. Each metric is min--max scaled across the six models, reversing error and distance scales. The inner and outer grid rings denote scores of zero and one, respectively. Larger radii indicate better performance. The dashed polygon shows the mean profile. Early10 HV-AUC denotes the average HV over the first ten parameter evaluations after initialization.}\label{fig:llm_radar}
+\end{figure*}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.86\columnwidth]{figures/A11_route_comparison_heatmap.pdf}
+\caption{Final HV and fitting errors for each language model. The numbers are means over three runs. Colors show relative performance within each column across the six configurations, with higher scores for larger HV and smaller errors.}\label{fig:llm_heatmap}
+\end{figure}
+
+\begin{table}[tbp]
+\centering
+\caption{Mean request time including retries across three runs per configuration.}\label{tab:llm_cost}
+\small
+\setlength{\tabcolsep}{3.0pt}
 \input{sections/generated/llm_cost_summary.tex}
 \end{table}
+
+\subsection{Influence of the language model}\label{sec:llm_comparison}
+
+A separate exploratory comparison evaluated six language models in three runs each with the same prompts, weights and simulation budget. Figure~\ref{fig:llm_radar} compares their optimization and fitting performance. Three configurations offered the best trade-offs between mean request time and temperature RMSE (Table~\ref{tab:llm_cost} and Fig.~\ref{fig:llm_heatmap}). Gemini 4 Hydrogen had the shortest mean request time (13.5~s), with a mean temperature RMSE of 0.02592~K. DeepSeek V4 Pro reduced the error to 0.02390~K at 17.5~s per request. Kimi K3.1 Pro achieved the lowest error (0.01608~K) at 30.3~s per request.
+
+Voltage accuracy alone would obscure the thermal difference between the latter two configurations. Their mean voltage RMSEs were similar (2.476 and 2.425~mV), yet Kimi K3.1 Pro achieved a smaller temperature error and the highest final HV (0.9772, Fig.~\ref{fig:llm_heatmap}). Longer request times did not consistently improve the fit. Grok 4.7 took 118.2~s per request and had the largest mean temperature RMSE (0.03297~K). Timings include retries under the evaluated API configurations (Table~\ref{tab:llm_cost}). One GPT 6.1 Sol run used two providers. With three runs per model, these results are descriptive.

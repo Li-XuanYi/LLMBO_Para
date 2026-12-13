@@ -1,0 +1,62 @@
+{
+  "all12_per_seed_results.csv": {
+    "source": "paper_energy/evidence/exp2/all12_per_seed_results.csv",
+    "sha256": "18af77d48493cfa6bebb8cbef9fe73bceb731703414170ce6c0c8b11da33b34d",
+    "path": "evidence/exp2/all12_per_seed_results.csv"
+  },
+  "auc_axes_and_recomputed_values.csv": {
+    "source": "paper_energy/evidence/exp1/provenance_audit/auc_axes_and_recomputed_values.csv",
+    "sha256": "5e93f576e578177f2c7381b53e054d304200b573752407f2c89fab3e32daba8c",
+    "path": "evidence/exp1/provenance_audit/auc_axes_and_recomputed_values.csv"
+  },
+  "by_seed.csv": {
+    "source": "Electrothermal simulation outputs from the paired runs",
+    "sha256": "1cf14fb87e3b8487b746a360f9a39bcc103b628ac42327c35992ae621010e0bb",
+    "path": "data/by_seed.csv"
+  },
+  "candidate_trajectories.csv": {
+    "source": "Li-XuanYi/LLMBO_Para@66008f809267655b886332af9c8d4eeb85d9b191/experiments/experiment1-ablation/data/original-30-seeds/candidate_trajectories.csv",
+    "sha256": "4370bd926f0d0e9db8b520c1c3c5b1991ef90eb789d9dda6ac1321054b29c1e3",
+    "path": "data/candidate_trajectories.csv"
+  },
+  "mean_hv_trajectories_12seeds.csv": {
+    "source": "Li-XuanYi/LLMBO_Para@66008f809267655b886332af9c8d4eeb85d9b191/experiments/experiment2-comparison/analysis/server_convergence_20261204/combined_12seed_convergence/mean_hv_trajectories_12seeds.csv",
+    "sha256": "43c5d64cc21a441b6e1f02d09f9246bcb033e14a7505e03fed5be87258cfd4b5",
+    "path": "data/mean_hv_trajectories_12seeds.csv"
+  },
+  "paired_vs_BO.csv": {
+    "source": "Electrothermal simulation outputs from the paired runs",
+    "sha256": "6fd60d2ee443998e3788d22078104630d5e16889c0a4b76708c0f32af0727a2f",
+    "path": "data/paired_vs_BO.csv"
+  },
+  "parameter_recovery_per_run.csv": {
+    "source": "paper_energy/evidence/reviewer_checks_20261206/parameter_recovery_per_run.csv",
+    "sha256": "d4fddc08be05935c61596e943788111e28fa286fa107998db88dab1344425b1f",
+    "path": "evidence/reviewer_checks_20261206/parameter_recovery_per_run.csv"
+  },
+  "per_seed_metrics.csv": {
+    "source": "Li-XuanYi/LLMBO_Para@66008f809267655b886332af9c8d4eeb85d9b191/experiments/experiment1-ablation/data/original-30-seeds/per_seed_metrics.csv",
+    "sha256": "44b018c60e52bb23ac9360617b7a784e8334905e7c3e9dcd34ac22bbd105dd63",
+    "path": "data/per_seed_metrics.csv"
+  },
+  "raw_hv_trajectories_12seeds.csv": {
+    "source": "Li-XuanYi/LLMBO_Para@66008f809267655b886332af9c8d4eeb85d9b191/experiments/experiment2-comparison/analysis/server_convergence_20261204/combined_12seed_convergence/raw_hv_trajectories_12seeds.csv",
+    "sha256": "5fb4eda8ddec8a73978de97d648955c03f1a01b8ee99a4a0680d69c21142ca82",
+    "path": "data/raw_hv_trajectories_12seeds.csv"
+  },
+  "sensitivity.csv": {
+    "source": "Electrothermal simulation outputs from the paired runs",
+    "sha256": "e7d3b20a2afa82d17171b4561a96785311c8e980e843a9460f5656c854351804",
+    "path": "data/sensitivity.csv"
+  },
+  "source_rows_A11.csv": {
+    "source": "paper_energy/evidence/exp3/source_rows_A11.csv",
+    "sha256": "5cf1e24d387719ac09339eacf2a1517ff87f7eb4fdb568b6e289c1b01cf883da",
+    "path": "evidence/exp3/source_rows_A11.csv"
+  },
+  "trajectories.csv": {
+    "source": "Electrothermal simulation outputs from the paired runs",
+    "sha256": "592f1f85cedd6248d7bcc2b8ba4f9c91b0d4955c17694c02fb2030af9e5200e8",
+    "path": "data/trajectories.csv"
+  }
+}

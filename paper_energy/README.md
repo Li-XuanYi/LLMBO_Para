@@ -1,87 +1,35 @@
-# Energy manuscript project
+# Energy manuscript
 
-English manuscript draft updated on December 6, 2026.
+**LLM-guided multiobjective Bayesian optimization for joint identification of electrochemical and thermal parameters in lithium-ion batteries**
 
-**Title:** LLM-informed multiobjective Bayesian optimization for electrochemical-thermal parameter identification of lithium-ion batteries
+Tao Kuang, Xuanyi Li, Bingchuan Wang
 
-**Authors, in the confirmed order:** Tao Kuang, Xuanyi Li, Bingchuan Wang. Affiliations, corresponding-author information, and author contributions have not yet been supplied.
+[Read the paper](main.pdf) · [LaTeX source](main.tex) · [Highlights](highlights.tex) · [Separate prompt templates](supplementary_prompts.tex)
 
-## Read the draft
+The manuscript contains the nomenclature, Sections 1–5, five figures, seven tables and 35 references. The prompt templates are a separate submission file. The study uses synthetic observations from the same coupled model used for identification. It does not establish unique parameter recovery or validation on an experimental cell.
 
-Open `main.pdf` for the latest compiled draft. The manuscript includes the abstract, Sections 1--5, a verified 35-entry bibliography, and Appendix A with the frozen prompts and actual runtime interfaces. The matching Chinese review text for Section 4 is in `sections/04_experimental_setup_zh.md`; outstanding data and author-confirmation items are listed separately in `sections/04_author_checks.md`.
+## Build the manuscript
 
-The December 6 revision retains the author's supplied Conclusion, revises literature support and citation placement in Sections 1--4, and reconstructs Appendix A from the frozen implementation. Existing equations, experimental tables, figures, result values, and run cohorts are preserved. The scientific source is the electrochemical-thermal LLMBO-MO method, specifically LGBO-v2, together with the frozen f1101 worker.
-
-## Directory layout
-
-```text
-paper_energy/
-  main.tex                         Main manuscript and author list
-  main.pdf                         Compiled manuscript
-  build.ps1                        Build with the recorded local TeX Live
-  sections/
-    abstract.tex
-    01_introduction.tex
-    02_model_problem.tex
-    03_proposed_method.tex
-    04_experiments.tex
-    04_experimental_setup_zh.md       Chinese review translation
-    04_author_checks.md                Outstanding data and author confirmations
-  figures/
-    framework.pdf                  New vector Figure 1
-    framework_preview.png          Stable rendered preview
-    source/framework.tex           Editable TikZ source
-    selected_results/exp1/         Exact selected ablation figures
-    selected_results/exp2/         Exact selected optimizer curves
-    selected_results/exp3/         Exact selected LLM comparisons
-    pilots/                        Separately labelled historical figures
-  references/
-    reference_inventory.md         Metadata and future citation locations
-  evidence/
-    experiment_plan_and_results.md Experimental arrangements and selections
-    figure_table_inventory.md      Asset locations and caption requirements
-    method_and_editorial_decisions.md
-    accepted_drafts/               Unchanged previously accepted text
-    method_snapshot/               Method and relevant frozen scientific code
-    exp1/                         Word-authoritative ablation tables and audit
-    exp2/                         Six-method optimizer comparison records
-    exp3/                         A11 combination-2 LLM comparison
-    pilots/                       Historical and exploratory substudies
-    file_manifest.json            Original paths and SHA-256 checksums
-    quality_review.md             Content and visual review record
-  scripts/
-    prepare_evidence.py             Copy existing evidence; no experiment runs
-    render_review.py               Render PDF pages and selected figures
-  tmp/                             Build files, reference reading, QA previews
-```
-
-## Build locally
-
-The project uses the existing installation at `C:\texlive\2026\bin\windows`, without installing or modifying a LaTeX environment. In PowerShell:
+Run these commands in `paper_energy` with a full TeX Live installation on the path. The build uses latexmk, pdfLaTeX, BibTeX, elsarticle, newtx, algorithm2e, stfloats and flushend.
 
 ```powershell
-Set-Location -LiteralPath 'D:\A科研相关\参数识别\paper_energy'
 .\build.ps1
 ```
 
-The script first compiles the editable framework and then the manuscript. It places intermediate files in `tmp/figure_build` and `tmp/build`, copies the framework PDF to `figures/framework.pdf`, and publishes the manuscript as `main.pdf`. `build.ps1 -Clean` removes manuscript auxiliary files. Source file paths and filenames are deliberately separated from compilation artifacts.
+The script uses the figures and tables already in the repository. It writes the paper to `main.pdf` and keeps auxiliary files under `tmp/build`. Run `.\build.ps1 -Clean` to clean the auxiliary files.
 
-The Python plotting script uses the existing `reproduction_20261114/.venv-pybamm312` environment with Matplotlib and pandas. `prepare_evidence.py` copies a fixed list of existing sources and verifies each copy's checksum. It does not execute scientific optimization or request LLM responses. `render_review.py` renders the current PDFs for inspection.
+## Reproduce the figures and tables
 
-## Journal format and citation status
+The optimizer comparison and ablation study use the same 12 paired runs. The six language models are compared over three runs each. The radar plots and heatmap use per-metric scaling across those six models.
 
-The manuscript uses Elsevier's installed `elsarticle` class in its 10-point, `final,5p,twocolumn` configuration. The title and confirmed author names are centered across the page; the unruled abstract and keywords occupy one column, followed by the two-column body. Equations and parameter/performance tables fit one column. References precede Appendix A, which starts on a new page. The laboratory photograph is excluded.
+To regenerate Figures 2–5 and Tables 3–7, install the packages in `requirements.txt` and use Times New Roman for the original typography. Figure 1 is the supplied framework image. The following workflow checks the input hashes and recomputes results from the archived evaluations without contacting model providers.
 
-The live Energy Guide for Authors could not be fully retrieved during preparation because the publisher access route presented a verification page and the search tool did not return usable text. Accordingly, current journal-specific requirements have not all been independently verified. The draft is not labelled submission-ready. The official guide should be checked again before final submission, together with highlights, declarations, author metadata, and any required separate files.
+```powershell
+python scripts/rebuild.py
+.\build.ps1
+python scripts/check_results.py
+```
 
-References use `references/references.bib` and `elsarticle-num`; `\refnote` expands to a numeric citation. The bibliography contains 35 cited entries, including five Energy papers. Twelve references were added and two unverified unpublished manuscripts were removed. The old `reference_inventory.md` is retained as a historical record. The current complete verification table, publication records, and citation locations are in `evidence/reference_revision/reference_verification.md`.
+[The data manifest](data/provenance.json) lists each input path relative to this directory. CSV hashes use LF line endings. The checks cover hypervolume trajectories, IGD+, parameter recovery, thermal sensitivity, prediction errors and the figures embedded in the paper. Preview images are written to `tmp/Preview`.
 
-Appendix changes, source mapping, hashes, and unresolved provenance items are documented in `evidence/appendix_interfaces/appendix_revision_report.md`. Reproducible checks are in `scripts/audit_appendix_interfaces.py` and `scripts/finalize_revision_audit.py`. No optimization experiments were rerun for this revision.
-
-## Evidence boundaries
-
-Use the cohorts recorded in `evidence/section4_result_lock.json`. The optimizer final-HV distributions use 12 completed runs per method; its table reports the three-run subset and the cumulative-HV panel the four-run trajectory subset. Their captions and text keep these summaries distinct. The ablation retains the 12-pair Word summary, while the LLM heatmap, five-axis radar, and request-overhead table retain the previously specified three-run cohort. The radar removes only Warm-start HV; its remaining normalized scores are unchanged. Historical reproduction and modified-Region pilots remain separate.
-
-Experiment 1 follows the user's instruction to retain the Word tables. The pre-existing audit records 102 differences from the raw method-column mapping; this also prevents full agreement with reused raw comparison results. The Section 4.3 numerical interpretations remain provisional until this mapping is confirmed. Both the supplied table and audit are preserved; incompatible raw ablation trajectories have not been mixed in. No experiments were rerun, missing observations fabricated, or paid model calls made for this revision.
-
-All reported validation is based on same-model synthetic observations without added noise. Low response-fitting errors do not establish unique recovery of the six physical parameters or validation on an experimental cell. The 60-s main window is a deliberately short-observation setting; preliminary tests did not show it to be the best horizon for common long-window prediction.
+The source files under `sections/`, the tables under `sections/generated/` and the PDFs directly under `figures/` are used by `main.tex`. Earlier audits, review notes and exploratory results remain in their original locations for provenance.

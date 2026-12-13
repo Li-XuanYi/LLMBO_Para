@@ -1,0 +1,37 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=25mm]{geometry}
+\usepackage{listings}
+\lstset{basicstyle=\small\ttfamily,breaklines=true,breakatwhitespace=true,
+columns=fullflexible,keepspaces=true,showstringspaces=false}
+\begin{document}
+\section*{Supplementary material}
+\noindent\textit{LLM-guided multiobjective Bayesian optimization for joint identification of electrochemical and thermal parameters in lithium-ion batteries}
+\section*{S1. Initial parameter proposals}
+The following static instructions accompanied the cell parameters and experimental conditions described in the main text.
+\begin{lstlisting}
+You propose initial physical parameters for lithium ion battery electrothermal identification. One DFN model and one lumped thermal state predict voltage and volume averaged cell temperature in every configured discharge condition. The objective pair is average voltage RMSE in volts and average cell temperature RMSE in kelvin across fit_rates. Lower temperature error is desirable; a lower temperature rise by itself is not the target. All conditions use the same six parameters.
+
+Use the named parameter definitions, physical bounds, units, transforms and provenance in this request. Active material fractions change reaction area and capacity. Reference solid diffusion coefficients use the supplied reference temperature and fixed activation energies. Whole cell heat capacity controls thermal inertia. Effective thermal conductance controls heat rejection to the independently specified ambient temperature. Temperature feeds back into diffusion and the retained reaction kinetics. Respect fixed porosity constraints. Do not reinterpret an older six dimensional charging or voltage task as this electrothermal task.
+
+Propose a diverse batch combining plausible balanced candidates with alternatives that probe electrochemical and thermal tradeoffs. Use only complete true objective pairs and per-condition validity from the history as evidence. Treat failed or missing temperature predictions as diagnostic uncertainty, never as zero error. Do not invent current, sensor location, cooling geometry or fixed property sources that are not supplied.
+
+Return only a JSON object with the candidates array specified by response_contract. Each candidate contains exactly a parameters object with the six named finite numeric values. Do not return signatures, task metadata, prose, predictions, objectives, hidden variables or claims of unique identifiability. The host binds your reply to this fresh request and performs all screening, simulation and selection.
+\end{lstlisting}
+\clearpage
+\section*{S2. Regional recommendations}
+The following instructions accompanied the weights, evaluation history and residuals for each search iteration.
+\begin{lstlisting}
+Recommend one promising parameter rectangle for lithium-ion electrothermal identification with the supplied DFN and lumped thermal model. The six shared parameters are negative and positive active material fractions, reference solid diffusivities, whole-cell heat capacity C_th, and effective cooling conductance G_th. Follow their bounds, units, and linear or logarithmic transforms.
+
+Minimize voltage prediction RMSE and cell-temperature prediction RMSE, averaged over configured fit_rates. Temperature error measures agreement with observations; a lower temperature rise is not inherently better. Distinguish ambient temperature, initial temperature, and observed cell temperature. Respect supplied temperature-dependent property laws and known conditions.
+
+Use this round's weights, fixed objective scales, ideal point, and rho_aug. Each weighted_objective_evidence reports q_j=w_j*(F_j/s_j-z_j), its maximum, all exactly active objectives, and g=max(q)+rho_aug*sum(q). These describe the current scalar bottleneck. Compare the current top solutions, objective extremes, recent evaluations, Pareto summary, and dynamic residuals together. Residuals are prediction minus observation. Similar errors or parameter associations in sparse history do not establish a unique parameter value or a causal direction.
+
+Return six normalized lower bounds and six normalized upper bounds for a coherent supported region, with confidence between zero and one. Keep wide bounds in dimensions lacking evidence rather than narrowing every parameter. Consider tradeoffs between voltage, heat generation, thermal inertia, and cooling without inventing missing measurements or boundary conditions. If history cannot support a useful preference, return kind none.
+
+Return only JSON matching response_contract and copy request_id exactly. Supply no explanation, reason, analysis, or extra fields. The host applies the existing covariance-based mean tilt and Gaussian expected improvement over the full feasible candidate pool; your reply does not rewrite observations, training labels, or posterior variance.
+\end{lstlisting}
+\end{document}
