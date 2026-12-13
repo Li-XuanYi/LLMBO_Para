@@ -12,13 +12,13 @@
 \usepackage{enumitem}
 \usepackage[ruled,vlined,linesnumbered]{algorithm2e}
 \usepackage{graphicx}
-\usepackage{listings}
 \usepackage{stfloats}
 \usepackage[checkfloat,nospread]{flushend}
 \usepackage{hyperref}
 
 \journal{Energy}
-\hypersetup{hidelinks,pdftitle={LLM-informed multiobjective Bayesian optimization for electrochemical-thermal parameter identification of lithium-ion batteries}}
+\newcommand{\manuscripttitle}{LLM-informed multiobjective Bayesian optimization for joint identification of electrochemical and thermal parameters in lithium-ion batteries}
+\hypersetup{hidelinks,pdftitle={\manuscripttitle}}
 \newcommand{\refnote}[1]{\cite{#1}}
 \newcommand{\Rfit}{\mathcal R}
 \newcommand{\Dhist}{\mathcal D}
@@ -104,7 +104,7 @@
 
 \begin{document}
 \begin{frontmatter}
-\title{LLM-informed multiobjective Bayesian optimization for electrochemical-thermal parameter identification of lithium-ion batteries}
+\title{\manuscripttitle}
 \author{Tao Kuang}
 \author{Xuanyi Li}
 \author{Bingchuan Wang}
@@ -117,6 +117,7 @@ Lithium-ion battery \sep Parameter identification \sep Electrochemical-thermal m
 \end{frontmatter}
 \unvbox\absbox\par\vskip3pt
 \unvbox\keybox\par\vskip6pt
+\input{sections/nomenclature}
 \input{sections/01_introduction}
 \input{sections/02_model_problem}
 \input{sections/03_proposed_method}
@@ -124,6 +125,4 @@ Lithium-ion battery \sep Parameter identification \sep Electrochemical-thermal m
 \input{sections/05_conclusion}
 \bibliographystyle{elsarticle-num}
 \bibliography{references/references}
-\clearpage
-\input{sections/appendix_a}
 \end{document}
