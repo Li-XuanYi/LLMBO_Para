@@ -1,13 +1,13 @@
-% Same model/run cohort as the LLM heatmap and radar.
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lr@{}}
+% Generated from exp3/selected_cost_summary.csv (n=3 paired runs per backend: 446704, 211290, 713332).
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
 \toprule
-LLM & \shortstack{Request time\\(s/call)}\\
+LLM backend & \shortstack{Req.\ time\\(s/call)} & \shortstack{HTTP\\attempts} & \shortstack{LLM time\\(min/run)} & \shortstack{DFN time\\(min/run)} & \shortstack{GP fit\\(s/run)} & \shortstack{Region changes\\(\% of 50)}\\
 \midrule
-Kimi K3.1 Pro & 30.3\\
-Gemini 4 Hydrogen & 13.5\\
-Grok 4.7 & 118.2\\
-DeepSeek V4 Pro & 17.5\\
-GPT 6.1 Sol & 22.1\\
-DeepSeek V4.1 Flash & 36.2\\
+Kimi K3.1 Pro & 30.3 & 57.0 & 25.8 & 7.5 & 1.80 & 28.7\\
+Gemini 4 Hydrogen & 13.5 & 51.3 & 11.4 & 12.1 & 2.78 & 14.0\\
+Grok 4.7 & 118.2 & 67.7 & 100.4 & 13.8 & 2.88 & 28.7\\
+DeepSeek V4 Pro & 17.5 & 52.7 & 14.9 & 17.8 & 4.01 & 28.7\\
+GPT 6.1 Sol$^*$ & 22.1 & 52.0 & 18.8 & 10.3 & 2.04 & 31.3\\
+DeepSeek V4.1 Flash & 36.2 & 54.0 & 30.8 & 15.1 & 3.41 & 21.3\\
 \bottomrule
 \end{tabular*}

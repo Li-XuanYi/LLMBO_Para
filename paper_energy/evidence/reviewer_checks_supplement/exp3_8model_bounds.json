@@ -1,0 +1,38 @@
+{
+  "initial_HV": {
+    "min": 0.8879510665144908,
+    "min_model": "deepseek-v4.1-flash",
+    "max": 0.932071721045613,
+    "max_model": "grok-4.7"
+  },
+  "HV_AUC_rounds_0_10": {
+    "min": 0.9084881544729586,
+    "min_model": "deepseek-v4.1-flash",
+    "max": 0.945937311491527,
+    "max_model": "gemini-4-hydrogen"
+  },
+  "HV_at_198_DFN_calls": {
+    "min": 0.9571929107594467,
+    "min_model": "glm-5.3-flash",
+    "max": 0.9771659728241809,
+    "max_model": "kimi-k3.1-pro"
+  },
+  "IGD_plus": {
+    "min": 0.011608631494527831,
+    "min_model": "kimi-k3.1-pro",
+    "max": 0.04575696352619174,
+    "max_model": "glm-5.3-flash"
+  },
+  "representative_voltage_RMSE_mV": {
+    "min": 2.424852693838071,
+    "min_model": "kimi-k3.1-pro",
+    "max": 6.120413397818282,
+    "max_model": "glm-5.3-flash"
+  },
+  "representative_temperature_RMSE_K": {
+    "min": 0.016081578333763568,
+    "min_model": "kimi-k3.1-pro",
+    "max": 0.0532571893233466,
+    "max_model": "glm-5.3-flash"
+  }
+}

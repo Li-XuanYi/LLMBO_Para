@@ -38,6 +38,7 @@ Units are given for dimensional quantities. Table~\ref{tab:parameters} lists the
 \symitem{I_r}{Applied current at discharge rate $r$ (A)}
 \symitem{j_k,j_{0,k}}{Interfacial and exchange current densities (A m$^{-2}$)}
 \symitem{K,K_t}{Initial training size and GP posterior covariance}
+\symitem{L_k}{Thickness of layer $k\in\{n,s,p\}$ (m)}
 \symitem{L}{Distance between current collectors (m)}
 \symitem{\boldsymbol\ell_t,\boldsymbol u_t}{Lower and upper corners of the proposed region}
 \symitem{M_t,n_t}{Numbers of feasible anchors and training points}
@@ -45,6 +46,7 @@ Units are given for dimensional quantities. Table~\ref{tab:parameters} lists the
 \symitem{p_t,\widetilde p_t}{Posterior and tilted densities of $f_t$}
 \symitem{\Pset}{Current set of nondominated parameter vectors}
 \symitem{\dot Q_{\mathrm{gen}}}{Total cell heat generation rate (W)}
+\symitem{Q_{\mathrm{nom}}}{Nominal cell capacity (A\,h)}
 \symitem{q_i,q_{\mathrm{gate}}}{Equal-weight score and selection threshold}
 \symitem{r,\Rfit}{Discharge rate (C) and set of fitting rates}
 \symitem{r_i}{Pareto rank of candidate $i$}
@@ -76,6 +78,7 @@ Units are given for dimensional quantities. Table~\ref{tab:parameters} lists the
 \symitem{\xi}{Radial coordinate within a particle (m)}
 \symitem{\rho}{Tchebycheff augmentation coefficient}
 \symitem{\sigma_t,\sigma_t^2}{Posterior standard deviation and variance}
+\symitem{\sigma_{s,k}}{Effective solid electrical conductivity ($\mathrm{S\,m^{-1}}$)}
 \symitem{\tau_{\mathrm{th}}}{Thermal relaxation time (s)}
 \symitem{\phi_{s,k},\phi_{e,k}}{Solid and electrolyte potentials (V)}
 \symitem{\phi,\Phi}{Standard normal density and cumulative distribution}
@@ -94,6 +97,7 @@ Units are given for dimensional quantities. Table~\ref{tab:parameters} lists the
 \nomitem{BO, MOBO}{Bayesian optimization and its multiobjective form}
 \nomitem{DFN}{Doyle--Fuller--Newman}
 \nomitem{EI, GP}{Expected improvement and Gaussian process}
+\nomitem{GDE3}{Generalized differential evolution 3}
 \nomitem{HV}{Hypervolume}
 \nomitem{IGD+}{Modified inverted generational distance}
 \nomitem{JES-LB}{Joint entropy search with a lower bound}
@@ -101,8 +105,11 @@ Units are given for dimensional quantities. Table~\ref{tab:parameters} lists the
 \nomitem{LLMBO-MO}{LLM-informed multiobjective Bayesian optimization}
 \nomitem{MAE, RMSE}{Mean absolute error and root-mean-square error}
 \nomitem{MOBO-OSD}{Batch MOBO via orthogonal search directions}
+\nomitem{MOEA/D}{Multiobjective evolutionary algorithm based on decomposition}
+\nomitem{NSGA-II}{Nondominated sorting genetic algorithm II}
 \nomitem{PyBaMM}{Python Battery Mathematical Modelling}
 \nomitem{qLogEHVI}{Logarithmic expected hypervolume improvement}
 \nomitem{SD, SEM}{Standard deviation and standard error of the mean}
+\nomitem{SMPSO}{Speed-constrained multiobjective particle swarm optimization}
 \nomitem{STAGE-BO}{Sequential targeting adaptive gap-filling $\varepsilon$-constraint BO}
 \endgroup

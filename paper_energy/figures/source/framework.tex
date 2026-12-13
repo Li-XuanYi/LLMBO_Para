@@ -1,5 +1,185 @@
-\documentclass[border=0pt]{standalone}
-\usepackage{graphicx}
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+
+\definecolor{cBlue}{HTML}{0072B2}
+\definecolor{cBlueBg}{HTML}{EEF5FA}
+\definecolor{cBlueBorder}{HTML}{6BA5CC}
+\definecolor{cAmber}{HTML}{C85A00}
+\definecolor{cAmberBg}{HTML}{FDF3EA}
+\definecolor{cAmberBorder}{HTML}{E39D66}
+\definecolor{cTeal}{HTML}{008060}
+\definecolor{cTealBg}{HTML}{ECF7F3}
+\definecolor{cTealBorder}{HTML}{6BC0A9}
+\definecolor{cSlate}{HTML}{2F363D}
+\definecolor{cSlateBg}{HTML}{F4F6F8}
+\definecolor{cSlateBorder}{HTML}{9AA3AB}
+\definecolor{cPurple}{HTML}{6A3D9A}
+\definecolor{cPurpleBg}{HTML}{F5F0FA}
+\definecolor{cPurpleBorder}{HTML}{AC8FD0}
+
 \begin{document}
-\includegraphics[width=17.5cm]{figures/source/framework_candidate1.png}
+\begin{tikzpicture}[
+    font=\small,
+    >=Stealth,
+    box/.style={
+        draw=#1!85!black, fill=#1Bg, rounded corners=2.5pt,
+        line width=0.7pt, inner sep=6.5pt, align=left, text=cSlate
+    },
+    subbox/.style={
+        draw=#1, fill=white, rounded corners=2pt,
+        line width=0.55pt, inner sep=4.5pt, align=left, text=cSlate
+    },
+    hdr/.style={
+        font=\bfseries\footnotesize, text=white, fill=#1,
+        rounded corners=1.8pt, inner xsep=5.5pt, inner ysep=2.2pt
+    },
+    arr/.style={->, line width=0.85pt, draw=cSlate!85},
+    darr/.style={->, line width=0.75pt, dashed, draw=cSlate!75},
+    lbl/.style={font=\scriptsize, text=cSlate!95, align=center, fill=none}
+]
+
+% ---------------- COLUMN 1: PROBLEM & DFN SIMULATOR (LEFT) ----------------
+\node[subbox=cAmberBorder, minimum width=4.55cm] (data) at (0, 2.70) {
+    \textbf{\footnotesize Multi-rate discharge data}\\[1pt]
+    \scriptsize Rates $r \in \{0.5\mathrm{C}, 1\mathrm{C}, 2\mathrm{C}\}$ ($0\text{--}60\text{ s}$)\\
+    \scriptsize Traces: $U^{\mathrm{obs}}_{r}(t^U_{r,i}),\; T^{\mathrm{obs}}_{r}(t^T_{r,j})$
+};
+
+\node[subbox=cAmberBorder, minimum width=4.55cm, below=7.5mm of data] (dfn) {
+    \textbf{\footnotesize Coupled DFN + lumped thermal model}\\[1pt]
+    \scriptsize Map $\boldsymbol{\theta} \leftrightarrow \boldsymbol{z}\in[0,1]^6$ ($\log_{10} D_{s},\, C_{\mathrm{th}},\, G_{\mathrm{th}}$)\\
+    \scriptsize $\boldsymbol{\theta}=(\varepsilon_{s,n},\varepsilon_{s,p},D_{s,n}^{\mathrm{ref}},D_{s,p}^{\mathrm{ref}},C_{\mathrm{th}},G_{\mathrm{th}})^\top$\\
+    \scriptsize PyBaMM DFN $\to \widehat{U}_{r}(t;\boldsymbol{\theta}),\; \widehat{T}_{r}(t;\boldsymbol{\theta})$
+};
+
+\node[subbox=cAmberBorder, minimum width=4.55cm, below=7.5mm of dfn] (obj) {
+    \textbf{\footnotesize Bi-objective RMSE evaluation}\\[1pt]
+    \scriptsize $\boldsymbol{F}(\boldsymbol{\theta})=\bigl(F_U(\boldsymbol{\theta}),\, F_T(\boldsymbol{\theta})\bigr)$\\
+    \scriptsize Rate-averaged RMSE in $U(t)$ and $T(t)$
+};
+
+\node[subbox=cTealBorder, minimum width=4.55cm, below=8.5mm of obj] (archive) {
+    \textbf{\footnotesize Evaluation archive \& Pareto set $\mathcal{P}$}\\[1pt]
+    \scriptsize 16 initial + 50 sequential vectors (198 DFN calls)\\
+    \scriptsize Balanced representative $\hat{\boldsymbol{\theta}}$ ($\boldsymbol{w}^{\mathrm{bal}}=(0.5,0.5)$)
+};
+
+\draw[arr, draw=cAmber] (data) -- node[right, lbl] {\scriptsize reference traces} (dfn);
+\draw[arr, draw=cAmber] (dfn) -- node[right, lbl] {\scriptsize simulated $U,T$} (obj);
+\draw[arr, draw=cTeal] (obj) -- node[right, lbl] {\scriptsize append valid $(\boldsymbol{z},\boldsymbol{F})$} (archive);
+
+% ---------------- TOP BANNER (RIGHT): STAGE A WARM-START ----------------
+\node[subbox=cBlueBorder, minimum width=4.65cm, anchor=west] (ws_prompt) at (3.65, 2.70) {
+    \textbf{\footnotesize LLM warm-start proposal}\\[1pt]
+    \scriptsize Physics prompt + bounds + prior info\\
+    \scriptsize $\le 3$ LLM calls $\to$ 48 proposed vectors
+};
+
+\node[subbox=cBlueBorder, minimum width=5.35cm, right=14mm of ws_prompt] (ws_select) {
+    \textbf{\footnotesize Feasibility \& Pareto-maximin pool}\\[1pt]
+    \scriptsize Filter infeasible $\boldsymbol{\theta}$ (e.g.\ $\varepsilon_{s,k}{+}\varepsilon_{e,k} \le 1$)\\
+    \scriptsize Eval 16 vectors (48 solves); select $K{=}8$ for GP
+};
+
+\draw[arr, draw=cBlue] (ws_prompt) -- node[above, lbl] {\scriptsize screen} (ws_select);
+
+% ---------------- MIDDLE LOOP (RIGHT): STAGE B ----------------
+\node[subbox=cSlateBorder, minimum width=5.15cm, anchor=north west] (scalar) at (3.65, 0.72) {
+    \textbf{\footnotesize Weight-conditioned scalarization \& GP}\\[1pt]
+    \scriptsize Cycle $\boldsymbol{w}_t \in \{(0.8,0.2),(0.2,0.8),(0.5,0.5)\}$\\
+    \scriptsize Chebyshev $g_t(\boldsymbol{F}) \xrightarrow{\text{std}} y_{t,i}$\\
+    \scriptsize Exact ARD Mat\'ern-5/2 GP posterior on $\boldsymbol{z}\in[0,1]^6$
+};
+
+\node[subbox=cPurpleBorder, minimum width=5.15cm, right=15mm of scalar] (lgbo_ctx) {
+    \textbf{\footnotesize Stage B: Weight-conditioned region prompt}\\[1pt]
+    \scriptsize Reference set $\mathcal{S}^{(1)}$ (size $K$), gate $q_{\mathrm{gate}}$, weight $\boldsymbol{w}_t$\\
+    \scriptsize Residuals \& Pareto summary $\to$ 1 LLM call/round\\
+    \scriptsize Axis-aligned box $\mathcal{B}_t=[\boldsymbol{l}_t,\boldsymbol{u}_t]\subset[0,1]^6$, conf.\ $c_t$
+};
+
+% Clean GP inset box below scalar
+\node[subbox=cTealBorder, minimum width=5.15cm, minimum height=2.95cm, below=5.5mm of scalar] (gp_plot_box) {};
+\node[anchor=north west, font=\bfseries\scriptsize, text=cSlate] at ($(gp_plot_box.north west)+(4pt,-3pt)$) {Posterior mean tilt in coordinate $\boldsymbol{z}$};
+\begin{scope}[shift={($(gp_plot_box.south west)+(0.52cm,0.40cm)$)}]
+    \draw[->, line width=0.55pt, cSlate!75] (0,0) -- (4.05,0) node[right, font=\scriptsize] {$z_j$};
+    \draw[->, line width=0.55pt, cSlate!75] (0,0) -- (0,1.42) node[left, font=\scriptsize, pos=0.88] {$f_t(\boldsymbol{z})$};
+    \fill[cSlate!16]
+        (0.15,0.92) .. controls (1.15,1.18) and (2.0,0.46) .. (2.75,0.60) .. controls (3.3,0.72) and (3.6,1.00) .. (3.85,1.08)
+        -- (3.85,0.68) .. controls (3.6,0.62) and (3.3,0.42) .. (2.75,0.30) .. controls (2.0,0.20) and (1.15,0.74) .. (0.15,0.56) -- cycle;
+    \draw[cSlate!80, line width=0.8pt, dashed]
+        (0.15,0.74) .. controls (1.15,0.96) and (2.0,0.33) .. (2.75,0.45) .. controls (3.3,0.57) and (3.6,0.81) .. (3.85,0.88);
+    \draw[cBlue, line width=1.1pt]
+        (0.15,0.74) .. controls (1.15,0.93) and (1.95,0.16) .. (2.55,0.21) .. controls (3.15,0.42) and (3.6,0.79) .. (3.85,0.88);
+    \draw[cPurple, line width=1.6pt] (1.75,0.03) -- (2.90,0.03);
+    \node[font=\tiny, text=cPurple, anchor=north] at (2.32,0.01) {anchors $A_t \subset \mathcal{B}_t$};
+    \foreach \px/\py in {0.45/0.76, 1.20/0.91, 3.10/0.54, 3.60/0.82} {
+        \fill[cTeal] (\px,\py) circle (1.3pt);
+    }
+    \node[anchor=north east, font=\tiny, align=left, inner sep=1pt] at (4.05,1.50) {
+        \textcolor{cSlate!80}{- - $\mu_t(\boldsymbol{z}) \pm \sigma_t(\boldsymbol{z})$}\\
+        \textcolor{cBlue}{--- $\tilde{\mu}_t(\boldsymbol{z})$ (tilted)}
+    };
+\end{scope}
+
+% Clean Axis-aligned Box inset below lgbo_ctx
+\node[subbox=cPurpleBorder, minimum width=5.15cm, minimum height=2.95cm, below=5.5mm of lgbo_ctx] (box_plot) {};
+\node[anchor=north west, font=\bfseries\scriptsize, text=cSlate] at ($(box_plot.north west)+(4pt,-3pt)$) {Axis-aligned region $\mathcal{B}_t$ in $[0,1]^6$};
+\begin{scope}[shift={($(box_plot.south west)+(0.60cm,0.40cm)$)}]
+    \draw[->, line width=0.55pt, cSlate!75] (0,0) -- (3.95,0) node[right, font=\scriptsize] {$z_i$};
+    \draw[->, line width=0.55pt, cSlate!75] (0,0) -- (0,1.42) node[left, font=\scriptsize, pos=0.88] {$z_k$};
+    \foreach \sx/\sy in {0.35/0.30, 0.55/1.10, 0.85/0.54, 1.15/1.22, 1.45/0.22, 3.30/0.36, 3.55/1.02, 3.05/1.26, 0.65/0.82} {
+        \fill[cSlate!40] (\sx,\sy) circle (1.1pt);
+    }
+    \fill[cPurple!10] (1.45,0.40) rectangle (2.95,1.14);
+    \draw[cPurple, dashed, line width=0.95pt] (1.45,0.40) rectangle (2.95,1.14);
+    \node[font=\tiny, text=cPurple, anchor=south west] at (1.47,1.14) {$\mathcal{B}_t=[\boldsymbol{l}_t,\boldsymbol{u}_t]$};
+    \foreach \ax/\ay in {1.65/0.55, 1.92/0.96, 2.18/0.72, 2.50/0.52, 2.72/0.90, 2.30/1.02} {
+        \fill[cPurple] (\ax,\ay) circle (1.35pt);
+    }
+    \fill[cAmber] (2.05,0.78) circle (1.9pt);
+    \node[font=\tiny, text=cAmber!90!black, anchor=west] at (2.08,0.78) {$\boldsymbol{z}_{t+1}$};
+    \node[font=\tiny, text=cSlate, anchor=north east] at (3.95,0.28) {\textcolor{cPurple}{$\bullet$ Sobol anchors $A_t$}};
+\end{scope}
+
+% Acquisition & fallback node spanning width cleanly under gp_plot_box & box_plot
+\node[subbox=cTealBorder, minimum width=11.80cm, below=5.5mm of gp_plot_box.south west, anchor=north west] (acq) {
+    \textbf{\footnotesize Tilted EI acquisition with strict fallback}\\[1pt]
+    \scriptsize $\tilde{\mu}_t(\boldsymbol{z})=\mu_t(\boldsymbol{z})-\lambda_t\,K_t(\boldsymbol{z}, A_t)\boldsymbol{\alpha}_t$, where $\lambda_t=c_t/\sqrt{v_t}$ ($\sigma_t$ \& GP labels untouched); maximize $\mathrm{EI}(\tilde{\mu}_t,\sigma_t; y_t^\star)$ over 512 Sobol + 8 local (radius $0.2$).\\
+    \scriptsize \textit{Fallback:} revert to plain $\mathrm{EI}_t(\boldsymbol{z})$ if LLM abstains, box is invalid, $c_t=0$, $A_t=\emptyset$, or $v_t\le 10^{-12}$. Select $\boldsymbol{z}_{t+1} \mapsto \boldsymbol{\theta}_{t+1}$.
+};
+
+% ---------------- ARROWS ----------------
+% Stage A -> DFN (left dashed) and Stage A -> Stage B GP (vertical solid)
+\draw[darr, draw=cBlue, line width=0.8pt] (ws_prompt.west) -- ++(-0.55,0) |- node[pos=0.72, above, lbl, fill=white, inner sep=1.5pt] {\scriptsize 16 init $\boldsymbol{\theta}$} ($(dfn.east)+(0,0.32)$);
+\draw[arr, draw=cTeal] (ws_select.south) -- ++(0,-0.28) -| node[pos=0.22, above, lbl, fill=cSlateBg, inner sep=1pt] {\scriptsize initial GP pool} (scalar.north);
+% Archive -> GP/Scalarization cleanly separated from feedback loop
+\draw[arr, draw=cTeal] (archive.east) -- ++(0.70,0) |- ($(scalar.west)+(0,-0.25)$);
+% Scalar -> LGBO prompt with centered stacked label
+\draw[arr, draw=cSlate!80] (scalar.east) -- node[above, lbl, align=center] {\scriptsize $\mathcal{S}^{(1)},\, q_{\mathrm{gate}}$\\[-2pt]\scriptsize weight $\boldsymbol{w}_t$} (lgbo_ctx.west);
+\draw[arr, draw=cSlate!75] (scalar.south) -- (gp_plot_box.north);
+\draw[arr, draw=cPurple] (lgbo_ctx.south) -- (box_plot.north);
+\draw[arr, draw=cTeal] (gp_plot_box.south) -- (gp_plot_box.south |- acq.north);
+\draw[arr, draw=cPurple] (box_plot.south) -- (box_plot.south |- acq.north);
+% Candidate loop back acq -> dfn cleanly below archive/scalar path
+\draw[arr, draw=cAmber, line width=0.95pt] (acq.west) -- ++(-0.42,0) |- node[pos=0.78, above, lbl, fill=white, inner sep=1pt] {\scriptsize next $\boldsymbol{\theta}_{t+1}$} ($(dfn.east)+(0,-0.20)$);
+
+% ---------------- BACKGROUND GROUP FRAMES ----------------
+\begin{scope}[on background layer]
+    \node[box=cAmber, fit=(data)(dfn)(obj)(archive), inner sep=8pt] (bg_dfn) {};
+    \node[hdr=cAmber, anchor=south west] at ($(bg_dfn.north west)+(4pt,-2pt)$) {1. Electrothermal Physics \& Archive};
+
+    \node[box=cBlue, fit=(ws_prompt)(ws_select), inner sep=8pt] (bg_ws) {};
+    \node[hdr=cBlue, anchor=south west] at ($(bg_ws.north west)+(4pt,-2pt)$) {2. Stage A: Physicochemical Warm-Start};
+
+    \node[box=cSlate, fit=(scalar)(gp_plot_box)(lgbo_ctx)(box_plot)(acq), inner sep=8pt] (bg_loop) {};
+    \node[hdr=cBlue!85!black, anchor=south west] at ($(bg_loop.north west)+(4pt,-2pt)$) {3. Stage B: Closed-Loop Regional BO ($t = 1,\dots,50$)};
+\end{scope}
+
+\end{tikzpicture}
 \end{document}

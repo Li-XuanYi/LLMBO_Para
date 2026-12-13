@@ -81,9 +81,9 @@ $G_{\mathrm{th}}$ & Effective cooling conductance & $\mathrm{W\,K^{-1}}$\\
 \end{tabularx}
 \end{table}
 
-For a prescribed heat source and constant ambient temperature, the thermal relaxation time is $\tau_{\mathrm{th}}=C_{\mathrm{th}}/G_{\mathrm{th}}$. At the onset of discharge, the heat loss $G_{\mathrm{th}}(T_0-T_{\mathrm{amb}})$ is the same at all rates. Taking the difference between the initial slopes at two rates thus cancels this loss term in Eq.~\eqref{eq:thermal}. The remaining slope difference depends on the difference in heat generation and the common heat capacity. The individual slopes retain information about conductance whenever $T_0\ne T_{\mathrm{amb}}$.
+For a prescribed heat source and constant ambient temperature, the thermal relaxation time is $\tau_{\mathrm{th}}=C_{\mathrm{th}}/G_{\mathrm{th}}$. At the onset of discharge, the heat loss $G_{\mathrm{th}}(T_0-T_{\mathrm{amb}})$ is the same at all rates. Taking the difference between the initial slopes at two rates thus cancels this loss term in Eq.~\eqref{eq:thermal}; the remaining difference depends on the difference in heat generation and $C_{\mathrm{th}}$. Individual slopes provide direct leverage on $G_{\mathrm{th}}$ whenever $T_0\ne T_{\mathrm{amb}}$, whereas an isothermal start ($T_0=T_{\mathrm{amb}}$) suppresses heat rejection until self-heating creates a finite temperature excess (evaluated quantitatively in Section~\ref{sec:optimizer_comparison}).
 
-Particle radii, electrode geometry, porosities, maximum lithium concentrations, equilibrium potentials as functions of stoichiometry, and the remaining constitutive parameters are fixed. The admissible domain is
+Particle radii, electrode geometry, porosities, maximum lithium concentrations, equilibrium potentials as functions of stoichiometry, and the remaining constitutive parameters are fixed to the explicit values in Table~\ref{tab:fixed_properties} and the base parameterization. The admissible domain is
 \begin{equation}\label{eq:domain}
 \Theta=\left\{\boldsymbol\theta\in\mathbb R_{>0}^{6}\,\middle|\,
 \begin{array}{@{}l@{}}
