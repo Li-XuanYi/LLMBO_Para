@@ -1,10 +1,10 @@
 \section{Electrochemical-thermal model and parameter identification problem}\label{sec:model}
 
-The coupled model links polarization to heat generation and temperature to transport and reaction kinetics. A single set of material and thermal parameters must account for the voltage and temperature trajectories at all discharge rates.
+We seek a single parameter vector that reproduces both terminal voltage and cell temperature across discharge rates. The two responses are coupled in both directions. Polarization contributes to heat generation, and the resulting change in temperature affects lithium transport and reaction kinetics.
 
 \subsection{Electrochemical model}\label{sec:electrochemical}
 
-The DFN model describes transport and electrochemical reactions across the negative electrode, separator, and positive electrode~\refnote{R2,R17}. It resolves transport along the cell thickness and lithium diffusion within representative spherical particles in each electrode. Let $x$ denote the through-thickness coordinate, $\xi$ the radial coordinate within a particle, and $k\in\{n,p\}$ the negative or positive electrode. For a particle of radius $R_k$, solid-phase lithium transport over $0<\xi<R_k$ is governed by
+The DFN model resolves transport through the negative electrode, separator and positive electrode, and lithium diffusion within representative spherical particles in each electrode~\refnote{R2,R17}. Let $x$ denote position through the cell thickness, $\xi$ the radial coordinate within a particle and $k\in\{n,p\}$ the electrode index. In a particle of radius $R_k$, the lithium concentration $c_{s,k}(x,\xi,t)$ satisfies the diffusion equation for $0<\xi<R_k$ and the boundary conditions
 \begin{equation}\label{eq:diffusion}
 \begin{aligned}
 &\frac{\partial c_{s,k}}{\partial t}
@@ -15,7 +15,7 @@ The DFN model describes transport and electrochemical reactions across the negat
 -D_{s,k}(T)\left.\frac{\partial c_{s,k}}{\partial\xi}\right|_{\xi=R_k}=\frac{j_k}{F}.
 \end{aligned}
 \end{equation}
-Here, $c_{s,k}(x,\xi,t)$ is the solid-phase lithium concentration, $D_{s,k}$ is the solid diffusivity, and $F$ is the Faraday constant. The interfacial current density $j_k(x,t)$ is defined per unit active surface area and is positive for lithium extraction from the solid. The boundary conditions impose symmetry at the particle center and relate the surface lithium flux to the interfacial reaction rate.
+Here, $D_{s,k}$ is the solid diffusivity and $F$ is the Faraday constant. Symmetry imposes zero flux at the particle center. At the surface, the interfacial current density $j_k(x,t)$ determines the lithium flux and is positive for extraction from the solid.
 
 For symmetric charge transfer, the interfacial current obeys the Butler--Volmer relation~\refnote{R2,R17}
 \begin{equation}\label{eq:bv}
@@ -24,33 +24,33 @@ For symmetric charge transfer, the interfacial current obeys the Butler--Volmer 
 &\eta_k = \phi_{s,k}-\phi_{e,k}-U_k^{\mathrm{eq}}.
 \end{aligned}
 \end{equation}
-Here, $j_{0,k}$ is the exchange current density, $\eta_k$ is the reaction overpotential, $R_{\mathrm g}$ is the universal gas constant, and $T$ is the cell temperature in kelvin. The solid and electrolyte potentials are denoted by $\phi_{s,k}$ and $\phi_{e,k}$, respectively. The equilibrium electrode potential $U_k^{\mathrm{eq}}$ is evaluated using the surface lithium concentration $c_{s,k}^{\mathrm{surf}}=c_{s,k}(x,R_k,t)$ relative to the maximum concentration $c_{s,k}^{\max}$. The exchange current density depends on the local electrolyte and solid surface concentrations and the prescribed temperature-dependent reaction kinetics.
+The reaction overpotential $\eta_k$ is the difference between the solid and electrolyte potentials, $\phi_{s,k}$ and $\phi_{e,k}$, relative to the equilibrium potential $U_k^{\mathrm{eq}}$. The latter depends on the surface stoichiometry, given by the ratio of $c_{s,k}^{\mathrm{surf}}=c_{s,k}(x,R_k,t)$ to the maximum concentration $c_{s,k}^{\max}$. The exchange current density $j_{0,k}$ depends on the surface and electrolyte concentrations and on the temperature-dependent reaction kinetics. Here, $R_{\mathrm g}$ denotes the gas constant and $T$ the cell temperature in kelvin.
 
-The interfacial reaction couples solid diffusion to electrolyte transport and charge conservation through the volumetric source $a_kj_k$, where $a_k=3\varepsilon_{s,k}/R_k$ is the specific active surface area and $\varepsilon_{s,k}$ is the active-material volume fraction. Thus, $\varepsilon_{s,k}$ determines both the amount of active material and the available reaction area, while $D_{s,k}$ controls the development of concentration gradients within the particles. The electrolyte concentration and the two phase potentials are obtained from the remaining DFN conservation equations~\refnote{R17}. These equations account for lithium transport in the electrolyte and the transfer of current between the ionic and electronic phases.
+The product $a_kj_k$ gives the interfacial current per unit electrode volume, where $a_k=3\varepsilon_{s,k}/R_k$ is the active surface area per unit volume and $\varepsilon_{s,k}$ is the active-material volume fraction. This term couples the particle surface flux to the DFN conservation equations for electrolyte transport and charge transfer between the ionic and electronic phases~\refnote{R17}. Solving these equations gives the electrolyte concentration and the potentials in both phases.
 
 With no additional contact-resistance contribution, the terminal voltage is
 \begin{equation}\label{eq:voltage}
 \widehat U(t)=\phi_{s,p}(L,t)-\phi_{s,n}(0,t),
 \end{equation}
-where $x=0$ and $x=L$ denote the negative and positive current-collector interfaces, respectively. The applied current sets the electrical boundary condition, and the initial concentration profiles specify the electrochemical state. PyBaMM solves the DFN transport equations with the corresponding interface conditions~\refnote{R18}. Section~\ref{sec:setup} describes the numerical settings.
+where $x=0$ and $x=L$ denote the negative and positive current-collector interfaces, respectively. For each applied current and prescribed initial concentration profile, we solve the DFN equations and the corresponding interface conditions in PyBaMM~\refnote{R18}.
 
 \subsection{Thermal model and electrochemical-thermal coupling}\label{sec:thermal}
 
-The lumped thermal model approximates the cell by a spatially uniform temperature $T$. Energy conservation gives
+The electrochemical solution also determines the rate of heat generation. Assuming a spatially uniform cell temperature, the lumped heat balance is
 \begin{equation}\label{eq:thermal}
 C_{\mathrm{th}}\frac{\mathrm dT}{\mathrm dt}
 =\dot Q_{\mathrm{gen}}-G_{\mathrm{th}}(T-T_{\mathrm{amb}}),
 \end{equation}
-where $C_{\mathrm{th}}$ is the effective cell heat capacity in $\mathrm{J\,K^{-1}}$, $G_{\mathrm{th}}$ is the effective thermal conductance between the cell and its surroundings in $\mathrm{W\,K^{-1}}$, and $\dot Q_{\mathrm{gen}}$ is the total heat generation rate in watts. The initial cell temperature $T(0)=T_0$ and the ambient temperature $T_{\mathrm{amb}}$ are specified separately. For a cell of volume $V_{\mathrm{cell}}$ and cooling area $A_{\mathrm{cool}}$, $C_{\mathrm{th}}/V_{\mathrm{cell}}$ is the volumetric heat capacity and $G_{\mathrm{th}}/A_{\mathrm{cool}}$ is the effective heat transfer coefficient for the prescribed cooling configuration.
+where $\dot Q_{\mathrm{gen}}$ is the total rate of heat generation, $C_{\mathrm{th}}$ is the effective cell heat capacity and $G_{\mathrm{th}}$ is the thermal conductance between the cell and its surroundings. We prescribe the initial cell temperature $T(0)=T_0$ and ambient temperature $T_{\mathrm{amb}}$ independently. Dividing $C_{\mathrm{th}}$ by the cell volume $V_{\mathrm{cell}}$ gives the volumetric heat capacity. Dividing $G_{\mathrm{th}}$ by the cooling area $A_{\mathrm{cool}}$ gives the effective heat transfer coefficient for the specified cooling conditions.
 
-Ohmic dissipation in the solid and electrolyte and irreversible heating at the reaction interfaces contribute to $\dot Q_{\mathrm{gen}}$~\refnote{R19}. In particular, the local irreversible reaction heat per unit electrode volume is $a_kj_k\eta_k$. A change in polarization can therefore alter the temperature rise even at fixed current. The reversible contribution depends on the prescribed entropic coefficients, which are held fixed during identification.
+Heat generation includes ohmic dissipation in the solid and electrolyte, irreversible reaction heating and a reversible contribution governed by the prescribed entropic coefficients~\refnote{R19}. The local rate of irreversible reaction heating per unit electrode volume is $a_kj_k\eta_k$. Changes in overpotential can therefore alter the temperature rise even at a fixed applied current.
 
 Temperature affects the exchange current density in Eq.~\eqref{eq:bv} through the prescribed reaction kinetics. It also changes the solid diffusivity through the Arrhenius relation
 \begin{equation}\label{eq:arrhenius}
 D_{s,k}(T)=D_{s,k}^{\mathrm{ref}}\exp\!\left[
 \frac{E_{D,k}}{R_{\mathrm g}}\left(\frac{1}{T_{\mathrm{ref}}}-\frac{1}{T}\right)\right],
 \end{equation}
-where $D_{s,k}^{\mathrm{ref}}$ is the diffusivity at the reference temperature $T_{\mathrm{ref}}$ and $E_{D,k}$ is the diffusion activation energy in $\mathrm{J\,mol^{-1}}$. The reference temperature is 298.15~K. The fixed diffusion activation energies are 22 and 29~$\mathrm{kJ\,mol^{-1}}$ in the negative and positive electrodes, respectively. As the cell warms, faster solid diffusion changes the surface concentrations and hence the overpotentials. The temperature observation corresponds to the volume average in the lumped model. A surface sensor on a physical cell may depart from this average if appreciable internal gradients develop.
+where $D_{s,k}^{\mathrm{ref}}$ is the diffusivity at $T_{\mathrm{ref}}=298.15$~K. The diffusion activation energies $E_{D,k}$ are fixed at 22 and 29~$\mathrm{kJ\,mol^{-1}}$ for the negative and positive electrodes, respectively. As the cell warms, faster diffusion alters the surface concentrations in Eq.~\eqref{eq:diffusion} and hence the overpotentials in Eq.~\eqref{eq:bv}. The thermal parameters thus influence the voltage prediction as well as the volume-averaged cell temperature.
 
 \subsection{Identification parameters and observations}\label{sec:parameters}
 
@@ -61,7 +61,7 @@ The parameter vector comprises four electrochemical and two thermal parameters,
 D_{s,n}^{\mathrm{ref}},\,D_{s,p}^{\mathrm{ref}},\,
 C_{\mathrm{th}},\,G_{\mathrm{th}}\right]^{\!\top}.
 \end{equation}
-Table~\ref{tab:parameters} groups the six unknowns by their physical roles. At a given current, $\varepsilon_{s,k}$ controls the active area available to carry the interfacial current, while $D_{s,k}^{\mathrm{ref}}$ governs the replenishment or depletion of lithium at the particle surface. Both parameters affect surface concentration and reaction overpotential, and hence both terminal voltage and irreversible heat generation. The thermal parameters enter different terms in Eq.~\eqref{eq:thermal}. Heat capacity $C_{\mathrm{th}}$ controls the temperature response to a given net heat input. Conductance $G_{\mathrm{th}}$ sets the rate of convective heat loss at a given temperature difference. The resulting change in temperature feeds back into the electrochemical response through Eqs.~\eqref{eq:bv} and~\eqref{eq:arrhenius}.
+The six parameters in Table~\ref{tab:parameters} enter the coupled model through distinct physical processes. At a given current, $\varepsilon_{s,k}$ sets the reaction area available to carry that current, while $D_{s,k}^{\mathrm{ref}}$ governs the development of concentration gradients inside the particles. Both affect polarization and heat generation. In the heat balance, $C_{\mathrm{th}}$ relates net heat input to the rate of temperature change, while $G_{\mathrm{th}}$ relates the cell-to-ambient temperature difference to heat loss.
 
 \begin{table}[tbp]
 \centering
@@ -81,7 +81,7 @@ $G_{\mathrm{th}}$ & Effective cooling conductance & $\mathrm{W\,K^{-1}}$\\
 \end{tabularx}
 \end{table}
 
-For a prescribed heat source and constant ambient temperature, the thermal relaxation time is $\tau_{\mathrm{th}}=C_{\mathrm{th}}/G_{\mathrm{th}}$. At the onset of discharge, the heat loss $G_{\mathrm{th}}(T_0-T_{\mathrm{amb}})$ is the same at all rates. Taking the difference between the initial slopes at two rates thus cancels this loss term in Eq.~\eqref{eq:thermal}. The remaining slope difference depends on the difference in heat generation and the common heat capacity. The individual slopes retain information about conductance whenever $T_0\ne T_{\mathrm{amb}}$.
+For a prescribed heat source and constant ambient temperature, the thermal relaxation time is $\tau_{\mathrm{th}}=C_{\mathrm{th}}/G_{\mathrm{th}}$. Even a record shorter than this time can constrain both thermal parameters. When all discharges start at the same cell and ambient temperatures, the initial heat loss $G_{\mathrm{th}}(T_0-T_{\mathrm{amb}})$ is common to all rates. Subtracting the initial temperature slopes at two rates cancels this term in Eq.~\eqref{eq:thermal}, leaving the difference in heat generation divided by the common heat capacity. Each individual slope remains sensitive to conductance when $T_0\ne T_{\mathrm{amb}}$.
 
 Particle radii, electrode geometry, porosities, maximum lithium concentrations, equilibrium potentials as functions of stoichiometry, and the remaining constitutive parameters are fixed. The admissible domain is
 \begin{equation}\label{eq:domain}
@@ -93,9 +93,7 @@ Particle radii, electrode geometry, porosities, maximum lithium concentrations, 
 \end{equation}
 The bounds $\boldsymbol\theta^{\mathrm{lb}}$ and $\boldsymbol\theta^{\mathrm{ub}}$ apply componentwise. For each electrode, the active material and the electrolyte of fixed volume fraction $\varepsilon_{e,k}$ must leave a nonnegative volume fraction for inactive material.
 
-The fitting conditions are constant-current discharges at $\Rfit=\{0.5\mathrm C,1\mathrm C,2\mathrm C\}$ under the same cooling conditions. At each rate $r\in\Rfit$, the applied current $I_r(t)$, ambient temperature $T_{\mathrm{amb},r}(t)$, and initial states are prescribed. The observations comprise $N_{U,r}$ voltage samples $U_r^{\mathrm{obs}}(t_{r,i}^{U})$ and $N_{T,r}$ temperature samples $T_r^{\mathrm{obs}}(t_{r,j}^{T})$. The same coupled model generates the noise-free observations at the reference parameter values and predicts the responses for each candidate (Section~\ref{sec:setup}).
-
-The same $\boldsymbol\theta$ determines $\widehat U_r(t;\boldsymbol\theta)$ and $\widehat T_r(t;\boldsymbol\theta)$ at all rates. Even a close fit across rates need not imply unique parameter recovery~\refnote{R9}.
+We fit constant-current discharges at $\Rfit=\{0.5\mathrm C,1\mathrm C,2\mathrm C\}$ under common cooling conditions. For each rate $r\in\Rfit$, the prescribed inputs are the current $I_r(t)$, ambient temperature $T_{\mathrm{amb},r}(t)$ and initial state. The observations comprise $N_{U,r}$ voltage samples $U_r^{\mathrm{obs}}(t_{r,i}^{U})$ and $N_{T,r}$ temperature samples $T_r^{\mathrm{obs}}(t_{r,j}^{T})$. A single $\boldsymbol\theta$ determines $\widehat U_r(t;\boldsymbol\theta)$ and $\widehat T_r(t;\boldsymbol\theta)$ at all rates. Since several vectors may fit these records closely~\refnote{R9}, Section~\ref{sec:optimizer_comparison} examines parameter recovery and prediction separately.
 
 \subsection{Voltage and temperature objectives}\label{sec:objectives}
 
@@ -115,7 +113,7 @@ Averaging over discharge rates gives the two objectives
 &F_T(\boldsymbol\theta) = \frac{1}{|\Rfit|}\sum_{r\in\Rfit}E_{T,r}(\boldsymbol\theta).
 \end{aligned}
 \end{equation}
-Each rate contributes equally to $F_U$ (V) and $F_T$ (K), regardless of the number of observations. These two errors quantify distinct aspects of fit but depend on the same coupled dynamics and parameter vector.
+Each rate contributes equally to $F_U$ (V) and $F_T$ (K), irrespective of the number of samples. Keeping the two objectives separate allows the relative priority of voltage and temperature to change during the search. We also retain the signed residuals, which distinguish overprediction from underprediction at each rate.
 
 Let $\Theta_{\mathrm{eval}}\subseteq\Theta$ contain the parameter vectors that yield finite predictions at every required time and rate. The joint identification problem is
 \begin{equation}\label{eq:mo_problem}
@@ -123,4 +121,4 @@ Let $\Theta_{\mathrm{eval}}\subseteq\Theta$ contain the parameter vectors that y
 \boldsymbol F(\boldsymbol\theta)=
 \begin{bmatrix}F_U(\boldsymbol\theta)\\F_T(\boldsymbol\theta)\end{bmatrix}.
 \end{equation}
-For two feasible candidates, $\boldsymbol\theta^a$ dominates $\boldsymbol\theta^b$ if $F_U(\boldsymbol\theta^a)\leq F_U(\boldsymbol\theta^b)$ and $F_T(\boldsymbol\theta^a)\leq F_T(\boldsymbol\theta^b)$, with at least one strict inequality. The nondominated candidates approximate the Pareto set and describe the trade-off between the two errors.
+For two feasible candidates, $\boldsymbol\theta^a$ dominates $\boldsymbol\theta^b$ if $F_U(\boldsymbol\theta^a)\leq F_U(\boldsymbol\theta^b)$ and $F_T(\boldsymbol\theta^a)\leq F_T(\boldsymbol\theta^b)$, with at least one strict inequality. The nondominated parameter vectors approximate the Pareto set. Their objective pairs trace the trade-offs found within the simulation budget. In the noise-free setting considered here, the generating vector provides a common zero-error target for both objectives.
