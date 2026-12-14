@@ -2,7 +2,7 @@
 
 \subsection{Overall framework}\label{sec:overview}
 
-Figure~\ref{fig:framework} shows how battery physics enters the search. The LLM first proposes combinations of electrochemical and thermal parameters. Physical constraints and the quality and diversity of the simulated fits then determine the initial GP training set. In subsequent iterations the LLM recommends a region on the basis of the current fitting priorities and the signed residuals. Its recommendation affects the ranking of candidates under EI. All training targets and Pareto comparisons come from the coupled simulations.
+Figure~\ref{fig:framework} shows how physical information guides the search. The LLM first proposes combinations of electrochemical and thermal parameters. After physical screening, the optimizer selects the initial GP training set on the basis of fit quality and diversity in parameter space. In subsequent iterations, the LLM uses the current objective weights and signed residuals to recommend a search region. The recommendation can change the ranking of candidates under EI. All training targets and Pareto comparisons derive from the coupled simulations.
 
 \begin{figure*}[t]
 \centering
@@ -37,13 +37,13 @@ For minimization, the expected improvement over the best standardized observed v
 \Delta_t(\boldsymbol z) = y_t^{\star}-\mu_t(\boldsymbol z).
 \end{aligned}
 \end{equation}
-Here, $\Phi$ and $\phi$ denote the standard normal distribution and density functions. The candidate pool combines physically feasible Sobol points across the domain~\refnote{Sobol1967} with local perturbations around the current best fit under $g_t$. EI favors candidates with low predicted error or enough uncertainty to offer a substantial improvement.
+Here, $\Phi$ and $\phi$ denote the standard normal cumulative distribution function and probability density function, respectively. The candidate pool combines physically feasible Sobol points across the domain~\refnote{Sobol1967} with local perturbations around the current best fit under $g_t$. EI therefore balances candidates with low predicted error against those whose uncertainty leaves room for substantial improvement.
 
 \subsection{LLM-guided warm start with physical screening}\label{sec:warmstart}
 
-Following earlier work on LLM-assisted initialization~\refnote{R13,R15}, we supply the LLM with the physical roles, bounds and units of the six parameters, the discharge rates, the thermal boundary conditions and the two objectives. The LLM proposes complete parameter vectors that represent different balances between polarization, heat storage and heat rejection. Equation~\eqref{eq:domain} excludes proposals outside the bounds and active-material fractions incompatible with the fixed porosity. Numerical sampling fills any shortfall after screening and duplicate removal. Simulating each retained vector at all fitting rates gives the initial pool of objective pairs.
+Following earlier work on LLM-assisted initialization~\refnote{R13,R15}, we provide the LLM with the physical roles, bounds and units of the six parameters, together with the discharge rates, thermal boundary conditions and two objectives. It proposes complete parameter vectors representing different balances among polarization, heat storage and heat rejection. Equation~\eqref{eq:domain} excludes proposals outside the parameter bounds or incompatible with the fixed porosity. Numerical sampling fills any shortfall after screening and duplicate removal. Each retained vector is then simulated at all fitting rates to form the initial pool of objective pairs.
 
-A threshold on fitting error limits the initial design to plausible fits, and a maximin distance criterion promotes diversity within this set~\refnote{Maximin1990}. Distances are measured in normalized coordinates $\boldsymbol z=\mathcal T(\boldsymbol\theta)\in[0,1]^6$, with
+A fitting-error threshold restricts the initial design to plausible fits, while a maximin distance criterion promotes diversity among them~\refnote{Maximin1990}. Distances are measured in normalized coordinates $\boldsymbol z=\mathcal T(\boldsymbol\theta)\in[0,1]^6$, with
 \begin{equation}\label{eq:transform}
 \begin{aligned}
 &z_d = \frac{h_d(\theta_d)-h_d(\theta_d^{\mathrm{lb}})}{h_d(\theta_d^{\mathrm{ub}})-h_d(\theta_d^{\mathrm{lb}})},\\
@@ -53,11 +53,11 @@ u,&d=1,2,\\
 \end{cases}
 \end{aligned}
 \end{equation}
-Linear coordinates are used for active-material fractions and logarithmic coordinates for diffusivities and thermal parameters, so that distance reflects relative changes across parameters with different scales.
+The linear coordinates preserve differences in active-material fractions. For diffusivities and thermal parameters, the logarithmic coordinates give equal distances to equal multiplicative changes in a given parameter.
 
-Nondominated sorting partitions the evaluated pool $\mathcal C$ into fronts with ranks $r_i$ starting at zero. The balanced score $q_i=g(\boldsymbol F_i\mid\boldsymbol w^{\mathrm{bal}})$ uses Eq.~\eqref{eq:scalarization} with $\boldsymbol w^{\mathrm{bal}}=(0.5,0.5)$. To form a reference set $\mathcal S^{(1)}$ of $K$ points, the algorithm visits fronts in rank order. Within each front it takes the lowest score first, then maximizes the minimum distance to the points already selected. This gives a threshold $q_{\mathrm{gate}}=\max_{i\in\mathcal S^{(1)}}q_i$.
+Nondominated sorting partitions the evaluated pool $\mathcal C$ into fronts with ranks $r_i$ starting at zero. The balanced score $q_i=g(\boldsymbol F_i\mid\boldsymbol w^{\mathrm{bal}})$ follows from Eq.~\eqref{eq:scalarization} with $\boldsymbol w^{\mathrm{bal}}=(0.5,0.5)$. To form a reference set $\mathcal S^{(1)}$ of $K$ points, the algorithm visits the fronts in rank order. Within each front, it first selects the point with the lowest score. Each subsequent choice maximizes the minimum distance to the points already selected. The largest score in the reference set defines the threshold $q_{\mathrm{gate}}=\max_{i\in\mathcal S^{(1)}}q_i$.
 
-The final design initially retains the rank-zero members $\mathcal S=\mathcal S_0=\{i\in\mathcal S^{(1)}:r_i=0\}$. The remaining points are selected successively by
+The final design begins with the rank-zero members $\mathcal S=\mathcal S_0=\{i\in\mathcal S^{(1)}:r_i=0\}$. The remaining points are added successively according to
 \begin{equation}\label{eq:maximin}
 \begin{aligned}
 &i^{\star} = \operatorname*{arg\,max}_{i\in\mathcal C_{\mathrm{elig}}(\mathcal S)} d_i(\mathcal S),\\
@@ -65,20 +65,20 @@ The final design initially retains the rank-zero members $\mathcal S=\mathcal S_
 &d_i(\mathcal S) = \min_{j\in\mathcal S}\frac{\|\boldsymbol z_i-\boldsymbol z_j\|_2}{\sqrt 6}.
 \end{aligned}
 \end{equation}
-Successive additions of $i^\star$ complete the design of size $K$. Both numerical and LLM-guided initialization select $K=8$ training points from 16 evaluated parameter sets. Using the same selection rule isolates the effect of the proposals on the initial design.
+Adding $i^\star$ at each step completes the design of size $K$. Both numerical and LLM-guided initialization select $K=8$ training points from 16 evaluated parameter sets. Applying the same selection rule in both cases isolates the effect of the initial proposals.
 
 \subsection{Weight-conditioned regional guidance}\label{sec:regional}
 
-Squaring the residuals in Eq.~\eqref{eq:rmse} removes their direction. During discharge, a negative voltage residual coinciding with a positive temperature residual can indicate excessive polarization and irreversible heating. In that case, changing active area or solid diffusivity may improve both predictions. If the voltage already agrees with the observations, a simulated temperature that rises too quickly instead suggests testing a larger heat capacity or stronger cooling. These are hypotheses about the terms in Eq.~\eqref{eq:thermal}. The response at other discharge rates helps discriminate between them.
+Squaring the residuals in Eq.~\eqref{eq:rmse} discards the distinction between overprediction and underprediction. During discharge, a negative voltage residual paired with a positive temperature residual may indicate excessive polarization and irreversible heating. Adjusting the active area or solid diffusivity could then improve both predictions. If the voltage agrees with the observations but the simulated temperature rises too quickly, the heat balance suggests testing a larger heat capacity or stronger cooling. Comparing responses across discharge rates helps distinguish these possible sources of error in Eq.~\eqref{eq:thermal}.
 
-The LLM receives signed voltage and temperature residuals by rate and observation time for selected previous evaluations, along with the operating conditions, objective weights and scales, parameter vectors, error pairs and a summary of the current Pareto set. The weights determine which discrepancies matter most in the current iteration. Once the GP and candidate pool are fixed, the LLM may recommend a region $\mathcal B_t=[\boldsymbol\ell_t,\boldsymbol u_t]\subseteq[0,1]^6$ with confidence $c_t\in[0,1]$. This score controls the strength of the recommendation.
+For selected previous evaluations, the LLM receives signed voltage and temperature residuals by rate and observation time, together with the operating conditions, objective weights and scales, parameter vectors, error pairs and a summary of the current Pareto set. The weights specify which discrepancies have priority in the current iteration. Once the GP and candidate pool are fixed, the LLM may recommend a region $\mathcal B_t=[\boldsymbol\ell_t,\boldsymbol u_t]\subseteq[0,1]^6$ and assign it a confidence $c_t\in[0,1]$, which controls the strength of the recommendation.
 
 Following the regional guidance approach of Yuan et al.~\refnote{R21}, a Gaussian exponential tilt incorporates the recommended region into the current scalar acquisition. Of 32 Sobol points sampled in $\mathcal B_t$, the feasible anchors form $A_t=\{\boldsymbol a_m\}_{m=1}^{M_t}$. Each entry of $\boldsymbol\alpha_t$ equals $1/M_t$. For the latent standardized objective $f_t$, the tilted distribution used in acquisition is
 \begin{equation}\label{eq:tilt_density}
 \widetilde p_t(f_t\mid\Dhist_t)
 \propto p_t(f_t\mid\Dhist_t)\,e^{-\lambda_t\boldsymbol\alpha_t^{\top}f_t(A_t)}.
 \end{equation}
-This preference favors a lower average latent objective at the anchors without introducing synthetic measurements. Because the exponent is linear in Gaussian function values, the tilted distribution remains Gaussian. Its moments are
+The tilt assigns greater probability to lower average values of the latent objective at the anchors. It preserves the observed objective values and introduces no synthetic measurements. Because the exponent is linear in Gaussian function values, the tilted distribution remains Gaussian with moments
 \begin{equation}\label{eq:tilt_moments}
 \begin{aligned}
 &v_t = \boldsymbol\alpha_t^{\top}K_t(A_t,A_t)\boldsymbol\alpha_t,\\
@@ -87,24 +87,24 @@ This preference favors a lower average latent objective at the anchors without i
 &\widetilde K_t(\boldsymbol z,\boldsymbol z') = K_t(\boldsymbol z,\boldsymbol z').
 \end{aligned}
 \end{equation}
-The covariance between the candidate and the average latent objective at the anchors determines the direction of the shift. A positive covariance lowers the mean used for EI, while a negative covariance raises it. A recommendation can therefore affect points outside the proposed region.
+The direction of the shift depends on the posterior covariance between the latent objective at a candidate and its average over the anchors. Positive covariance lowers the mean used for EI, whereas negative covariance raises it. The recommendation can therefore influence candidates outside the proposed region.
 
-The acquisition-specific mean adjustment is bounded by local posterior uncertainty. Positive semidefiniteness of the covariance yields
+The acquisition-specific mean adjustment is bounded by local posterior uncertainty. Positive semidefiniteness of the covariance matrix gives
 \begin{equation}\label{eq:tilt_bound}
 \begin{aligned}
 &\left|K_t(\boldsymbol z,A_t)\boldsymbol\alpha_t\right| \leq \sigma_t(\boldsymbol z)\sqrt{v_t},\\
 &\left|\widetilde\mu_t(\boldsymbol z)-\mu_t(\boldsymbol z)\right| \leq c_t\sigma_t(\boldsymbol z).
 \end{aligned}
 \end{equation}
-Since $c_t\leq1$, the shift is at most one local posterior standard deviation. Only the current EI calculation in Eq.~\eqref{eq:ei} substitutes $\widetilde\mu_t$ for $\mu_t$. The fitted GP, the posterior standard deviation $\sigma_t$ and the best observed value $y_t^\star$ remain unchanged. The optimizer searches the full feasible pool $\mathcal Z_t$,
+Since $c_t\leq1$, the shift is at most one local posterior standard deviation. In the current EI calculation in Eq.~\eqref{eq:ei}, the adjusted mean $\widetilde\mu_t$ replaces $\mu_t$. The fitted GP, posterior standard deviation $\sigma_t$ and best observed value $y_t^\star$ remain unchanged. The optimizer still maximizes EI over the full feasible pool $\mathcal Z_t$,
 \begin{equation}\label{eq:guided_selection}
 \boldsymbol z_{t+1}=\operatorname*{arg\,max}_{\boldsymbol z\in\mathcal Z_t}
 \mathrm{EI}\!\left(\widetilde\mu_t(\boldsymbol z),
 \sigma_t(\boldsymbol z);y_t^{\star}\right).
 \end{equation}
-The next coupled simulation evaluates the selected parameters in physical units at all three rates. Its residuals inform the next recommendation. Each new iteration starts from the GP fitted to the current observations, so mean shifts do not accumulate.
+The coupled model evaluates the selected parameters in physical units at all three rates. The resulting residuals inform the next recommendation. Refitting the GP to the observations at each iteration prevents the adjustments to the mean from accumulating.
 
-The training set $\Dhist$ contains the $K$ selected initial points and all subsequent complete evaluations. Its nondominated parameter vectors form the current Pareto set $\Pset$. The archive $\mathcal H$ records every simulation attempt, including the initial points omitted from $\Dhist$. Algorithm~\ref{alg:llmbo} returns the nondominated solutions among all complete evaluations in $\mathcal H$.
+The training set $\Dhist$ contains the $K$ selected initial points and all subsequent complete evaluations. Its nondominated parameter vectors form the current Pareto set $\Pset$. The archive $\mathcal H$ records every simulation attempt, including initial evaluations omitted from $\Dhist$. Algorithm~\ref{alg:llmbo} returns the nondominated solutions among all complete evaluations in $\mathcal H$.
 
 Failed simulations count toward the budget and contribute no training targets. The acquisition reverts to ordinary EI if the LLM abstains, the region is invalid, confidence is zero, no feasible anchors remain or $v_t\leq10^{-12}$.
 
