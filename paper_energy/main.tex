@@ -80,7 +80,8 @@
   \def\baselinestretch{1}%
   {\centering\fontsize{16}{18.5}\selectfont\bfseries\@title\par}%
   \vskip8pt
-  {\centering\normalsize\elsauthors\par}%
+  {\centering\normalsize
+    \ifx\elsauthors\@empty\vphantom{Ag,\textsuperscript{}}\else\elsauthors\fi\par}%
   \ifx\elsaddress\@empty\else
     \vskip4pt{\centering\footnotesize\itshape\elsaddress\par}%
   \fi
@@ -116,9 +117,7 @@
 \begin{document}
 \begin{frontmatter}
 \title{\manuscripttitle}
-\author{Tao Kuang}
-\author{Xuanyi Li}
-\author{Bingchuan Wang}
+% Restore \author{...} entries here after review.
 \begin{abstract}
 \input{sections/abstract}
 \end{abstract}
