@@ -16,6 +16,7 @@ After preliminary tests with 60, 300 and 600~s records, we fixed the calibration
 \centering
 \caption{Reference values and search bounds for the six identified parameters.}\label{tab:identification_bounds}
 \small
+\renewcommand{\arraystretch}{1.13}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrl@{}}
 \toprule
@@ -44,6 +45,7 @@ For response fitting, parameter recovery and prediction, we selected one evaluat
 \caption{Final HV and equal-weight fitting errors (mean $\pm$ sample SD). The BO row covers 12 runs. The remaining rows cover three of the four cases in Fig.~\ref{fig:optimizer_results}b. Bold marks the best displayed mean per column.}\label{tab:optimizer_comparison}
 \scriptsize
 \setlength{\tabcolsep}{2.8pt}
+\renewcommand{\arraystretch}{1.06}
 \input{sections/generated/optimizer_summary.tex}
 \end{table}
 
@@ -58,7 +60,7 @@ Similar HV values can conceal different compromises at equal weights. In the cas
 
 \begin{table}[!htbp]
 \centering
-\caption{Parameter recovery errors of LLMBO-MO over 12 runs (mean $\pm$ sample SD).}\label{tab:parameter_recovery}
+\caption{\centering Parameter recovery errors of LLMBO-MO over 12 runs \mbox{(mean $\pm$ sample SD).}}\label{tab:parameter_recovery}
 \small
 \setlength{\tabcolsep}{4pt}
 \input{sections/generated/parameter_recovery_summary.tex}
@@ -100,23 +102,19 @@ The initial design influences both the recommendation and how the optimizer uses
 
 \begin{table}[tbp]
 \centering
-\setlength{\abovecaptionskip}{2pt}
-\setlength{\belowcaptionskip}{0pt}
-\caption{Component ablation over 12 paired runs (mean $\pm$ sample SD). Best means are bold.}\label{tab:ablation}
+\caption{\strut Component ablation over 12 paired runs (mean $\pm$ sample SD). Best means are bold.\strut}\label{tab:ablation}
 \scriptsize
 \setlength{\tabcolsep}{2.8pt}
-\renewcommand{\arraystretch}{0.88}
+\renewcommand{\arraystretch}{1.06}
 \input{sections/generated/ablation_summary.tex}
 \end{table}
 
 \begin{table}[tbp]
 \centering
-\setlength{\abovecaptionskip}{2pt}
-\setlength{\belowcaptionskip}{0pt}
-\caption{Additional ablation metrics over the same 12 paired runs (mean $\pm$ sample SD). Best means are bold.}\label{tab:ablation_additional}
+\caption{\strut Additional ablation metrics over the same 12 paired runs (mean $\pm$ sample SD). Best means are bold.\strut}\label{tab:ablation_additional}
 \scriptsize
 \setlength{\tabcolsep}{2.8pt}
-\renewcommand{\arraystretch}{0.88}
+\renewcommand{\arraystretch}{1.06}
 \input{sections/generated/ablation_additional_summary.tex}
 \end{table}
 

@@ -37,7 +37,8 @@ For minimization, the expected improvement over the best standardized observed v
 \Delta_t(\boldsymbol z) = y_t^{\star}-\mu_t(\boldsymbol z).
 \end{aligned}
 \end{equation}
-Here, $\Phi$ and $\phi$ are the standard normal cumulative distribution and density functions, respectively. The candidate pool combines feasible Sobol points distributed across the domain~\refnote{Sobol1967} with local perturbations around the best training point under $g_t$. Changing the weights can therefore change both the center of the local search and the GP predictions used to rank candidates. Equation~\eqref{eq:ei} gives the acquisition rule for unguided BO.
+\looseness=1
+Here, $\Phi$ and $\phi$ are the standard normal cumulative distribution and density functions, respectively. The candidate pool combines feasible Sobol points distributed across the domain~\refnote{Sobol1967} with local perturbations around the best training point under~$g_t$. Changing the weights can therefore change both the center of the local search and the GP predictions used to rank candidates. Equation~\eqref{eq:ei} gives the acquisition rule for~unguided~BO.
 
 \subsection{LLM-guided warm start with physical screening}\label{sec:warmstart}
 
@@ -69,9 +70,11 @@ We add $i^\star$ to $\mathcal S$ until it contains $K$ points. Both numerical an
 
 \subsection{Weight-conditioned regional guidance}\label{sec:regional}
 
-Two candidates with similar RMSEs can call for different changes to the model. During discharge, a negative voltage residual accompanied by a positive temperature residual is consistent with excessive polarization and irreversible heating. Changes in active area or solid diffusivity could then improve both predictions. When voltage already agrees with the observations but the predicted temperature rises too quickly, the heat balance suggests testing a larger heat capacity or stronger cooling. The signs and timing of the residuals across rates help distinguish these cases.
+\looseness=1
+Two candidates with similar RMSEs can call for different changes to the model. During discharge, a negative voltage residual accompanied by a positive temperature residual is consistent with excessive polarization and irreversible heating. Changes in active area or solid diffusivity could then improve both predictions. When voltage already agrees with the observations but the predicted temperature rises too quickly, the heat balance suggests testing a larger heat capacity or stronger cooling. The signs and timing of the residuals across rates help distinguish these~cases.
 
-At each iteration, the LLM receives the operating conditions, a summary of the current Pareto set and selected evaluations covering the best fits under the current weights, the two objective extremes and recent trials. For each complete evaluation, it receives the parameter vector, the two errors and signed residuals by rate and time. The weighted terms in Eq.~\eqref{eq:scalarization} indicate which response currently limits improvement. With the GP and candidate pool fixed, the LLM can recommend a region $\mathcal B_t=[\boldsymbol\ell_t,\boldsymbol u_t]\subseteq[0,1]^6$ with confidence $c_t\in[0,1]$ or abstain.
+\looseness=1
+At each iteration, the LLM receives the operating conditions, a summary of the current Pareto set and selected evaluations covering the best fits under the current weights, the two objective extremes and recent trials. For each complete evaluation, it receives the parameter vector, the two errors and signed residuals by rate and time. The weighted terms in Eq.~\eqref{eq:scalarization} indicate which response currently limits improvement. With the GP and candidate pool fixed, the LLM can recommend a region $\mathcal B_t=[\boldsymbol\ell_t,\boldsymbol u_t]\subseteq[0,1]^6$ with confidence $c_t\in[0,1]$ or~abstain.
 
 We incorporate this recommendation through a Gaussian exponential tilt adapted from Yuan et al.~\refnote{R21}. Of 32 Sobol points sampled in $\mathcal B_t$, the feasible points form an anchor set $A_t=\{\boldsymbol a_m\}_{m=1}^{M_t}$. With uniform weights $1/M_t$ in $\boldsymbol\alpha_t$, the anchor average $\boldsymbol\alpha_t^{\top}f_t(A_t)$ summarizes the latent standardized objective $f_t$ in the recommended region. These anchors require only GP predictions. For the current acquisition, we use the tilted distribution
 \begin{equation}\label{eq:tilt_density}
@@ -104,7 +107,7 @@ Even at full confidence the shift is at most one local posterior standard deviat
 \end{equation}
 The optimizer uses ordinary EI if the LLM abstains, the region is invalid, confidence is zero, no feasible anchors remain or $v_t\leq10^{-12}$. The selected vector is transformed back to physical units and simulated at all three rates. Its residuals inform the next recommendation. Each iteration starts from the GP fitted to the updated observations, so successive mean shifts do not accumulate.
 
-Algorithm~\ref{alg:llmbo} distinguishes the GP training set $\Dhist$ from the simulation archive $\mathcal H$. The former contains the $K$ selected initial points and subsequent complete evaluations. Its nondominated members form the current Pareto set $\Pset$. The latter records every simulation attempt. Failed simulations count toward the budget and supply no training targets. At the end of the search, we return the nondominated solutions among all complete evaluations in $\mathcal H$.
+Algorithm~\ref{alg:llmbo} distinguishes the GP training set $\Dhist$ from the simulation archive $\mathcal H$. The former contains the $K$ selected initial points and subsequent complete evaluations. Its nondominated members form the current Pareto set $\Pset$. The latter records every simulation attempt. Failed simulations count toward the budget and supply no training targets. At the end of the search, we return the nondominated solutions among all complete evaluations~in~$\mathcal H$.
 
 \begin{algorithm}[tbp]
 \caption{LLMBO-MO parameter identification}\label{alg:llmbo}\label{sec:algorithm}

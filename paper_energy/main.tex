@@ -24,15 +24,22 @@
 \newcommand{\Dhist}{\mathcal D}
 \newcommand{\Pset}{\mathcal P}
 \newcommand{\E}{\mathbb E}
-\setlist{nosep,leftmargin=*,topsep=1pt,partopsep=0pt,parsep=0pt,itemsep=1pt}
+\setlist{nosep,leftmargin=*,topsep=6pt,partopsep=0pt,parsep=0pt,itemsep=5pt}
 \setlength{\emergencystretch}{1.5em}
-\setlength{\parskip}{0pt plus 0.8pt}
+\setlength{\parskip}{0pt}
 \setlength{\mathindent}{0.6em}
-\setlength{\floatsep}{7pt plus 2pt minus 2pt}
-\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
-\setlength{\dblfloatsep}{8pt plus 2pt minus 2pt}
-\setlength{\dbltextfloatsep}{9pt plus 2pt minus 2pt}
-\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\setlength{\floatsep}{9pt minus 1pt}
+\setlength{\textfloatsep}{10pt minus 1pt}
+\setlength{\dblfloatsep}{9pt minus 1pt}
+\setlength{\dbltextfloatsep}{10pt minus 1pt}
+\setlength{\intextsep}{9pt minus 1pt}
+% Tables have captions above the rules; figures have captions below the artwork.
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{0pt}
+\AddToHook{env/table/begin}{%
+  \setlength{\abovecaptionskip}{0pt}%
+  \setlength{\belowcaptionskip}{3pt}%
+}
 \setcounter{topnumber}{4}
 \setcounter{bottomnumber}{3}
 \setcounter{totalnumber}{6}
@@ -45,16 +52,16 @@
 \renewcommand{\dbltopfraction}{0.92}
 \renewcommand{\dblfloatpagefraction}{0.78}
 \setlength{\jot}{2pt}
-\AtBeginDocument{%
-  \setlength{\abovedisplayskip}{6pt plus 3pt minus 2pt}%
-  \setlength{\belowdisplayskip}{6pt plus 3pt minus 2pt}%
-  \setlength{\abovedisplayshortskip}{3pt plus 2pt minus 1pt}%
-  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+\AddToHook{cmd/normalsize/after}{%
+  \setlength{\abovedisplayskip}{6pt minus 1pt}%
+  \setlength{\belowdisplayskip}{6pt minus 1pt}%
+  \setlength{\abovedisplayshortskip}{4pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{5pt minus 1pt}%
 }
-\flushbottom
-\widowpenalty=1500
-\clubpenalty=1500
-\displaywidowpenalty=1500
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
 \SetAlFnt{\small}
 \SetAlCapFnt{\small\bfseries}
 \SetAlCapNameFnt{\small\bfseries}
@@ -95,12 +102,16 @@
   \def\sep{\unskip;\space}\ignorespaces
 }{\par\egroup}
 \renewcommand\section{\@startsection{section}{1}{\z@}%
-  {10pt plus 0.8pt minus 0.8pt}{4pt plus 0.5pt minus 0.5pt}%
-  {\normalfont\normalsize\bfseries\boldmath}}
+  {10pt minus 1pt}{4pt minus 0.5pt}%
+  {\normalfont\normalsize\bfseries\boldmath\raggedright}}
 \renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
-  {8pt plus 0.6pt minus 0.6pt}{3pt plus 0.4pt minus 0.4pt}%
-  {\normalfont\normalsize\itshape}}
+  {8pt minus 1pt}{3pt minus 0.5pt}%
+  {\normalfont\normalsize\itshape\raggedright}}
+\renewcommand\elsparagraph{\@startsection{paragraph}{4}{\z@}%
+  {7pt minus 1pt}{-0.6em}{\normalfont\itshape}}
 \makeatother
+\renewcommand{\bibfont}{\fontsize{8.65}{10}\selectfont}
+\setlength{\bibsep}{2.5pt minus 0.5pt}
 
 \begin{document}
 \begin{frontmatter}
@@ -115,7 +126,7 @@
 Lithium-ion battery \sep Parameter identification \sep Electrochemical-thermal model \sep Multiobjective Bayesian optimization \sep Large language model
 \end{keyword}
 \end{frontmatter}
-\unvbox\absbox\par\vskip3pt
+\unvbox\absbox\par\vskip8pt
 \unvbox\keybox\par\vskip6pt
 \input{sections/nomenclature}
 \input{sections/01_introduction}
@@ -124,5 +135,8 @@ Lithium-ion battery \sep Parameter identification \sep Electrochemical-thermal m
 \input{sections/04_experiments}
 \input{sections/05_conclusion}
 \bibliographystyle{elsarticle-num}
+\begingroup
+\DeclareUrlCommand\path{\urlstyle{same}}
 \bibliography{references/references}
+\endgroup
 \end{document}
