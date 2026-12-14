@@ -3,7 +3,7 @@
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=0.98\textwidth]{figures/selected_results/exp2/optimizer_comparison.pdf}
-\caption{(a) Final HV after 198 single-rate simulations. Dots denote individual runs and diamonds denote means. (b) Mean cumulative HV $\pm$ one standard error for four illustrative runs selected retrospectively. In these runs, LLMBO-MO exceeded the initial HV of the numerical design and ranked among the top two in final HV.}\label{fig:optimizer_results}
+\caption{Hypervolume of the six optimizers. (a) Final HV after 198 single-rate simulations. Dots denote individual runs and diamonds denote means. (b) Mean cumulative HV over four paired runs. Shaded bands indicate $\pm$ one standard error.}\label{fig:optimizer_results}
 \end{figure*}
 
 \subsection{Experimental setup}\label{sec:setup}
@@ -42,7 +42,7 @@ For response fitting, parameter recovery and prediction, we selected one evaluat
 
 \begin{table}[!tbp]
 \centering
-\caption{Final HV and equal-weight fitting errors (mean $\pm$ sample SD). The BO row covers 12 runs. The remaining rows cover three of the four cases in Fig.~\ref{fig:optimizer_results}b. Bold marks the best displayed mean per column.}\label{tab:optimizer_comparison}
+\caption{Final HV and fitting errors at equal weights (mean $\pm$ sample SD) for BO ($n=12$) and the other five optimizers (three paired runs from Fig.~\ref{fig:optimizer_results}b). Bold indicates the best mean in each column.}\label{tab:optimizer_comparison}
 \scriptsize
 \setlength{\tabcolsep}{2.8pt}
 \renewcommand{\arraystretch}{1.06}
@@ -54,9 +54,9 @@ For response fitting, parameter recovery and prediction, we selected one evaluat
 \paragraph{Search efficiency under a fixed budget}
 Unguided BO provided a direct comparison with the same decomposition and GP model, using numerical initialization and ordinary EI. Four additional optimizers represented different ways of allocating simulations across the front. All four trained on the full set of 16 initial numerical evaluations. qLogEHVI targeted expected hypervolume improvement in logarithmic form~\refnote{EHVI2020,R22} with $q=1$ and 128 Monte Carlo samples. JES-LB estimated a lower bound on information gain about the Pareto set and front~\refnote{R23} using ten posterior samples, six Pareto points per sample and 2048 search points. Both used eight acquisition restarts and 128 raw starting points. STAGE-BO targeted gaps in the estimated front~\refnote{R24} with a population of 300 over 50 generations. MOBO-OSD explored the front along 20 orthogonal search directions~\refnote{R25} in batches of four, limiting the final batch to the remaining budget.
 
-Several optimizers reached overlapping ranges of final HV (Fig.~\ref{fig:optimizer_results}a). The trajectories in Fig.~\ref{fig:optimizer_results}b illustrate how an early advantage can narrow as the search proceeds. In these selected runs, mean HV after 48 simulations was 0.9643 for LLMBO-MO and 0.8761 for the common numerical design. STAGE-BO closed much of the gap over the next ten parameter evaluations. By simulation 78 its mean HV had reached 0.9544, compared with 0.9689 for LLMBO-MO.
+Several optimizers had overlapping final HV distributions (Fig.~\ref{fig:optimizer_results}a). In runs where LLMBO-MO led at initialization and finished first or second in HV, STAGE-BO closed much of the gap within ten sequential evaluations (Fig.~\ref{fig:optimizer_results}b). After 48 simulations, mean HV was 0.9643 for LLMBO-MO and 0.8761 for the shared numerical design. By simulation 78, the corresponding means for LLMBO-MO and STAGE-BO were 0.9689 and 0.9544.
 
-Similar HV values can conceal different compromises at equal weights. In the cases summarized in Table~\ref{tab:optimizer_comparison}, LLMBO-MO and qLogEHVI reached mean HVs of 0.9877 and 0.9843, respectively. LLMBO-MO gave a lower temperature RMSE (0.00631 versus 0.01600~K) but a higher voltage RMSE (2.640 versus 1.591~mV). MOBO-OSD gave the lowest voltage RMSE (1.436~mV), with a temperature RMSE of 0.01820~K. To determine how closely these short records constrain individual parameters, we next examined the equal-weight solutions of LLMBO-MO.
+Similar front coverage did not always yield similar fits at equal weights (Table~\ref{tab:optimizer_comparison}). LLMBO-MO and qLogEHVI achieved mean final HVs of 0.9877 and 0.9843, respectively. LLMBO-MO gave a lower temperature RMSE (0.00631 versus 0.01600~K) and a higher voltage RMSE (2.640 versus 1.591~mV). MOBO-OSD achieved the lowest voltage RMSE (1.436~mV), with a temperature RMSE of 0.01820~K. We next examined how closely the fitted LLMBO-MO parameters matched the values used to generate the observations.
 
 \begin{table}[!htbp]
 \centering
@@ -126,24 +126,24 @@ The initial design influences both the recommendation and how the optimizer uses
 
 \subsection{Influence of the language model}\label{sec:llm_comparison}
 
-We used each LLM for both initialization and regional guidance, keeping the prompts, objective weights and simulation budget fixed across three paired runs per model. The ranking changed as the search progressed. Grok 4.7 produced the highest mean initial HV (0.9321), while Gemini 4 Hydrogen had the highest average HV over the first ten sequential evaluations (Fig.~\ref{fig:llm_radar}). DeepSeek V4.1 Flash started with the lowest mean HV (0.8880) but finished second at 0.9754, ahead of Grok at 0.9692.
+Each of the six LLMs provided both initial proposals and regional guidance in three paired runs with the same prompts, objective weights and simulation budget. Grok 4.7 had the highest mean initial HV (0.9321) and Gemini 4 Hydrogen the highest average HV over the first ten sequential evaluations (Fig.~\ref{fig:llm_radar}). DeepSeek V4.1 Flash started with the lowest mean HV (0.8880) but finished second at 0.9754, ahead of Grok at 0.9692.
 
 At the end of the budget, Kimi K3.1 Pro had the highest mean HV (0.9772) and the lowest RMSEs for both responses (Fig.~\ref{fig:llm_heatmap}). The difference between Kimi and DeepSeek V4 Pro was clearest in the thermal response. Their mean voltage RMSEs were close (2.425 and 2.476~mV, respectively), whereas their mean temperature RMSEs were 0.01608 and 0.02390~K.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.86\columnwidth]{figures/selected_results/exp3/A11_route_comparison_heatmap.pdf}
-\caption{Mean final HV and equal-weight fitting errors over three runs per LLM. Numbers give the original values. Colors use the reference scales in Fig.~\ref{fig:llm_radar}, with lower errors assigned higher scores.}\label{fig:llm_heatmap}
+\caption{Mean final HV and equal-weight voltage and temperature RMSEs for each LLM. Colors indicate normalized scores as in Fig.~\ref{fig:llm_radar}. Higher scores correspond to larger HV and smaller errors.}\label{fig:llm_heatmap}
 \end{figure}
 
 \begin{table}[!htbp]
 \centering
-\caption{Mean elapsed time per LLM request over three runs per model.}\label{tab:llm_cost}
+\caption{Mean request time for each LLM.}\label{tab:llm_cost}
 \small
 \setlength{\tabcolsep}{3pt}
 \input{sections/generated/llm_cost_summary.tex}
 \end{table}
 
-Each run comprised one initialization request and 50 regional requests. We divided the total elapsed request time in each run by 51 to compare the delay per recommendation under the service conditions tested (Table~\ref{tab:llm_cost}).
+Table~\ref{tab:llm_cost} reports the mean elapsed time per request across the 51 requests in each run, one for initialization and 50 for regional guidance.
 
 Gemini returned recommendations fastest, averaging 13.5~s per request, with a temperature RMSE of 0.02592~K. DeepSeek V4 Pro approached Kimi's voltage accuracy at 17.5 versus 30.3~s per request. The choice between the two therefore depended mainly on the priority given to temperature accuracy relative to request time. Grok had both the longest mean request time (118.2~s) and the largest temperature RMSE (0.03297~K).
