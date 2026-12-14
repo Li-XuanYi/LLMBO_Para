@@ -13,7 +13,6 @@
 \usepackage[ruled,vlined,linesnumbered]{algorithm2e}
 \usepackage{graphicx}
 \usepackage{stfloats}
-\usepackage[checkfloat,nospread]{flushend}
 \usepackage{hyperref}
 
 \journal{Energy}
@@ -26,17 +25,25 @@
 \newcommand{\E}{\mathbb E}
 \setlist{nosep,leftmargin=*,topsep=1pt,partopsep=0pt,parsep=0pt,itemsep=1pt}
 \setlength{\emergencystretch}{1.5em}
-\setlength{\parskip}{0pt plus 0.8pt}
+% Keep paragraph spacing constant when floats leave a column a few lines short.
+\raggedbottom
+\setlength{\parskip}{0pt}
 \setlength{\mathindent}{0.6em}
-\setlength{\floatsep}{7pt plus 2pt minus 2pt}
-\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
-\setlength{\dblfloatsep}{8pt plus 2pt minus 2pt}
-\setlength{\dbltextfloatsep}{9pt plus 2pt minus 2pt}
-\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt minus 1pt}
+\setlength{\textfloatsep}{10pt minus 1pt}
+\setlength{\dbltextfloatsep}{10pt minus 1pt}
+\setlength{\intextsep}{10pt minus 1pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{0pt}
+\AddToHook{env/table/begin}{%
+  \setlength{\abovecaptionskip}{0pt}%
+  \setlength{\belowcaptionskip}{4pt}%
+  \renewcommand{\arraystretch}{1.06}%
+}
 \setcounter{topnumber}{4}
 \setcounter{bottomnumber}{3}
 \setcounter{totalnumber}{6}
-\setcounter{dbltopnumber}{2}
+\setcounter{dbltopnumber}{1}
 \setcounter{dblbotnumber}{2}
 \renewcommand{\topfraction}{0.92}
 \renewcommand{\bottomfraction}{0.85}
@@ -45,17 +52,22 @@
 \renewcommand{\dbltopfraction}{0.92}
 \renewcommand{\dblfloatpagefraction}{0.78}
 \setlength{\jot}{2pt}
-\AtBeginDocument{%
-  \setlength{\abovedisplayskip}{6pt plus 3pt minus 2pt}%
-  \setlength{\belowdisplayskip}{6pt plus 3pt minus 2pt}%
-  \setlength{\abovedisplayshortskip}{3pt plus 2pt minus 1pt}%
-  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+\AddToHook{cmd/normalsize/after}{%
+  \setlength{\abovedisplayskip}{6pt minus 1pt}%
+  \setlength{\belowdisplayskip}{6pt minus 1pt}%
+  \setlength{\abovedisplayshortskip}{4pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{5pt minus 1pt}%
 }
-\flushbottom
-\widowpenalty=1500
-\clubpenalty=1500
-\displaywidowpenalty=1500
-\SetAlFnt{\small}
+\widowpenalty=9000
+\clubpenalty=9000
+\displaywidowpenalty=9000
+\setlength{\bibsep}{2.8pt minus 0.5pt}
+\renewcommand{\bibfont}{%
+  \footnotesize
+  \interlinepenalty=10000
+  \DeclareUrlCommand\path{\urlstyle{same}}%
+}
+\SetAlFnt{\fontsize{9.5}{12}\selectfont}
 \SetAlCapFnt{\small\bfseries}
 \SetAlCapNameFnt{\small\bfseries}
 \SetAlgoCaptionSeparator{.}
@@ -65,8 +77,10 @@
 \SetKwInput{KwOut}{Output}
 \DontPrintSemicolon
 
-% Keep the Elsevier front matter compact, without abstract separator rules.
 \makeatletter
+% Keep the last line of a long caption from consisting of just one word.
+\AddToHook{cmd/@makecaption/before}{\parfillskip=0pt plus .65\linewidth}
+% Keep the Elsevier front matter compact, without abstract separator rules.
 \long\def\MaketitleBox{%
   \resetTitleCounters
   \begingroup
@@ -95,11 +109,13 @@
   \def\sep{\unskip;\space}\ignorespaces
 }{\par\egroup}
 \renewcommand\section{\@startsection{section}{1}{\z@}%
-  {10pt plus 0.8pt minus 0.8pt}{4pt plus 0.5pt minus 0.5pt}%
+  {10pt minus 1pt}{5pt minus 1pt}%
   {\normalfont\normalsize\bfseries\boldmath}}
 \renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
-  {8pt plus 0.6pt minus 0.6pt}{3pt plus 0.4pt minus 0.4pt}%
+  {8pt minus 1pt}{4pt minus 1pt}%
   {\normalfont\normalsize\itshape}}
+\renewcommand\elsparagraph{\@startsection{paragraph}{4}{\z@}%
+  {6pt minus 1pt}{-6pt}{\normalfont\itshape}}
 \makeatother
 
 \begin{document}
@@ -115,8 +131,8 @@
 Lithium-ion battery \sep Parameter identification \sep Electrochemical-thermal model \sep Multiobjective Bayesian optimization \sep Large language model
 \end{keyword}
 \end{frontmatter}
-\unvbox\absbox\par\vskip3pt
-\unvbox\keybox\par\vskip6pt
+\unvbox\absbox\par\vskip8pt
+\unvbox\keybox\par
 \input{sections/nomenclature}
 \input{sections/01_introduction}
 \input{sections/02_model_problem}

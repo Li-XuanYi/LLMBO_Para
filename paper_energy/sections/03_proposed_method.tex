@@ -6,7 +6,7 @@ Figure~\ref{fig:framework} shows how physical information guides the search. The
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/framework.pdf}
+\includegraphics[width=0.91\textwidth]{figures/framework.pdf}
 \caption{Overview of LLMBO-MO for joint electrochemical--thermal parameter identification.}\label{fig:framework}
 \end{figure*}
 
@@ -78,6 +78,24 @@ Following the regional guidance approach of Yuan et al.~\refnote{R21}, a Gaussia
 \widetilde p_t(f_t\mid\Dhist_t)
 \propto p_t(f_t\mid\Dhist_t)\,e^{-\lambda_t\boldsymbol\alpha_t^{\top}f_t(A_t)}.
 \end{equation}
+\begin{algorithm}[!t]
+\caption{LLMBO-MO parameter identification}\label{alg:llmbo}\label{sec:algorithm}
+\KwIn{Model, observations, domain $\Theta$, initial size $K$, weights, budget $B$}
+\KwOut{Evaluated Pareto solutions and true error pairs}
+Propose and physically screen an LLM initial pool\;
+Simulate the pool; archive every attempt in $\mathcal H$\;
+Select $K$ quality-gated, diverse points; initialize $\Dhist$ and $\Pset$\;
+\While{the budget permits another evaluation}{
+  Choose $\boldsymbol w_t$; re-scalarize $\Dhist$ and fit the GP\;
+  Form a feasible, unseen candidate pool $\mathcal Z_t$\;
+  Request an LLM region and confidence from the current physics, weights, and residual context\;
+  Construct guided EI by Eqs.~\eqref{eq:tilt_moments}--\eqref{eq:guided_selection}; use ordinary EI if guidance is invalid\;
+  Maximize the acquisition over the full pool $\mathcal Z_t$\;
+  Simulate all rates; append the attempt to $\mathcal H$\;
+  Add complete true pairs to $\Dhist$; update $\Pset$ and the residual context\;
+}
+\Return{non-dominated complete evaluations in $\mathcal H$}\;
+\end{algorithm}
 The tilt assigns greater probability to lower average values of the latent objective at the anchors. It preserves the observed objective values and introduces no synthetic measurements. Because the exponent is linear in Gaussian function values, the tilted distribution remains Gaussian with moments
 \begin{equation}\label{eq:tilt_moments}
 \begin{aligned}
@@ -87,6 +105,7 @@ The tilt assigns greater probability to lower average values of the latent objec
 &\widetilde K_t(\boldsymbol z,\boldsymbol z') = K_t(\boldsymbol z,\boldsymbol z').
 \end{aligned}
 \end{equation}
+\Needspace{3\baselineskip}
 The direction of the shift depends on the posterior covariance between the latent objective at a candidate and its average over the anchors. Positive covariance lowers the mean used for EI, whereas negative covariance raises it. The recommendation can therefore influence candidates outside the proposed region.
 
 The acquisition-specific mean adjustment is bounded by local posterior uncertainty. Positive semidefiniteness of the covariance matrix gives
@@ -107,22 +126,3 @@ The coupled model evaluates the selected parameters in physical units at all thr
 The training set $\Dhist$ contains the $K$ selected initial points and all subsequent complete evaluations. Its nondominated parameter vectors form the current Pareto set $\Pset$. The archive $\mathcal H$ records every simulation attempt, including initial evaluations omitted from $\Dhist$. Algorithm~\ref{alg:llmbo} returns the nondominated solutions among all complete evaluations in $\mathcal H$.
 
 Failed simulations count toward the budget and contribute no training targets. The acquisition reverts to ordinary EI if the LLM abstains, the region is invalid, confidence is zero, no feasible anchors remain or $v_t\leq10^{-12}$.
-
-\begin{algorithm}[tbp]
-\caption{LLMBO-MO parameter identification}\label{alg:llmbo}\label{sec:algorithm}
-\KwIn{Model, observations, domain $\Theta$, initial size $K$, weights, budget $B$}
-\KwOut{Evaluated Pareto solutions and true error pairs}
-Propose and physically screen an LLM initial pool\;
-Simulate the pool; archive every attempt in $\mathcal H$\;
-Select $K$ quality-gated, diverse points; initialize $\Dhist$ and $\Pset$\;
-\While{the budget permits another evaluation}{
-  Choose $\boldsymbol w_t$; re-scalarize $\Dhist$ and fit the GP\;
-  Form a feasible, unseen candidate pool $\mathcal Z_t$\;
-  Request an LLM region and confidence from the current physics, weights, and residual context\;
-  Construct guided EI by Eqs.~\eqref{eq:tilt_moments}--\eqref{eq:guided_selection}; use ordinary EI if guidance is invalid\;
-  Maximize the acquisition over the full pool $\mathcal Z_t$\;
-  Simulate all rates; append the attempt to $\mathcal H$\;
-  Add complete true pairs to $\Dhist$; update $\Pset$ and the residual context\;
-}
-\Return{non-dominated complete evaluations in $\mathcal H$}\;
-\end{algorithm}
