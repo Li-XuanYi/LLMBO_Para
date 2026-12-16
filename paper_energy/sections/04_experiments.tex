@@ -133,7 +133,7 @@ At the budget limit, Kimi K3.1 Pro achieved the highest mean HV (0.9772) and the
 \caption{Final HV and response RMSE for six LLM backends, averaged over 12 paired runs. Colors use the six-backend normalization; labels give unnormalized values.}\label{fig:llm_heatmap}
 \end{figure}
 
-Each run used one initialization request and 50 regional requests, so differences in response time accumulated over the search (Table~\ref{tab:llm_cost}). Gemini was fastest at 13.5~s per request and yielded a temperature RMSE of 0.02592~K. DeepSeek V4 Pro required 17.5~s per request, compared with 30.3~s for Kimi. Given their similar voltage errors, the main benefit of the additional time with Kimi was a closer temperature fit. Longer requests did not consistently yield better fits across the six models. Grok averaged 118.2~s per request and had the largest temperature RMSE (0.03297~K).
+Each run used one initialization request and 50 regional requests, so differences in response time accumulated over the search (Table~\ref{tab:llm_cost}). Gemini was fastest at 4.87~s per request and yielded a temperature RMSE of 0.02592~K. DeepSeek V4 Pro required 4.26~s per request, compared with 4.12~s for Kimi. Given their similar voltage errors, Kimi achieved a closer temperature fit with a slightly shorter request time. Longer requests did not consistently yield better fits across the six models. Grok averaged 24.68~s per request and had the largest temperature RMSE (0.03297~K).
 
 \begin{table}[tbp]
 \centering
