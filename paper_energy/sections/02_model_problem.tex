@@ -117,10 +117,5 @@ Averaging over discharge rates gives the two objectives
 \end{equation}
 Each rate contributes equally to $F_U$ (V) and $F_T$ (K), regardless of the number of observations. The two objectives capture distinct aspects of the fit while remaining coupled through the same dynamics and parameter vector.
 
-Let $\Theta_{\mathrm{eval}}\subseteq\Theta$ contain the parameter vectors that yield finite predictions at every required time and rate. The joint identification problem is
-\begin{equation}\label{eq:mo_problem}
-\min_{\boldsymbol\theta\in\Theta_{\mathrm{eval}}}
-\boldsymbol F(\boldsymbol\theta)=
-\begin{bmatrix}F_U(\boldsymbol\theta)\\F_T(\boldsymbol\theta)\end{bmatrix}.
-\end{equation}
+Let $\Theta_{\mathrm{eval}}\subseteq\Theta$ contain the parameter vectors that yield finite predictions at every required time and rate. The joint identification problem is to minimize $F_U$ and $F_T$ jointly over $\Theta_{\mathrm{eval}}$.
 For two feasible candidates, $\boldsymbol\theta^a$ dominates $\boldsymbol\theta^b$ if $F_U(\boldsymbol\theta^a)\leq F_U(\boldsymbol\theta^b)$ and $F_T(\boldsymbol\theta^a)\leq F_T(\boldsymbol\theta^b)$, with at least one strict inequality. The nondominated candidates approximate the Pareto set and describe the trade-off between the two errors.
