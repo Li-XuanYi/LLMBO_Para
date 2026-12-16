@@ -105,7 +105,6 @@ The tilt assigns greater probability to lower average values of the latent objec
 &\widetilde K_t(\boldsymbol z,\boldsymbol z') = K_t(\boldsymbol z,\boldsymbol z').
 \end{aligned}
 \end{equation}
-\Needspace{3\baselineskip}
 The direction of the shift depends on the posterior covariance between the latent objective at a candidate and its average over the anchors. Positive covariance lowers the mean used for EI, whereas negative covariance raises it. The recommendation can therefore influence candidates outside the proposed region.
 
 The acquisition-specific mean adjustment is bounded by local posterior uncertainty. Positive semidefiniteness of the covariance matrix gives

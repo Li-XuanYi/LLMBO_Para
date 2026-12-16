@@ -1,14 +1,14 @@
 # Energy manuscript project
 
-English manuscript draft updated on December 6, 2026.
+English manuscript reformatted for Energy submission review on December 16, 2026.
 
 **Title:** LLM-informed multiobjective Bayesian optimization for electrochemical-thermal parameter identification of lithium-ion batteries
 
-**Authors, in the confirmed order:** Tao Kuang, Xuanyi Li, Bingchuan Wang. Affiliations, corresponding-author information, and author contributions have not yet been supplied.
+**Author line:** `Author 1`, `Author 2`, and `Author 3` remain as placeholders for the supervisor review copy. Final names, affiliations, corresponding-author details, and author contributions must be confirmed before submission.
 
 ## Read the draft
 
-Open `main.pdf` for the latest compiled draft. The manuscript includes the abstract, Sections 1--5, a verified 35-entry bibliography, and Appendix A with the frozen prompts and actual runtime interfaces. The matching Chinese review text for Section 4 is in `sections/04_experimental_setup_zh.md`; outstanding data and author-confirmation items are listed separately in `sections/04_author_checks.md`.
+Open `main.pdf` for the latest compiled draft. The manuscript includes the abstract, nomenclature, Sections 1--5, and a verified 35-entry bibliography. Appendix A source material remains archived in the project but is not compiled into this manuscript. The full Chinese review translation is in the parent `paper_energy` directory; submission metadata still needing confirmation is listed in `submission_readiness.md`.
 
 The December 6 revision retains the author's supplied Conclusion, revises literature support and citation placement in Sections 1--4, and reconstructs Appendix A from the frozen implementation. Existing equations, experimental tables, figures, result values, and run cohorts are preserved. The scientific source is the electrochemical-thermal LLMBO-MO method, specifically LGBO-v2, together with the frozen f1101 worker.
 
@@ -19,6 +19,9 @@ paper_energy/
   main.tex                         Main manuscript and author list
   main.pdf                         Compiled manuscript
   build.ps1                        Build with the recorded local TeX Live
+  highlights.txt                   Separate Energy Highlights file
+  Energy_LaTeX_Source.zip          Flat source archive for Editorial Manager
+  submission_readiness.md           Remaining author-confirmation items
   sections/
     abstract.tex
     01_introduction.tex
@@ -60,19 +63,25 @@ paper_energy/
 The project uses the existing installation at `C:\texlive\2026\bin\windows`, without installing or modifying a LaTeX environment. In PowerShell:
 
 ```powershell
-Set-Location -LiteralPath 'D:\A科研相关\参数识别\paper_energy'
+Set-Location -LiteralPath 'D:\A科研相关\参数识别\LLMBO_Para\paper_energy'
 .\build.ps1
 ```
 
 The script first compiles the editable framework and then the manuscript. It places intermediate files in `tmp/figure_build` and `tmp/build`, copies the framework PDF to `figures/framework.pdf`, and publishes the manuscript as `main.pdf`. `build.ps1 -Clean` removes manuscript auxiliary files. Source file paths and filenames are deliberately separated from compilation artifacts.
 
+To rebuild the root-level LaTeX archive for Editorial Manager, run:
+
+```powershell
+.\scripts\package_energy_submission.ps1
+```
+
 The Python plotting script uses the existing `reproduction_20261114/.venv-pybamm312` environment with Matplotlib and pandas. `prepare_evidence.py` copies a fixed list of existing sources and verifies each copy's checksum. It does not execute scientific optimization or request LLM responses. `render_review.py` renders the current PDFs for inspection.
 
 ## Journal format and citation status
 
-The manuscript uses Elsevier's installed `elsarticle` class in its 10-point, `final,5p,twocolumn` configuration. The title and confirmed author names are centered across the page; the unruled abstract and keywords occupy one column, followed by the two-column body. Equations and parameter/performance tables fit one column. References precede Appendix A, which starts on a new page. The laboratory photograph is excluded.
+The manuscript uses Elsevier's installed `elsarticle` class in its standard `final,5p,twocolumn` journal layout. The abstract, keywords, sections, nomenclature, figures, tables, and numeric references remain editable LaTeX sources.
 
-The live Energy Guide for Authors could not be fully retrieved during preparation because the publisher access route presented a verification page and the search tool did not return usable text. Accordingly, current journal-specific requirements have not all been independently verified. The draft is not labelled submission-ready. The official guide should be checked again before final submission, together with highlights, declarations, author metadata, and any required separate files.
+The current Energy Guide for Authors was verified on December 16, 2026. The manuscript uses the Elsevier `elsarticle` class in a two-column LaTeX layout, which the journal permits. The separate Highlights file and flat LaTeX source archive are prepared. Author metadata and submission declarations still require author confirmation; see `submission_readiness.md`.
 
 References use `references/references.bib` and `elsarticle-num`; `\refnote` expands to a numeric citation. The bibliography contains 35 cited entries, including five Energy papers. Twelve references were added and two unverified unpublished manuscripts were removed. The old `reference_inventory.md` is retained as a historical record. The current complete verification table, publication records, and citation locations are in `evidence/reference_revision/reference_verification.md`.
 

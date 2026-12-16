@@ -1,0 +1,5 @@
+- LLMBO-MO jointly identifies electrochemical and thermal battery parameters.
+- Mean final hypervolume increases by 2.7% relative to unguided BO.
+- Mean temperature RMSE is reduced by 84.4% relative to unguided BO.
+- WarmStart and regional guidance provide complementary gains.
+- Fixed-parameter long-window temperature RMSE decreases by 54.0% versus BO.
